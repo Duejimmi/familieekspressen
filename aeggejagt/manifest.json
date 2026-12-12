@@ -1,7 +1,7 @@
 {
   "name": "Æggejagt",
   "short_name": "Æggejagt",
-  "description": "Klæk æggene og få nye venner på den lille ø.",
+  "description": "Udforsk den store ø, find æg og pas dine dyr derhjemme.",
   "lang": "da",
   "start_url": "./index.html",
   "scope": "./",

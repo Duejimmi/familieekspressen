@@ -1,6 +1,6 @@
 // Æggejagt service worker: cache-first.
 // Ved ny version: hæv tallet i CACHE_VERSION, så gamle filer ryddes.
-const CACHE_VERSION = 1;
+const CACHE_VERSION = 2;
 const CACHE_NAME = `aeggejagt-v${CACHE_VERSION}`;
 const ASSETS = [
   './',

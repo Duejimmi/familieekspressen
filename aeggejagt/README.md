@@ -1,31 +1,31 @@
-# Æggejagt
+# Æggejagt – Den Store Ø
 
-Et hyggeligt 3D-spil til børn på 5-8 år. Spillet er bygget med three.js og laver selv al sin lyd og musik. Det kører i Safari på iPad, og når det først er åbnet én gang, virker det også uden internet.
+Et hyggeligt open world-spil i 3D til børn på 5-8 år. Man går rundt på en stor ø, finder æg og bringer de nye dyr med hjem, hvor de bliver passet. Spillet er bygget med three.js og laver selv al sin grafik, lyd og musik. Det kører i Safari på iPad, og når det først er åbnet én gang, virker det også uden internet.
 
 **Link:** https://duejimmi.github.io/aeggejagt/
 
 ## Sådan spiller man
 
-- **Mine dyr (hovedspillet):** Her passer man sine dyr. Man kan:
-  - give mad (🍎)
-  - vaske (🛁)
-  - lege med bold (⚽)
-  - putte i seng (🌙)
-  - træne tricks (🎓): dyret viser en række tricks, og barnet trykker dem i samme rækkefølge
-  - købe æg og pynt i butikken (🛍️)
+Spillet er delt i ca. **60 % ude på øen** og **40 % hjemme**. To af de tre opgaver handler altid om øen og én om hjemmet.
 
-  Dyrene bliver langsomt sultne, beskidte og trætte i løbet af dagen, også når spillet er lukket. De dør aldrig, og deres behov falder aldrig under 15 %.
-- **Æggejagt (90 sek.):** Styr den runde figur rundt på øen. Når den rører et æg, klækker ægget, og dyret følger efter i en kæde.
-  - Almindelige æg giver 1 point, guldæg giver 5.
-  - Rammer man en rullende sten, hopper det bageste dyr væk, men pointene beholder man.
-  - Pointene bliver til stjerner (⭐), og ét af de klækkede dyr kommer med hjem.
-- **Fremgang:**
-  - Hver pleje og træning giver erfaring. Dyret stiger i niveau (op til 20) og lærer nye tricks: hop, snurre, sid, vink, rul og dans.
-  - Spilleren stiger også i niveau og låser nye dyr op: kat (niveau 3), hund (5), gris (7), panda (10) og enhjørning (14). Gulddragen findes kun i guldæg.
-  - Man får en daglig gave på 10 ⭐ og kan have op til 12 dyr.
+### Ude på øen
+- **Æg:** Der ligger æg rundt omkring. En lysstråle viser, hvor de er, og kompasset øverst peger mod det nærmeste. Når man rører et æg, klækker det, og ungen følger med i en kæde. Hvilket dyr der kommer ud, afhænger af stedet: kyllinger og kaniner på engen, katte og hunde i skoven, drager i svampeskoven, pandaer på bjerget. Hver dag ligger der et guldæg på bjergtoppen.
+- **Ting at samle:** Stjerner ⭐, bær 🫐 fra buskene, æbler 🍎 fra træerne, svampe 🍄 og frø 🌱 fra solsikkerne. De vokser ud igen efter et par minutter. Fang sommerfugle for at få ekstra stjerner.
+- **Seks steder at opdage:** vindmøllen, fyrtårnet, træhuset (hop op ad stubbene), svampeskoven (hoppesvampe), bjergtoppen og regnbuesøen. Man får stjerner, første gang man finder et sted.
+- **Skattekister:** Der er 8 kister. Første gang man åbner en kiste, får man gratis pynt, og derefter får man stjerner én gang om dagen.
+- **Bevægelse:** Man kan løbe, hoppe og svæve. Hold HOP nede for at svæve på et blad, fx ned fra bjerget. I vand svømmer man med badering. Der er dag og nat: om natten lyser fyrtårnet, og der kommer ildfluer.
 
-**Styring på iPad:** Sæt tommelfingeren i venstre side af skærmen, så kommer joysticket frem. HOP-knappen sidder nederst til højre.
-**Styring på computer:** WASD eller piletaster, mellemrum for at hoppe og P eller Esc for pause.
+### Hjemme
+- **Haven:** Dyrene går rundt i haven, og nye unger flytter ind, når man kommer hjem med dem.
+- **Pas dyr (🏡):** Giv mad, vask, leg, læg i seng og træn tricks. Maden fra øen mætter mere end almindeligt foder, og hvert dyr har en yndlingsmad. Under TAG MED kan man tage op til 3 dyr med ud på øen.
+- **Køkkenhave:** Så frø, vand dem og høst gulerødder 🥕. Vanding halverer ventetiden, og planterne gror videre, selv når spillet er lukket.
+- **Butik:** Pynt til dyrene, ting til haven (bænk, lygter, gynge, springvand, dyrehus …) og æg.
+- **Opslagstavlen og kortet (🗺️):** Her ser man opgaverne og kan gå direkte hjem.
+
+Dyrene bliver langsomt sultne, beskidte og trætte, også når spillet er lukket. De dør aldrig, og deres behov falder aldrig under 15 %. Man mister heller aldrig noget.
+
+**Styring på iPad:** Venstre halvdel af skærmen er joystick. Træk i højre halvdel for at dreje kameraet. Til højre sidder HOP (hold nede for at svæve) og den grønne knap, som viser hvad man kan gøre lige der (ÅBN, HØST, PAS DYR …).
+**Styring på computer:** WASD eller piletaster, mellemrum for hop og svæv, Q/E drejer kameraet, F eller Enter er handling, M er kort, og P eller Esc er pause.
 
 ## Læg spillet på hjemmeskærmen (iPad)
 
@@ -33,55 +33,58 @@ Et hyggeligt 3D-spil til børn på 5-8 år. Spillet er bygget med three.js og la
 2. Tryk på **Del** (firkanten med pilen op), og vælg **Føj til hjemmeskærm** og derefter **Tilføj**.
 3. Åbn spillet én gang fra ikonet med internet på. Derefter virker det offline.
 
-Safari og hjemmeskærms-appen gemmer hver for sig på iPad. Dyr og rekord fra Safari-fanen kommer derfor ikke med over i appen. Spil fra ikonet.
+Safari og hjemmeskærms-appen gemmer hver for sig på iPad. Dyr fra Safari-fanen kommer derfor ikke med over i appen. Spil fra ikonet.
 
 ## Udgiv en ny version
 
 1. Ret i `index.html`.
-2. Hæv tallet i `const CACHE_VERSION = 1;` øverst i `sw.js`, fx til 2. Ellers bliver iPad'en ved med at vise den gamle version.
+2. Hæv tallet i `const CACHE_VERSION = 2;` øverst i `sw.js`, fx til 3. Ellers bliver iPad'en ved med at vise den gamle version.
 3. Commit og push til `main`. GitHub Pages opdaterer siden efter 1-2 minutter. iPad'en henter den nye version næste gang spillet åbnes med internet. Nogle gange skal appen lukkes og åbnes igen.
 
-Gemte data (dyr, stjerner, rekord og lydvalg) ligger i localStorage under nøgler, der starter med `aeggejagt.`. Omdøb dem ikke, så forsvinder børnenes dyr.
+Gemte data ligger i localStorage under nøgler, der starter med `aeggejagt.`. Omdøb dem ikke, ellers forsvinder børnenes dyr.
+- `aeggejagt.dyr` indeholder dyr, stjerner, lager, have, opgaver og fundne steder. Gemte data fra version 1 bliver flyttet med automatisk.
+- `aeggejagt.musik` og `aeggejagt.effekter` gemmer lydvalgene.
+- `aeggejagt.kvalitet` gemmer det automatiske grafikniveau.
+- `aeggejagt.rekord` (fra version 1) bliver ikke brugt længere, men er bevaret.
 
-## Gør spillet lettere eller sværere (CONFIG øverst i `index.html`)
+## Juster spillet (CONFIG øverst i scriptet i `index.html`)
 
 | Ønske | Ret |
 |---|---|
-| Længere eller kortere runde | `roundTime` (sek.) |
-| Hurtigere figur | `player.speed` |
-| Flere æg | `eggs.startMax`, `eggs.endMax`, `eggs.spawnStart`/`spawnEnd` (lavere = oftere) |
-| Flere guldæg | `eggs.goldChance` (0-1) |
-| Langsommere eller færre sten | `rocks.speedStart`, `rocks.speedEnd`, `rocks.startCount`, `rocks.endCount` |
-| Lettere at hoppe over sten | `rocks.jumpClearHeight` (lavere) eller `player.jumpVelocity` (højere) |
+| Længere eller kortere døgn | `dayLength` (sek. for dag + nat) |
+| Hurtigere figur, højere hop, længere svæv | `player.speed`, `player.jump`, `player.glideFall` (lavere = svæver længere) |
+| Flere æg | `eggs.active` (antal på øen), `eggs.respawnEvery` (sek.) |
+| Flere stjerner og sommerfugle | `stars.count`, `stars.respawn`, `butterflies` |
+| Bær og frugt vokser hurtigere | `regrow.berry`, `regrow.apple`, `regrow.mushroom`, `regrow.seed` |
+| Flere dyr med ud | `companions.max` (valgte dyr), `companions.chainMax` (inkl. nye unger) |
 | Dyrene får behov langsommere | `home.decayPerHour` (lavere tal) |
+| Mad mætter mere | `home.basicFood`, `home.foodGain`, `home.favFoodGain` |
+| Hurtigere køkkenhave | `home.growSeconds` |
 | Hurtigere fremgang | `home.careXp`, `home.trainXp`, `home.playerXpPerLevel`, `home.petXpPerLevel` |
-| Flere stjerner | `home.dailyGift`, `home.trainStars`, `home.eggPrice` |
+| Ny ø (anden form) | `world.seed` |
 
 **Lyd:**
-- `audio.master` styrer den samlede lydstyrke.
-- `audio.music` styrer musikken (standard 0,4 = ca. 40 %).
-- `audio.sfx` styrer effekterne.
-- `audio.hurryTempo` styrer tempoet de sidste 15 sek.
-
-Knapperne 🎵 og 🔊 slår musik og effekter til og fra, og valget huskes.
+- `audio.master`, `audio.music` (0,4 = ca. 40 %) og `audio.sfx` styrer lydstyrken.
+- `audio.ambient` styrer naturlydene.
+- `audio.reverb` styrer efterklangen.
+- `audio.zoneFade` er crossfade-tiden mellem musikken ude, hjemme og om natten.
 
 ## Valg jeg har truffet
 
-- **Placering:** Spillet ligger i mappen `aeggejagt/` i repoet `familieekspressen`, fordi projektreglerne siger, at udviklingen skal ligge her. Familieekspressens egen side er ikke rørt.
-- **three.js:** Version **0.187.0** ligger i `vendor/` sammen med licensen. `three.module.js` importerer `three.core.js`, så begge filer ligger der og caches.
-- **Grafik:** Ingen modeller, billeder eller lydfiler. Alt er bygget af kugler, kegler, cylindre, kasser og kapsler med toon-shading. Skyggerne er "falske" (mørke cirkler), så iPad'en kan holde 60 fps.
-- **Lyd:** Én AudioContext, som låses op ved første berøring, og `navigator.audioSession.type = 'playback'`, så der er lyd, selv når iPad'en står på lydløs.
-  - Lyden går gennem tre kanaler: master, musik og effekter.
-  - Musikken kommer fra en lille sequencer med lookahead-planlægning og har fire spor: menu, hjem, spil og sejrsfanfare. Der er crossfade mellem sporene.
-- **Pleje i stedet for straf:** Dyrene dør aldrig og bliver aldrig rigtig triste. Man mister heller aldrig stjerner. Fejl i træningen giver bare "PRØV IGEN".
-- **iPad-detaljer** (efter iOS-PWA-guiden):
-  - `100vh` i stedet for `100%`/`dvh`, fordi det er korrekt ved kold start.
-  - Canvas-størrelsen beregnes ud fra `innerWidth`/`innerHeight`, med et loft over antal pixels af hensyn til hukommelsen.
-  - Canvas skifter kun størrelse, når målene faktisk ændrer sig (WebGL lækker ved hver resize).
-  - Efter rotation venter spillet, til målene passer med den nye retning, og joysticket nulstilles.
-  - Safe areas bruger `max(minimum, env(...))`, så der også er luft øverst i landskab.
-  - Swipe fra kanten (frem/tilbage i Safari-fanen) er blokeret.
-  - I hjemmeskærms-tilstand genberegnes safe areas ved opstart.
+- **Original verden:** Øen, figurerne og musikken er lavet til dette spil. Øen genereres ud fra et fast frø, så den er den samme hver gang.
+- **Grafik:** Ingen modeller, billeder eller lydfiler. Alt er bygget af primitiver med toon-shading.
+  - Himmel med solopgang, solnedgang og stjerner.
+  - Vand med bølger og glimt.
+  - Græs og blomster, der svajer i vinden.
+  - Rigtige skygger fra én lyskilde, der følger spilleren (1024-skyggekort).
+- **Ydelse:** Træer, græs, blomster og stjerner tegnes med instancing i bidder, og statiske ting smeltes sammen til ét mesh. Typisk er det ca. 120-170 tegnekald. Hvis iPad'en ikke kan holde tempoet, skruer spillet selv ned for opløsningen og derefter for skyggerne, og valget huskes.
+- **Lyd:**
+  - Én AudioContext, der låses op ved første berøring, med `navigator.audioSession.type = 'playback'`.
+  - Musik i fire spor (menu, ude, nat og hjemme) med rumklang og ekko. Musikken skifter blødt efter, hvor man er.
+  - Naturlyde: hav, vind, sø, fugle om dagen og fårekyllinger om natten.
+  - Fodtrin, der lyder forskelligt på græs, sand, sne, træ og i vand.
+- **Pleje i stedet for straf:** Der er ingen tidsgrænse, ingen fjender og ingen måde at dø eller miste ting på.
+- **iPad-detaljerne fra version 1 er bevaret:** `100vh`, pixelbudget for canvas, resize kun ved reel ændring, rotation med polling og nulstilling af joystick, safe areas, blokering af kant-swipe og pause ved `visibilitychange`.
 
 ## Filer
 
