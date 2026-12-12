@@ -135,6 +135,103 @@
   .big-btn:disabled { opacity: .6; }
   .row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
 
+  /* ---------- Dyrehjem ---------- */
+  #homeUI { position: fixed; inset: 0; z-index: 5; pointer-events: none; }
+  #homeUI button { pointer-events: auto; font-family: inherit; text-transform: uppercase; cursor: pointer; }
+  .home-top {
+    position: fixed; display: flex; gap: 10px; align-items: center;
+    top: max(20px, calc(env(safe-area-inset-top, 0px) + 10px));
+    left: max(16px, calc(env(safe-area-inset-left, 0px) + 10px));
+  }
+  .pet-bar {
+    position: fixed; left: 50%; transform: translateX(-50%); display: flex; gap: 10px; align-items: center;
+    top: max(96px, calc(env(safe-area-inset-top, 0px) + 86px));
+  }
+  .arrow {
+    width: 64px; height: 64px; border-radius: 50%; border: none; background: rgba(255,255,255,.9);
+    font-size: 26px; color: #5a3d2b; box-shadow: 0 4px 0 rgba(0,0,0,.12);
+  }
+  .arrow:disabled { opacity: .35; }
+  .pet-name {
+    min-width: 240px; border: none; border-radius: 28px; background: #fff; padding: 8px 22px;
+    font-size: clamp(26px, 4.2vmin, 40px); font-weight: 900; color: #ff6b3d; line-height: 1.1;
+    box-shadow: 0 5px 0 rgba(0,0,0,.12);
+  }
+  .pet-name small { display: block; font-size: 16px; color: #5a3d2b; font-weight: 800; margin-top: 2px; }
+  .home-bottom {
+    position: fixed; left: 50%; transform: translateX(-50%);
+    bottom: max(20px, calc(env(safe-area-inset-bottom, 0px) + 12px));
+    width: min(760px, calc(100vw - 32px - env(safe-area-inset-left, 0px) - env(safe-area-inset-right, 0px)));
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .stats {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
+    background: rgba(255,255,255,.9); border-radius: 24px; padding: 10px 14px; box-shadow: 0 5px 0 rgba(0,0,0,.1);
+  }
+  .stat { display: flex; align-items: center; gap: 6px; }
+  .stat span { font-size: 26px; }
+  .bar { flex: 1; height: 18px; border-radius: 9px; background: #eadfd6; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 50%; border-radius: 9px; background: #6cc551; transition: width .3s, background .3s; }
+  .actions { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; }
+  .act {
+    border: none; border-radius: 22px; background: #ff8a3d; color: #fff; font-weight: 900;
+    font-size: clamp(16px, 2.4vmin, 22px); padding: 8px 4px 10px; box-shadow: 0 6px 0 #c85f1d;
+    display: flex; flex-direction: column; align-items: center; gap: 2px; min-height: 92px; justify-content: center;
+  }
+  .act span { font-size: 38px; line-height: 1.1; }
+  .act:active { transform: translateY(5px); box-shadow: 0 1px 0 #c85f1d; }
+  .act[data-act="shop"] { background: #6cc551; box-shadow: 0 6px 0 #3f8f2f; }
+  .act[data-act="train"] { background: #8e7cf0; box-shadow: 0 6px 0 #5e4dc0; }
+  .act.dim { opacity: .5; }
+  .overlay { justify-content: flex-end; background: linear-gradient(to top, rgba(255,250,235,.85), rgba(255,250,235,0) 55%); }
+  .train-card { display: flex; flex-direction: column; align-items: center; gap: 12px; width: min(760px, 100%); }
+  .train-msg { font-size: clamp(28px, 5vmin, 46px) !important; color: #8e7cf0; }
+  .dots { display: flex; gap: 10px; min-height: 26px; }
+  .dots i { width: 24px; height: 24px; border-radius: 50%; background: #eadfd6; display: block; }
+  .dots i.ok { background: #6cc551; }
+  .tricks { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+  .trick {
+    width: 112px; height: 112px; border: none; border-radius: 26px; background: #8e7cf0; color: #fff;
+    font: inherit; font-weight: 900; font-size: 20px; box-shadow: 0 6px 0 #5e4dc0; cursor: pointer;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
+  }
+  .trick span { font-size: 42px; }
+  .trick.lit { background: #ffd166; color: #5a3d2b; box-shadow: 0 6px 0 #d6a300; transform: scale(1.08); }
+  .trick:disabled { opacity: .75; }
+  .big-btn.small { font-size: 26px; padding: 10px 36px; }
+  .small-title { font-size: clamp(48px, 9vmin, 90px); }
+  .shop { width: min(640px, 100%); max-height: calc(100vh - 290px); overflow-y: auto; touch-action: pan-y; }
+  .shop-item { display: flex; align-items: center; gap: 14px; padding: 10px 0; border-bottom: 3px dashed #f0e4da; }
+  .shop-item:last-child { border-bottom: none; }
+  .shop-item .ico { font-size: 44px; width: 60px; text-align: center; }
+  .shop-item .nm { flex: 1; text-align: left; font-size: clamp(20px, 3.2vmin, 28px); font-weight: 900; }
+  .shop-item button {
+    font: inherit; font-weight: 900; font-size: 22px; border: none; border-radius: 999px; padding: 10px 20px;
+    background: #ff8a3d; color: #fff; box-shadow: 0 5px 0 #c85f1d; min-width: 130px; cursor: pointer;
+  }
+  .shop-item button.on { background: #6cc551; box-shadow: 0 5px 0 #3f8f2f; }
+  .shop-item button:disabled { opacity: .45; }
+  .locked { font-size: 18px !important; color: #9b8576; }
+  .toast {
+    position: fixed; z-index: 30; left: 50%; transform: translateX(-50%);
+    top: max(180px, calc(env(safe-area-inset-top, 0px) + 170px));
+    background: #fff; border-radius: 26px; padding: 14px 28px; max-width: 90vw; text-align: center;
+    font-size: clamp(22px, 3.6vmin, 34px); font-weight: 900; color: #ff6b3d; box-shadow: 0 6px 0 rgba(0,0,0,.12);
+    pointer-events: none; animation: toastIn .3s ease-out;
+  }
+  @keyframes toastIn { from { opacity: 0; transform: translate(-50%, -20px); } to { opacity: 1; transform: translate(-50%, 0); } }
+  .popup.emote { font-size: 44px; text-shadow: none; animation-duration: 1.4s; }
+  @media (max-width: 700px) {
+    .actions { grid-template-columns: repeat(3, 1fr); }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+  }
+  #shopScreen { gap: 12px; background: rgba(255,250,235,.75); z-index: 12; }
+  @media (orientation: landscape) and (max-height: 900px) { #shopScreen .small-title { display: none; } .shop { max-height: calc(100vh - 170px); } }
+  @media (max-height: 640px) and (orientation: landscape) {
+    .act { min-height: 74px; } .act span { font-size: 30px; }
+    .pet-bar { top: max(20px, calc(env(safe-area-inset-top, 0px) + 10px)); }
+  }
+
   .popup {
     position: fixed; z-index: 7; pointer-events: none; font-weight: 900;
     font-size: clamp(30px, 5vmin, 52px); color: #fff;
@@ -180,12 +277,15 @@
 <section class="screen show" id="menuScreen">
   <h1 class="title">ÆGGEJAGT</h1>
   <div class="card">
-    <p>KLÆK ÆGGENE OG FÅ NYE VENNER!</p>
+    <p>PAS PÅ DINE DYR – OG FIND NYE ÆG!</p>
     <p>⭐ GULDÆG = 5 POINT</p>
     <p>PAS PÅ DE RULLENDE STEN!</p>
     <p id="menuRecord">REKORD: 0</p>
   </div>
-  <button class="big-btn" id="playBtn">SPIL</button>
+  <div class="row">
+    <button class="big-btn" id="playBtn">SPIL</button>
+    <button class="big-btn alt" id="homeBtn">🏡 MINE DYR</button>
+  </div>
 </section>
 
 <section class="screen" id="pauseScreen">
@@ -203,10 +303,65 @@
     <p class="big" id="endScore">0</p>
     <p id="endRecord">REKORD: 0</p>
     <p id="endNew" class="newrec hidden">NY REKORD!</p>
-    <p id="endFriends">VENNER MED HJEM: 0</p>
+    <p id="endStars">+0 ⭐</p>
+    <p id="endFriends"></p>
   </div>
-  <button class="big-btn" id="againBtn">SPIL IGEN</button>
+  <div class="row">
+    <button class="big-btn" id="againBtn">SPIL IGEN</button>
+    <button class="big-btn alt" id="endHomeBtn">🏡 MINE DYR</button>
+  </div>
 </section>
+
+<!-- Dyrehjem -->
+<div id="homeUI" class="hidden">
+  <div class="home-top">
+    <button class="iconbtn" id="homeBack" aria-label="TIL MENU">🏠</button>
+    <div class="pill" id="starPill">⭐ 0</div>
+    <div class="pill" id="levelPill">NIVEAU 1</div>
+  </div>
+  <div class="pet-bar">
+    <button class="arrow" id="petPrev" aria-label="FORRIGE DYR">◀</button>
+    <button class="pet-name" id="petName"><span id="petNameText">PIP</span><small id="petInfo">KYLLING · NIVEAU 1</small></button>
+    <button class="arrow" id="petNext" aria-label="NÆSTE DYR">▶</button>
+  </div>
+  <div class="home-bottom">
+    <div class="stats">
+      <div class="stat"><span>🍎</span><div class="bar"><i id="barHunger"></i></div></div>
+      <div class="stat"><span>💛</span><div class="bar"><i id="barJoy"></i></div></div>
+      <div class="stat"><span>🫧</span><div class="bar"><i id="barClean"></i></div></div>
+      <div class="stat"><span>⚡</span><div class="bar"><i id="barEnergy"></i></div></div>
+    </div>
+    <div class="actions">
+      <button class="act" data-act="feed"><span>🍎</span>MAD</button>
+      <button class="act" data-act="wash"><span>🛁</span>VASK</button>
+      <button class="act" data-act="play"><span>⚽</span>LEG</button>
+      <button class="act" data-act="sleep" id="sleepBtn"><span>🌙</span>SOV</button>
+      <button class="act" data-act="train"><span>🎓</span>TRÆN</button>
+      <button class="act" data-act="shop"><span>🛍️</span>BUTIK</button>
+    </div>
+  </div>
+</div>
+
+<section class="screen overlay" id="trainScreen">
+  <div class="card train-card">
+    <p class="train-msg" id="trainMsg">SE GODT EFTER!</p>
+    <div class="dots" id="trainDots"></div>
+    <div class="tricks" id="trickBtns"></div>
+    <button class="big-btn alt small" id="trainClose">FÆRDIG</button>
+  </div>
+</section>
+
+<section class="screen" id="shopScreen">
+  <h1 class="title small-title">BUTIK</h1>
+  <div class="card shop">
+    <p id="shopStars">⭐ 0</p>
+    <div id="shopList"></div>
+    <p class="locked" id="shopLocked"></p>
+  </div>
+  <button class="big-btn alt" id="shopClose">LUK</button>
+</section>
+
+<div id="toast" class="toast hidden"></div>
 
 <script type="module">
 import * as THREE from 'three';
@@ -267,7 +422,26 @@ const CONFIG = {
     pitchVariation: 0.05,     // ±5 % på gentagne lyde
   },
 
+  // Dyrehjem: pasning, pleje og træning (tidsbaseret – dyrene får behov i løbet af dagen)
+  home: {
+    maxPets: 12,              // max antal dyr i huset
+    startStars: 5,
+    dailyGift: 10,            // stjerner pr. dag man kigger forbi
+    eggPrice: 15,             // pris for et nyt æg i butikken
+    decayPerHour: { hunger: 8, joy: 6, clean: 5, energy: 5 }, // hvor hurtigt behov stiger (pr. time)
+    minStat: 15,              // dyrene bliver aldrig mere "trætte/sultne" end dette – ingen dør
+    careGain: { hunger: 30, joy: 25, clean: 35 },
+    sleepGainPerSec: 4,       // energi pr. sekund når dyret sover
+    careXp: 5,                // erfaring pr. pleje-handling
+    trainXp: 20,              // erfaring pr. vellykket træning
+    trainStars: 2,            // stjerner pr. vellykket træning
+    petXpPerLevel: 40,        // dyrets niveau-kurve (niveau × dette)
+    petMaxLevel: 20,
+    playerXpPerLevel: 30,     // spillerens niveau-kurve (låser nye dyrearter op)
+  },
+
   storage: {
+    pets: 'aeggejagt.dyr',
     record: 'aeggejagt.rekord',
     music: 'aeggejagt.musik',
     sfx: 'aeggejagt.effekter',
@@ -303,7 +477,8 @@ scene.fog = new THREE.Fog(SKY, 40, 95);
 const camera = new THREE.PerspectiveCamera(CONFIG.camera.fov, 1, 0.1, 200);
 camera.position.set(0, 16, 22);
 
-scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8fc77a, 1.6));
+const hemi = new THREE.HemisphereLight(0xfff6e0, 0x8fc77a, 1.6);
+scene.add(hemi);
 const sun = new THREE.DirectionalLight(0xffffff, 2.2);
 sun.position.set(8, 14, 6);
 scene.add(sun);
@@ -598,16 +773,154 @@ function buildDragon(gold) {
   return g;
 }
 
-const ANIMALS = {
-  chick: { build: buildChick, pip: 1.6 },
-  bunny: { build: () => buildBunny(), pip: 1.0 },
-  dragon: { build: () => buildDragon(false), pip: 0.7 },
-  goldDragon: { build: () => buildDragon(true), pip: 0.85 },
+function buildKitten() {
+  const g = new THREE.Group();
+  const C = 0xffb26b, L = 0xfff1e0;
+  part(GEO.sphere, C, [0.33, 0.32, 0.38], [0, 0.34, 0], g);
+  part(GEO.sphere, L, [0.22, 0.2, 0.18], [0, 0.3, 0.24], g);
+  part(GEO.sphere, C, [0.27, 0.25, 0.25], [0, 0.72, 0.14], g);
+  part(GEO.cone, C, [0.09, 0.18, 0.07], [-0.14, 0.98, 0.12], g, [0, 0, 0.25]);
+  part(GEO.cone, C, [0.09, 0.18, 0.07], [0.14, 0.98, 0.12], g, [0, 0, -0.25]);
+  part(GEO.cone, 0xffb3c7, [0.05, 0.1, 0.04], [-0.14, 0.96, 0.15], g, [0, 0, 0.25]);
+  part(GEO.cone, 0xffb3c7, [0.05, 0.1, 0.04], [0.14, 0.96, 0.15], g, [0, 0, -0.25]);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [-0.1, 0.77, 0.35], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [0.1, 0.77, 0.35], g);
+  part(GEO.sphereLow, 0xff8fab, [0.035, 0.03, 0.03], [0, 0.7, 0.39], g);
+  part(GEO.box, 0x8a6a55, [0.18, 0.012, 0.012], [-0.2, 0.69, 0.33], g, [0, 0, 0.1]);
+  part(GEO.box, 0x8a6a55, [0.18, 0.012, 0.012], [0.2, 0.69, 0.33], g, [0, 0, -0.1]);
+  part(GEO.capsule, C, [0.1, 0.35, 0.1], [0, 0.52, -0.42], g, [-0.6, 0, 0]);
+  return g;
+}
+function buildPuppy() {
+  const g = new THREE.Group();
+  const C = 0xd9a066, D = 0x8b5a3c, L = 0xfbe7c6;
+  part(GEO.sphere, C, [0.34, 0.33, 0.4], [0, 0.35, 0], g);
+  part(GEO.sphere, L, [0.2, 0.2, 0.16], [0, 0.32, 0.26], g);
+  part(GEO.sphere, C, [0.27, 0.26, 0.26], [0, 0.74, 0.14], g);
+  part(GEO.sphere, L, [0.14, 0.1, 0.12], [0, 0.66, 0.38], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.05, 0.04, 0.04], [0, 0.71, 0.49], g);
+  part(GEO.sphere, D, [0.08, 0.2, 0.13], [-0.25, 0.72, 0.12], g, [0, 0, 0.3]);
+  part(GEO.sphere, D, [0.08, 0.2, 0.13], [0.25, 0.72, 0.12], g, [0, 0, -0.3]);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [-0.1, 0.8, 0.35], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [0.1, 0.8, 0.35], g);
+  part(GEO.sphere, D, [0.12, 0.08, 0.1], [0.18, 0.5, -0.2], g);
+  part(GEO.cone, C, [0.07, 0.25, 0.07], [0, 0.55, -0.42], g, [-0.7, 0, 0]);
+  return g;
+}
+function buildPiglet() {
+  const g = new THREE.Group();
+  const C = 0xffb6c9, D = 0xff8fab;
+  part(GEO.sphere, C, [0.38, 0.33, 0.42], [0, 0.35, 0], g);
+  part(GEO.sphere, C, [0.27, 0.25, 0.25], [0, 0.7, 0.16], g);
+  part(GEO.cyl, D, [0.1, 0.06, 0.1], [0, 0.66, 0.42], g, [Math.PI / 2, 0, 0]);
+  part(GEO.sphereLow, 0xc75b7a, [0.02, 0.03, 0.02], [-0.035, 0.66, 0.455], g);
+  part(GEO.sphereLow, 0xc75b7a, [0.02, 0.03, 0.02], [0.035, 0.66, 0.455], g);
+  part(GEO.cone, D, [0.08, 0.14, 0.05], [-0.15, 0.94, 0.14], g, [0.5, 0, 0.3]);
+  part(GEO.cone, D, [0.08, 0.14, 0.05], [0.15, 0.94, 0.14], g, [0.5, 0, -0.3]);
+  part(GEO.sphereLow, 0x2b2b2b, [0.04, 0.05, 0.04], [-0.1, 0.77, 0.36], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.04, 0.05, 0.04], [0.1, 0.77, 0.36], g);
+  part(GEO.sphereLow, D, [0.07, 0.07, 0.07], [0, 0.45, -0.42], g);
+  return g;
+}
+function buildPanda() {
+  const g = new THREE.Group();
+  const W = 0xf7f7f2, B = 0x33302e;
+  part(GEO.sphere, W, [0.38, 0.36, 0.38], [0, 0.37, 0], g);
+  part(GEO.sphere, B, [0.13, 0.13, 0.13], [-0.32, 0.4, 0.12], g);
+  part(GEO.sphere, B, [0.13, 0.13, 0.13], [0.32, 0.4, 0.12], g);
+  part(GEO.sphere, W, [0.29, 0.27, 0.27], [0, 0.78, 0.12], g);
+  part(GEO.sphere, B, [0.09, 0.09, 0.07], [-0.19, 1.0, 0.1], g);
+  part(GEO.sphere, B, [0.09, 0.09, 0.07], [0.19, 1.0, 0.1], g);
+  part(GEO.sphere, B, [0.08, 0.1, 0.04], [-0.11, 0.8, 0.34], g, [0, 0, 0.4]);
+  part(GEO.sphere, B, [0.08, 0.1, 0.04], [0.11, 0.8, 0.34], g, [0, 0, -0.4]);
+  part(GEO.sphereLow, 0xffffff, [0.025, 0.03, 0.02], [-0.1, 0.82, 0.375], g);
+  part(GEO.sphereLow, 0xffffff, [0.025, 0.03, 0.02], [0.1, 0.82, 0.375], g);
+  part(GEO.sphereLow, B, [0.045, 0.035, 0.035], [0, 0.72, 0.38], g);
+  return g;
+}
+function buildUnicorn() {
+  const g = new THREE.Group();
+  const W = 0xfffafa;
+  for (const [x, z] of [[-0.16, 0.18], [0.16, 0.18], [-0.16, -0.2], [0.16, -0.2]]) part(GEO.cyl, W, [0.07, 0.3, 0.07], [x, 0.15, z], g);
+  part(GEO.sphere, W, [0.34, 0.3, 0.44], [0, 0.48, 0], g);
+  part(GEO.sphere, W, [0.24, 0.24, 0.24], [0, 0.86, 0.24], g);
+  part(GEO.sphere, 0xffd6e5, [0.15, 0.12, 0.15], [0, 0.78, 0.44], g);
+  part(GEO.cone, goldMat, [0.05, 0.3, 0.05], [0, 1.18, 0.3], g, [0.3, 0, 0]);
+  part(GEO.sphereLow, 0x2b2b2b, [0.04, 0.05, 0.04], [-0.11, 0.9, 0.42], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.04, 0.05, 0.04], [0.11, 0.9, 0.42], g);
+  const mane = [0xff8fab, 0xffd166, 0x9bf6ff, 0xcdb4ff];
+  mane.forEach((c, i) => part(GEO.sphereLow, c, [0.1, 0.1, 0.1], [0, 1.04 - i * 0.12, 0.1 - i * 0.08], g));
+  part(GEO.sphereLow, 0xcdb4ff, [0.1, 0.14, 0.1], [0, 0.55, -0.45], g);
+  part(GEO.sphereLow, 0xff8fab, [0.08, 0.12, 0.08], [0, 0.4, -0.52], g);
+  return g;
+}
+
+// Dyrearter: navn, hvornår de låses op (spillerniveau), lyd og hvor pynt sidder
+const SPECIES = {
+  chick:      { name: 'KYLLING',    unlock: 1,  pip: 1.6,  build: buildChick,               head: [0.97, 0.12], food: 'corn' },
+  bunny:      { name: 'KANIN',      unlock: 1,  pip: 1.0,  build: buildBunny,               head: [0.98, 0.15], food: 'carrot' },
+  dragon:     { name: 'DRAGE',      unlock: 1,  pip: 0.7,  build: () => buildDragon(false), head: [0.99, 0.22], food: 'berry' },
+  goldDragon: { name: 'GULDDRAGE',  unlock: 99, pip: 0.85, build: () => buildDragon(true),  head: [0.99, 0.22], food: 'berry' }, // kun fra guldæg
+  kitten:     { name: 'KAT',        unlock: 3,  pip: 1.3,  build: buildKitten,              head: [0.97, 0.14], food: 'fish' },
+  puppy:      { name: 'HUND',       unlock: 5,  pip: 0.9,  build: buildPuppy,               head: [1.0, 0.14],  food: 'bone' },
+  piglet:     { name: 'GRIS',       unlock: 7,  pip: 1.1,  build: buildPiglet,              head: [0.95, 0.16], food: 'apple' },
+  panda:      { name: 'PANDA',      unlock: 10, pip: 0.8,  build: buildPanda,               head: [1.05, 0.12], food: 'bamboo' },
+  unicorn:    { name: 'ENHJØRNING', unlock: 14, pip: 1.4,  build: buildUnicorn,             head: [1.1, 0.24],  food: 'cake' },
 };
+
+// Pynt (købes i butikken, kan tages på alle dyr)
+const ACCESSORIES = {
+  flower: { name: 'BLOMST',   price: 4,  icon: '🌸', build(g) {
+    part(GEO.sphereLow, 0xffd166, [0.06, 0.06, 0.06], [0.14, 0.02, 0], g);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; part(GEO.sphereLow, 0xff8fab, [0.06, 0.06, 0.04], [0.14 + Math.cos(a) * 0.08, 0.02 + Math.sin(a) * 0.08, 0], g); }
+  } },
+  bow:    { name: 'SLØJFE',   price: 6,  icon: '🎀', build(g) {
+    part(GEO.cone, 0xff6f91, [0.08, 0.14, 0.05], [-0.08, 0.02, 0], g, [0, 0, Math.PI / 2]);
+    part(GEO.cone, 0xff6f91, [0.08, 0.14, 0.05], [0.08, 0.02, 0], g, [0, 0, -Math.PI / 2]);
+    part(GEO.sphereLow, 0xff4d79, [0.045, 0.045, 0.045], [0, 0.02, 0], g);
+  } },
+  hat:    { name: 'HAT',      price: 6,  icon: '🎩', build(g) {
+    part(GEO.cyl, 0x5a3d8a, [0.2, 0.03, 0.2], [0, 0, 0], g);
+    part(GEO.cyl, 0x5a3d8a, [0.12, 0.2, 0.12], [0, 0.1, 0], g);
+    part(GEO.cyl, 0xff6b6b, [0.125, 0.04, 0.125], [0, 0.04, 0], g);
+  } },
+  scarf:  { name: 'HALSTØRKLÆDE', price: 8, icon: '🧣', neck: true, build(g) {
+    part(GEO.cyl, 0xe5484d, [0.27, 0.08, 0.27], [0, 0, 0], g);
+    part(GEO.box, 0xe5484d, [0.08, 0.2, 0.03], [0.1, -0.1, 0.25], g, [0, 0, 0.2]);
+  } },
+  crown:  { name: 'KRONE',    price: 25, icon: '👑', build(g) {
+    part(GEO.cyl, goldMat, [0.14, 0.07, 0.14], [0, 0.035, 0], g);
+    for (let i = 0; i < 5; i++) { const a = i / 5 * Math.PI * 2; part(GEO.cone, goldMat, [0.03, 0.08, 0.03], [Math.cos(a) * 0.12, 0.11, Math.sin(a) * 0.12], g); }
+    part(GEO.sphereLow, 0xe5484d, [0.03, 0.03, 0.03], [0, 0.04, 0.14], g);
+  } },
+};
+
+// Tricks der kan trænes (låses op med dyrets niveau)
+const TRICKS = [
+  { id: 'hop',   name: 'HOP',     icon: '⬆️', level: 1 },
+  { id: 'spin',  name: 'SNURRE',  icon: '🔄', level: 1 },
+  { id: 'sit',   name: 'SID',     icon: '⬇️', level: 3 },
+  { id: 'wave',  name: 'VINK',    icon: '👋', level: 5 },
+  { id: 'roll',  name: 'RUL',     icon: '🌀', level: 8 },
+  { id: 'dance', name: 'DANS',    icon: '💃', level: 12 },
+];
+
+function attachAccessory(animalRoot, body, type, accId) {
+  const old = body.getObjectByName('acc');
+  if (old) removeObject(old);
+  if (!accId || !ACCESSORIES[accId]) return;
+  const A = ACCESSORIES[accId], [hy, hz] = SPECIES[type].head;
+  const g = new THREE.Group();
+  g.name = 'acc';
+  if (A.neck) g.position.set(0, hy - 0.42, hz * 0.6);
+  else g.position.set(0, hy - 0.04, hz);
+  A.build(g);
+  body.add(g);
+}
 
 function createAnimal(type, pos) {
   const root = new THREE.Group();
-  const body = ANIMALS[type].build();
+  const body = SPECIES[type].build();
   root.add(body);
   root.add(makeShadow(0.42));
   root.position.copy(pos);
@@ -620,7 +933,28 @@ function hatchEgg(egg) {
   const pos = egg.root.position.clone();
   removeObject(egg.root);
   eggs.splice(eggs.indexOf(egg), 1);
+  hatchFX(pos, egg);
 
+  // dyr
+  const type = egg.gold ? 'goldDragon' : randomSpecies();
+  const animal = createAnimal(type, pos);
+  animal.y = 0; animal.vy = 5;
+  followers.push(animal);
+
+  const pts = egg.gold ? CONFIG.eggs.goldPoints : CONFIG.eggs.normalPoints;
+  game.score += pts;
+  game.friends = followers.length;
+  updateHUD();
+  showPopup(`+${pts}`, pos, egg.gold);
+
+  Sound.sfx('pop');
+  Sound.sfx('crack', 0.06);
+  Sound.sfx('pip', 0.25, SPECIES[type].pip);
+  if (egg.gold) Sound.sfx('sparkle', 0.1);
+}
+
+// Skallen springer + gnister (bruges både i Æggejagt og i Dyrehjemmet)
+function hatchFX(pos, egg) {
   // skalhalvdele
   const shellMat = egg.gold ? goldMat : toon(egg.color, { side: THREE.DoubleSide });
   const top = new THREE.Mesh(GEO.shellTop, shellMat);
@@ -647,24 +981,6 @@ function hatchEgg(egg) {
     effects.push({ mesh: s, vel: new THREE.Vector3(Math.cos(ang) * sp, rand(3, 7), Math.sin(ang) * sp), spin: new THREE.Vector3(rand(-10, 10), rand(-10, 10), 0), life: 0, max: rand(0.5, 0.8), base: s.scale.clone(), ground: 0.05, gravity: 12 });
   }
 
-  // dyr
-  let type;
-  if (egg.gold) type = 'goldDragon';
-  else type = ['chick', 'bunny', 'dragon'][Math.floor(Math.random() * 3)];
-  const animal = createAnimal(type, pos);
-  animal.y = 0; animal.vy = 5;
-  followers.push(animal);
-
-  const pts = egg.gold ? CONFIG.eggs.goldPoints : CONFIG.eggs.normalPoints;
-  game.score += pts;
-  game.friends = followers.length;
-  updateHUD();
-  showPopup(`+${pts}`, pos, egg.gold);
-
-  Sound.sfx('pop');
-  Sound.sfx('crack', 0.06);
-  Sound.sfx('pip', 0.25, ANIMALS[type].pip);
-  if (egg.gold) Sound.sfx('sparkle', 0.1);
 }
 
 function loseAnimal(fromPos) {
@@ -865,19 +1181,21 @@ function showScreen(name) {
   joyZone.classList.toggle('hidden', game.state !== 'play');
   jumpBtn.classList.toggle('hidden', game.state !== 'play');
   joyHint.classList.toggle('hidden', !(game.state === 'play' && game.showHint));
+  document.getElementById('homeUI').classList.toggle('hidden', game.state !== 'home');
+  if (game.state !== 'home') closeHomeOverlays();
   if (game.state !== 'play') endJoy();
 }
 
 const _proj = new THREE.Vector3();
-function showPopup(text, pos, gold) {
-  _proj.set(pos.x, 1.4, pos.z).project(camera);
+function showPopup(text, pos, gold, y = 1.4, cls = '') {
+  _proj.set(pos.x, y, pos.z).project(camera);
   const el = document.createElement('div');
-  el.className = 'popup' + (gold ? ' gold' : '');
+  el.className = 'popup' + (gold ? ' gold' : '') + (cls ? ' ' + cls : '');
   el.textContent = text;
   el.style.left = `${(_proj.x + 1) / 2 * window.innerWidth}px`;
   el.style.top = `${(1 - _proj.y) / 2 * window.innerHeight}px`;
   document.body.appendChild(el);
-  setTimeout(() => el.remove(), 950);
+  setTimeout(() => el.remove(), cls ? 1450 : 950);
 }
 
 /* =====================================================================
@@ -959,6 +1277,13 @@ const Sound = (() => {
     wiii() { const v = vary(); tone({ freq: 600 * v, to: 1500 * v, dur: 0.45, vol: 0.12, type: 'sine', attack: 0.02 }); },
     tick() { tone({ freq: 1250, dur: 0.05, vol: 0.12, type: 'sine', attack: 0.002 }); },
     click() { tone({ freq: 1100 * vary(), to: 800, dur: 0.04, vol: 0.12, type: 'triangle', attack: 0.002 }); },
+    munch() { for (let i = 0; i < 3; i++) noise({ dur: 0.07, vol: 0.12, type: 'lowpass', freq: 900 * vary(), when: i * 0.18 }); },
+    splash() { noise({ dur: 0.35, vol: 0.12, type: 'bandpass', freq: 1200, q: 0.6, attack: 0.03 });
+      for (let i = 0; i < 4; i++) tone({ freq: rand(700, 1300), to: rand(1400, 2000), dur: 0.07, vol: 0.06, when: 0.1 + i * 0.09 }); },
+    boing() { const v = vary(); tone({ freq: 200 * v, to: 500 * v, dur: 0.25, vol: 0.16, type: 'sine' }); tone({ freq: 500 * v, to: 260 * v, dur: 0.2, vol: 0.08, when: 0.2 }); },
+    oops() { const v = vary(); tone({ freq: 520 * v, to: 380 * v, dur: 0.22, vol: 0.14, type: 'triangle' }); tone({ freq: 440 * v, to: 330 * v, dur: 0.25, vol: 0.12, type: 'triangle', when: 0.2 }); },
+    levelup() { [60, 64, 67, 72, 76, 79, 84].forEach((m, i) => tone({ freq: mtof(m), dur: 0.3, vol: 0.12, type: 'triangle', when: i * 0.07 })); },
+    note(m) { tone({ freq: mtof(m), dur: 0.3, vol: 0.14, type: 'triangle' }); },
   };
   function sfx(name, delay = 0, arg) {
     if (!ctx || !sfxOn || ctx.state !== 'running') return;
@@ -996,6 +1321,25 @@ const Sound = (() => {
           C3 . . . G2 . . .   F2 . . . C3 . . .   G2 . . . D3 . . .   C3 . . . . . . .`) },
       ],
       hat: '. . x . . . x .',
+      kick: '',
+    },
+    // Hyggelig hjemme-musik: blød marimba, langsom
+    home: {
+      bpm: 96, stepsPerBeat: 2, loop: true,
+      voices: [
+        { type: 'sine', vol: 0.24, decay: 0.45, notes: parse(`
+          E5 . G5 . A5 . G5 .   E5 . D5 . C5 . . .
+          D5 . E5 . F5 . A5 .   G5 . . . . . . .
+          E5 . G5 . A5 . C6 .   B5 . A5 . G5 . . .
+          F5 . E5 . D5 . E5 .   C5 . . . . . . .`) },
+        { type: 'sine', vol: 0.08, decay: 0.3, notes: parse(`
+          . C6 . . . C6 . .   . G5 . . . E5 . .   . A5 . . . F5 . .   . B5 . . . D6 . .
+          . C6 . . . C6 . .   . A5 . . . F5 . .   . B5 . . . D6 . .   . C6 . . . . . .`) },
+        { type: 'triangle', vol: 0.24, decay: 0.8, notes: parse(`
+          C3 . . . G2 . . .   A2 . . . E2 . . .   F2 . . . C3 . . .   G2 . . . D3 . . .
+          C3 . . . G2 . . .   F2 . . . C3 . . .   G2 . . . D3 . . .   C3 . . . . . . .`) },
+      ],
+      hat: '. . . . x . . .',
       kick: '',
     },
     // Glad spilmusik: chiptune/marimba, C – Am – F – G
@@ -1150,7 +1494,635 @@ sfxBtn.addEventListener('click', () => { Sound.setSfx(!Sound.sfxOn); refreshSoun
 refreshSoundButtons();
 
 /* =====================================================================
-   10. GAME LOOP OG STATE MACHINE (menu, spil, pause, slut)
+   10. DYREHJEM – pasning, pleje, træning, butik og fremgang
+   ===================================================================== */
+const HOME = CONFIG.home;
+const PET_NAMES = ['PIP', 'BOLLE', 'NUSSE', 'LUNA', 'MILO', 'SOFUS', 'TULLE', 'FNUG', 'PRIK', 'SMULE', 'HOPSA',
+  'MUFFIN', 'KRUMME', 'BASSE', 'PJUSKE', 'FRIDA', 'BOLCHE', 'KLATTEN', 'PUSLING', 'SNUDE', 'TOTTE', 'GULDKLUMP', 'PLET', 'VILLY'];
+const STAT_KEYS = ['hunger', 'joy', 'clean', 'energy'];
+
+// ---------- gemt data (localStorage, try/catch) ----------
+function defaultSave() {
+  return { v: 1, stars: HOME.startStars, xp: 0, pets: [], sel: 0, lastGift: '', nextId: 1, owned: [] };
+}
+function loadSave() {
+  try {
+    const raw = localStorage.getItem(CONFIG.storage.pets);
+    if (!raw) return defaultSave();
+    const data = Object.assign(defaultSave(), JSON.parse(raw));
+    data.pets = (data.pets || []).filter((p) => p && SPECIES[p.type]);
+    return data;
+  } catch (_) { return defaultSave(); }
+}
+const save = loadSave();
+function persist() { storageSet(CONFIG.storage.pets, JSON.stringify(save)); }
+
+// ---------- niveauer ----------
+function levelFrom(xp, per, max) {
+  let lv = 1;
+  while (lv < max && xp >= per * lv) { xp -= per * lv; lv++; }
+  return { lv, rest: xp, need: per * lv };
+}
+function playerLevel() { return levelFrom(save.xp, HOME.playerXpPerLevel, 30).lv; }
+function randomSpecies() {
+  const lv = playerLevel();
+  const list = Object.keys(SPECIES).filter((k) => SPECIES[k].unlock <= lv);
+  return list[Math.floor(Math.random() * list.length)];
+}
+function addPlayerXp(n) {
+  const before = playerLevel();
+  save.xp += n;
+  const after = playerLevel();
+  if (after > before) {
+    const fresh = Object.keys(SPECIES).filter((k) => SPECIES[k].unlock > before && SPECIES[k].unlock <= after);
+    toast(`DU ER NU NIVEAU ${after}!` + (fresh.length ? ` NYE ÆG: ${fresh.map((k) => SPECIES[k].name).join(', ')}` : ''));
+    Sound.sfx('levelup');
+  }
+}
+function addPetXp(p, n) {
+  if (p.level >= HOME.petMaxLevel) return;
+  p.xp += n;
+  while (p.level < HOME.petMaxLevel && p.xp >= HOME.petXpPerLevel * p.level) {
+    p.xp -= HOME.petXpPerLevel * p.level;
+    p.level++;
+    const trick = TRICKS.find((t) => t.level === p.level);
+    toast(`${p.name} ER NU NIVEAU ${p.level}!` + (trick ? ` NYT TRICK: ${trick.name}` : ''));
+    Sound.sfx('levelup', 0.2);
+    const hp = homePets.find((h) => h.data === p);
+    if (hp) { sparkleAt(hp.root.position, true); playAnim(hp, 'dance', 1.6); }
+  }
+}
+
+// ---------- dyr ----------
+function addPet(type) {
+  const used = new Set(save.pets.map((p) => p.name));
+  const free = PET_NAMES.filter((n) => !used.has(n));
+  const name = free.length ? free[Math.floor(Math.random() * free.length)] : `VEN ${save.nextId}`;
+  const p = { id: save.nextId++, type, name, level: 1, xp: 0, hunger: 70, joy: 80, clean: 90, energy: 80,
+    acc: null, sleeping: false, last: Date.now() };
+  save.pets.push(p);
+  return p;
+}
+// Behov stiger langsomt i virkeligheden – også når spillet er lukket. Ingen dyr dør.
+function applyDecay(p, now) {
+  const hrs = (now - (p.last || now)) / 3.6e6;
+  p.last = now;
+  if (!(hrs > 0)) return;
+  const D = HOME.decayPerHour;
+  for (const k of ['hunger', 'joy', 'clean']) if (p[k] > HOME.minStat) p[k] = Math.max(HOME.minStat, p[k] - D[k] * hrs);
+  if (p.sleeping) {
+    p.energy = Math.min(100, p.energy + HOME.sleepGainPerSec * 3600 * hrs);
+  } else if (p.energy > HOME.minStat) p.energy = Math.max(HOME.minStat, p.energy - D.energy * hrs);
+}
+
+// ---------- 3D: dyr i hjemmet ----------
+const homePets = [];   // { data, root, body, target, wait, anim, busy, emote }
+const homeProps = [];  // mad, bold osv.
+const STAGE = new THREE.Vector3(0, 0, 3);
+const PET_SCALE = 1.35; // dyrene vises lidt større derhjemme
+let train = null;
+let homeSaveTimer = 0, uiTimer = 0, zzzTimer = 0;
+
+function selectedHP() { return homePets[save.sel] || null; }
+
+function spawnHomePet(p, pos, pop) {
+  const root = new THREE.Group();
+  const body = SPECIES[p.type].build();
+  root.add(body);
+  root.add(makeShadow(0.45));
+  root.position.copy(pos);
+  root.rotation.y = rand(-0.5, 0.5);
+  attachAccessory(root, body, p.type, p.acc);
+  scene.add(root);
+  const hp = { data: p, root, body, target: null, wait: rand(0, 2), anim: null, busy: 0, emote: rand(2, 5), hop: 0, popT: pop ? 0 : 1 };
+  root.scale.setScalar(pop ? 0.001 : PET_SCALE);
+  return hp;
+}
+function randomHomeSpot() {
+  for (let i = 0; i < 30; i++) {
+    const a = Math.random() * Math.PI * 2, r = rand(2.5, R - 2.5);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (TREES.some((t) => Math.hypot(t.x - x, t.z - z) < 1.8)) continue;
+    if (Math.hypot(x - STAGE.x, z - STAGE.z) < 2.2) continue;
+    return new THREE.Vector3(x, 0, z);
+  }
+  return new THREE.Vector3(rand(-4, 4), 0, rand(-6, -2));
+}
+function buildHomePets() {
+  clearHome();
+  save.pets.forEach((p, i) => {
+    const pos = i === save.sel ? STAGE.clone() : randomHomeSpot();
+    homePets.push(spawnHomePet(p, pos, false));
+  });
+}
+function clearHome() {
+  hemi.intensity = 1.6; sun.intensity = 2.2; // dagslys igen
+  for (const hp of homePets) removeObject(hp.root);
+  for (const pr of homeProps) removeObject(pr.mesh);
+  homePets.length = 0;
+  homeProps.length = 0;
+  if (train) stopTraining();
+}
+
+function enterHome() {
+  clearRound();
+  game.state = 'home';
+  const now = Date.now();
+  save.pets.forEach((p) => { applyDecay(p, now); if (p.sleeping && p.energy >= 100) p.sleeping = false; });
+  if (!save.pets.length) {
+    const p = addPet('chick'); p.name = 'PIP';
+    setTimeout(() => toast('HEJ! DET HER ER PIP. PAS GODT PÅ DEN!'), 400);
+  }
+  save.sel = clamp(save.sel, 0, save.pets.length - 1);
+  // dagens gave
+  const d = new Date(), today = `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  if (save.lastGift !== today) {
+    save.lastGift = today;
+    save.stars += HOME.dailyGift;
+    setTimeout(() => { toast(`DAGENS GAVE: +${HOME.dailyGift} ⭐`); Sound.sfx('sparkle'); }, 1600);
+  }
+  buildHomePets();
+  player.root.position.set(-2.3, 0, 2.2);
+  player.facing = 0.7; player.root.rotation.y = 0.7;
+  player.body.visible = true;
+  persist();
+  refreshHomeUI(true);
+  showScreen(null);
+  Sound.playTrack('home');
+}
+
+// ---------- animationer ----------
+function playAnim(hp, type, dur) { hp.anim = { type, t: 0, dur }; hp.busy = Math.max(hp.busy, dur); }
+
+function updateHomePet(hp, dt, t, isSel) {
+  const p = hp.data, pos = hp.root.position;
+  if (hp.popT < 1) { hp.popT = Math.min(1, hp.popT + dt / 0.5); hp.root.scale.setScalar(Math.max(0.001, easeOutBack(hp.popT) * PET_SCALE)); }
+  hp.busy = Math.max(0, hp.busy - dt);
+
+  // bevægelse: valgt dyr går til scenen, de andre vandrer rundt
+  let target = null;
+  if (isSel) target = STAGE;
+  else if (!p.sleeping) {
+    hp.wait -= dt;
+    if ((!hp.target || hp.root.position.distanceTo(hp.target) < 0.2) && hp.wait <= 0) { hp.target = randomHomeSpot(); hp.wait = rand(1.5, 5); }
+    if (hp.wait <= 0 || (hp.target && hp.root.position.distanceTo(hp.target) > 0.2)) target = hp.target;
+  }
+  let moving = false;
+  if (target && !p.sleeping && !(isSel && hp.anim)) {
+    const dx = target.x - pos.x, dz = target.z - pos.z, d = Math.hypot(dx, dz);
+    if (d > 0.08) {
+      const sp = (isSel ? 2.6 : 1.1) * dt;
+      const m = Math.min(d, sp);
+      pos.x += dx / d * m; pos.z += dz / d * m;
+      moving = true;
+      const want = Math.atan2(dx, dz);
+      let diff = want - hp.root.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      hp.root.rotation.y += diff * (1 - Math.exp(-8 * dt));
+    } else if (isSel) {
+      // vend mod kameraet
+      let diff = 0 - hp.root.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      hp.root.rotation.y += diff * (1 - Math.exp(-5 * dt));
+    }
+  }
+  if (moving) hp.hop += dt * 12;
+
+  // animation
+  let y = moving ? Math.abs(Math.sin(hp.hop)) * 0.15 : 0, rx = 0, ry = 0, rz = 0, sx = 1, sy = 1;
+  if (hp.anim) {
+    const a = hp.anim; a.t += dt; const k = Math.min(1, a.t / a.dur);
+    switch (a.type) {
+      case 'hop': y = Math.sin(Math.PI * k) * 1.1; break;
+      case 'spin': ry = k * Math.PI * 2; y = Math.sin(Math.PI * k) * 0.3; break;
+      case 'sit': { const q = Math.sin(Math.PI * k); sy = 1 - 0.3 * q; sx = 1 + 0.15 * q; break; }
+      case 'wave': rz = Math.sin(k * Math.PI * 6) * 0.35; y = Math.sin(Math.PI * k) * 0.1; break;
+      case 'roll': rx = -k * Math.PI * 2; y = Math.sin(Math.PI * k) * 0.7; break;
+      case 'dance': rz = Math.sin(k * Math.PI * 8) * 0.3; y = Math.abs(Math.sin(k * Math.PI * 4)) * 0.4; ry = Math.sin(k * Math.PI * 2) * 0.8; break;
+      case 'eat': sy = 1 + Math.sin(a.t * 18) * 0.06; rx = 0.22; break;
+      case 'wash': rz = Math.sin(a.t * 14) * 0.12; sy = 1 + Math.sin(a.t * 9) * 0.05; break;
+      case 'happy': y = Math.abs(Math.sin(k * Math.PI * 3)) * 0.45; break;
+      case 'no': ry = Math.sin(k * Math.PI * 4) * 0.4; break;
+    }
+    if (k >= 1) hp.anim = null;
+  }
+  if (p.sleeping && !hp.anim) { rz = 1.35; y = 0.12; sy = 1 + Math.sin(t * 2) * 0.03; }
+  else if (!moving && !hp.anim) sy = 1 + Math.sin(t * 2.4 + p.id) * 0.025; // trækker vejret
+  hp.body.position.y = y;
+  hp.body.rotation.set(rx, ry, rz);
+  hp.body.scale.set(sx, sy, sx);
+
+  // små humør-bobler over det valgte dyr
+  if (isSel && !hp.anim) {
+    hp.emote -= dt;
+    if (hp.emote <= 0) {
+      hp.emote = rand(4, 7);
+      if (p.sleeping) { /* Zzz håndteres separat */ }
+      else {
+        const low = STAT_KEYS.reduce((a, k) => (p[k] < p[a] ? k : a), 'hunger');
+        if (p[low] < 35) showPopup({ hunger: '🍎', joy: '💛', clean: '🫧', energy: '😴' }[low], pos, false, 1.7, 'emote');
+        else if (STAT_KEYS.every((k) => p[k] > 70)) showPopup('❤️', pos, false, 1.7, 'emote');
+      }
+    }
+  }
+}
+
+function updateHome(dt, t) {
+  const now = Date.now();
+  const sel = selectedHP();
+  homePets.forEach((hp, i) => {
+    applyDecay(hp.data, now);
+    if (hp.data.sleeping && hp.data.energy >= 100) {
+      hp.data.sleeping = false;
+      if (i === save.sel) { toast(`${hp.data.name} ER VÅGEN OG FRISK!`); playAnim(hp, 'happy', 1); refreshHomeUI(true); }
+    }
+    updateHomePet(hp, dt, t, i === save.sel);
+  });
+  // props (mad, bold)
+  for (let i = homeProps.length - 1; i >= 0; i--) {
+    const pr = homeProps[i];
+    pr.t += dt;
+    pr.update(pr, Math.min(1, pr.t / pr.dur));
+    if (pr.t >= pr.dur) { removeObject(pr.mesh); homeProps.splice(i, 1); }
+  }
+  // nat-stemning og Zzz når det valgte dyr sover
+  const sleeping = sel && sel.data.sleeping;
+  hemi.intensity += ((sleeping ? 0.7 : 1.6) - hemi.intensity) * (1 - Math.exp(-2 * dt));
+  sun.intensity += ((sleeping ? 0.6 : 2.2) - sun.intensity) * (1 - Math.exp(-2 * dt));
+  if (sleeping) {
+    zzzTimer -= dt;
+    if (zzzTimer <= 0) { zzzTimer = 1.3; showPopup('Z', sel.root.position, false, 1.2, 'emote'); }
+  }
+  uiTimer -= dt;
+  if (uiTimer <= 0) { uiTimer = 0.25; refreshHomeUI(false); }
+  homeSaveTimer -= dt;
+  if (homeSaveTimer <= 0) { homeSaveTimer = 5; persist(); }
+}
+
+// ---------- effekter ----------
+function sparkleAt(pos, gold) {
+  const colors = gold ? [0xffe066, 0xfff3b0, 0xffffff] : [0xffffff, 0xff8fab, 0xffd166];
+  for (let i = 0; i < (gold ? 22 : 12); i++) {
+    const s = new THREE.Mesh(GEO.box, basic(colors[i % colors.length]));
+    s.scale.setScalar(rand(0.07, 0.14));
+    s.position.set(pos.x, 0.8, pos.z);
+    scene.add(s);
+    const a = Math.random() * Math.PI * 2, sp = rand(1.5, 4);
+    effects.push({ mesh: s, vel: new THREE.Vector3(Math.cos(a) * sp, rand(3, 6), Math.sin(a) * sp), spin: new THREE.Vector3(rand(-8, 8), rand(-8, 8), 0), life: 0, max: rand(0.6, 0.9), base: s.scale.clone(), ground: 0.05, gravity: 10 });
+  }
+}
+function bubblesAt(pos) {
+  for (let i = 0; i < 18; i++) {
+    const b = new THREE.Mesh(GEO.sphereLow, toon(i % 3 ? 0xffffff : 0xbde9ff));
+    b.scale.setScalar(rand(0.06, 0.16));
+    b.position.set(pos.x + rand(-0.5, 0.5), rand(0.2, 0.9), pos.z + rand(-0.4, 0.5));
+    scene.add(b);
+    effects.push({ mesh: b, vel: new THREE.Vector3(rand(-0.3, 0.3), rand(0.6, 1.4), rand(-0.3, 0.3)), spin: new THREE.Vector3(), life: 0, max: rand(1.0, 1.8), base: b.scale.clone(), ground: -10, gravity: -0.4 });
+  }
+}
+function buildFood(kind) {
+  const g = new THREE.Group();
+  switch (kind) {
+    case 'carrot': part(GEO.cone, 0xff8c1a, [0.09, 0.35, 0.09], [0, 0, 0], g, [Math.PI, 0, 0]); part(GEO.cone, 0x5fbf4a, [0.06, 0.15, 0.06], [0, 0.22, 0], g); break;
+    case 'corn': part(GEO.capsule, 0xffd94d, [0.16, 0.2, 0.16], [0, 0, 0], g); part(GEO.cone, 0x7fc85a, [0.1, 0.25, 0.06], [0.06, -0.05, 0], g, [0, 0, -0.4]); break;
+    case 'fish': part(GEO.sphere, 0x7fb8ff, [0.22, 0.12, 0.08], [0, 0, 0], g); part(GEO.cone, 0x7fb8ff, [0.1, 0.14, 0.04], [-0.26, 0, 0], g, [0, 0, Math.PI / 2]); break;
+    case 'bone': part(GEO.cyl, 0xfff6e8, [0.05, 0.4, 0.05], [0, 0, 0], g, [0, 0, Math.PI / 2]); for (const x of [-0.2, 0.2]) for (const yy of [-0.04, 0.04]) part(GEO.sphereLow, 0xfff6e8, [0.06, 0.06, 0.06], [x, yy, 0], g); break;
+    case 'bamboo': part(GEO.cyl, 0x8fd16b, [0.05, 0.45, 0.05], [0, 0, 0], g); part(GEO.cyl, 0x5fa845, [0.055, 0.03, 0.055], [0, 0.05, 0], g); break;
+    case 'cake': part(GEO.cyl, 0xffd6e5, [0.17, 0.16, 0.17], [0, 0, 0], g); part(GEO.cyl, 0xffffff, [0.18, 0.04, 0.18], [0, 0.08, 0], g); part(GEO.sphereLow, 0xe5484d, [0.05, 0.05, 0.05], [0, 0.14, 0], g); break;
+    case 'berry': for (let i = 0; i < 4; i++) part(GEO.sphereLow, 0xe5484d, [0.08, 0.08, 0.08], [Math.cos(i * 1.6) * 0.08, (i % 2) * 0.06, Math.sin(i * 1.6) * 0.08], g); break;
+    default: part(GEO.sphere, 0xff5d5d, [0.16, 0.15, 0.16], [0, 0, 0], g); part(GEO.cone, 0x5fbf4a, [0.04, 0.1, 0.04], [0.04, 0.17, 0], g, [0, 0, -0.5]);
+  }
+  return g;
+}
+
+// ---------- pleje-handlinger ----------
+function gainStat(hp, stat, amount, fullText) {
+  const p = hp.data;
+  const before = p[stat];
+  p[stat] = Math.min(100, p[stat] + amount);
+  if (before < 90) {
+    addPetXp(p, HOME.careXp);
+    addPlayerXp(HOME.careXp);
+    if (before < 60) { save.stars += 1; showPopup('+1 ⭐', hp.root.position, true, 2.0); }
+    return true;
+  }
+  showPopup(fullText, hp.root.position, false, 1.9);
+  return false;
+}
+
+function homeAction(kind) {
+  if (game.state !== 'home') return;
+  const hp = selectedHP();
+  if (kind === 'shop') { Sound.sfx('click'); openShop(); return; }
+  if (!hp || hp.busy > 0) return;
+  const p = hp.data;
+  if (p.sleeping && kind !== 'sleep') { toast(`${p.name} SOVER. TRYK PÅ VÆK.`); Sound.sfx('click'); return; }
+  const pos = hp.root.position;
+  switch (kind) {
+    case 'feed': {
+      gainStat(hp, 'hunger', HOME.careGain.hunger, 'MÆT!');
+      const food = buildFood(SPECIES[p.type].food);
+      const fwd = new THREE.Vector3(Math.sin(hp.root.rotation.y), 0, Math.cos(hp.root.rotation.y));
+      food.position.set(pos.x + fwd.x * 0.6, 1.6, pos.z + fwd.z * 0.6);
+      scene.add(food);
+      homeProps.push({ mesh: food, t: 0, dur: 1.6, update(pr, k) {
+        pr.mesh.position.y = Math.max(0.25, 1.6 - k * 6);
+        pr.mesh.rotation.y += 0.05;
+        const s = k < 0.35 ? 1 : Math.max(0.001, 1 - (k - 0.35) / 0.65);
+        pr.mesh.scale.setScalar(s);
+      } });
+      setTimeout(() => playAnim(hp, 'eat', 1.2), 250);
+      hp.busy = 1.6;
+      Sound.sfx('munch', 0.3);
+      Sound.sfx('pip', 1.5, SPECIES[p.type].pip);
+      break;
+    }
+    case 'wash': {
+      gainStat(hp, 'clean', HOME.careGain.clean, 'SKINNENDE REN!');
+      bubblesAt(pos);
+      playAnim(hp, 'wash', 1.4);
+      Sound.sfx('splash');
+      setTimeout(() => sparkleAt(pos, false), 1200);
+      break;
+    }
+    case 'play': {
+      if (p.energy < 15) { toast(`${p.name} ER FOR TRÆT. PUT DEN I SENG!`); playAnim(hp, 'no', 0.8); Sound.sfx('oops'); return; }
+      gainStat(hp, 'joy', HOME.careGain.joy, 'SÅ GLAD!');
+      p.energy = Math.max(HOME.minStat, p.energy - 8);
+      const ball = new THREE.Group();
+      part(GEO.sphere, 0xff6b6b, [0.22, 0.22, 0.22], [0, 0, 0], ball);
+      part(GEO.cyl, 0xffffff, [0.225, 0.06, 0.225], [0, 0, 0], ball);
+      scene.add(ball);
+      const a0 = rand(-1, 1);
+      homeProps.push({ mesh: ball, t: 0, dur: 2.2, update(pr, k) {
+        const ang = a0 + k * Math.PI * 2;
+        pr.mesh.position.set(pos.x + Math.sin(ang) * 1.3, 0.22 + Math.abs(Math.sin(k * Math.PI * 4)) * 1.2, pos.z + Math.cos(ang) * 1.3);
+        pr.mesh.rotation.x += 0.2;
+        pr.mesh.scale.setScalar(k > 0.85 ? Math.max(0.001, 1 - (k - 0.85) / 0.15) : 1);
+      } });
+      playAnim(hp, 'happy', 2.2);
+      [0, 0.55, 1.1, 1.65].forEach((d) => Sound.sfx('boing', d));
+      Sound.sfx('pip', 0.4, SPECIES[p.type].pip);
+      break;
+    }
+    case 'sleep': {
+      p.sleeping = !p.sleeping;
+      if (p.sleeping) { toast(`GODNAT, ${p.name}!`); hp.anim = null; }
+      else { playAnim(hp, 'happy', 0.8); Sound.sfx('pip', 0, SPECIES[p.type].pip); }
+      Sound.sfx('click');
+      break;
+    }
+    case 'train': {
+      if (p.energy < 20) { toast(`${p.name} ER FOR TRÆT TIL AT TRÆNE.`); playAnim(hp, 'no', 0.8); Sound.sfx('oops'); return; }
+      Sound.sfx('click');
+      startTraining(hp);
+      return;
+    }
+  }
+  persist();
+  refreshHomeUI(true);
+}
+
+// ---------- træning: "gør som mig" med tricks ----------
+const trainScreen = $('trainScreen'), trainMsg = $('trainMsg'), trickBtns = $('trickBtns'), trainDots = $('trainDots');
+function startTraining(hp) {
+  const p = hp.data;
+  const avail = TRICKS.filter((t) => t.level <= p.level);
+  const len = Math.min(6, 2 + Math.floor((p.level - 1) / 3));
+  const seq = [];
+  for (let i = 0; i < len; i++) seq.push(avail[Math.floor(Math.random() * avail.length)].id);
+  train = { hp, seq, idx: 0, phase: 'show', timers: [], misses: 0 };
+  trickBtns.innerHTML = '';
+  for (const tr of avail) {
+    const b = document.createElement('button');
+    b.className = 'trick'; b.dataset.id = tr.id;
+    b.innerHTML = `<span>${tr.icon}</span>${tr.name}`;
+    b.addEventListener('click', () => onTrick(tr.id));
+    trickBtns.appendChild(b);
+  }
+  trainScreen.classList.add('show');
+  document.getElementById('homeUI').classList.add('hidden');
+  showSequence();
+}
+function setTrickButtons(enabled) { trickBtns.querySelectorAll('button').forEach((b) => { b.disabled = !enabled; }); }
+function renderDots() { trainDots.innerHTML = train.seq.map((_, i) => `<i class="${i < train.idx ? 'ok' : ''}"></i>`).join(''); }
+function showSequence() {
+  const tr = train;
+  tr.phase = 'show'; tr.idx = 0;
+  renderDots();
+  trainMsg.textContent = 'SE GODT EFTER!';
+  setTrickButtons(false);
+  const step = 1.15;
+  tr.seq.forEach((id, i) => {
+    tr.timers.push(setTimeout(() => {
+      playAnim(tr.hp, id, 0.95);
+      Sound.sfx('note', 0, 67 + i * 2);
+      const b = trickBtns.querySelector(`[data-id="${id}"]`);
+      if (b) { b.classList.add('lit'); tr.timers.push(setTimeout(() => b.classList.remove('lit'), 800)); }
+    }, 600 + i * step * 1000));
+  });
+  tr.timers.push(setTimeout(() => {
+    tr.phase = 'input';
+    trainMsg.textContent = 'NU ER DET DIN TUR!';
+    setTrickButtons(true);
+  }, 600 + tr.seq.length * step * 1000));
+}
+function onTrick(id) {
+  const tr = train;
+  if (!tr || tr.phase !== 'input') return;
+  playAnim(tr.hp, id, 0.85);
+  if (tr.seq[tr.idx] === id) {
+    Sound.sfx('note', 0, 67 + tr.idx * 2);
+    tr.idx++;
+    renderDots();
+    if (tr.idx >= tr.seq.length) {
+      tr.phase = 'done';
+      setTrickButtons(false);
+      const p = tr.hp.data;
+      const stars = HOME.trainStars + (tr.misses === 0 ? 1 : 0);
+      trainMsg.textContent = `FLOT KLARET! +${stars} ⭐`;
+      save.stars += stars;
+      p.joy = Math.min(100, p.joy + 10);
+      p.energy = Math.max(HOME.minStat, p.energy - 12);
+      addPetXp(p, HOME.trainXp);
+      addPlayerXp(HOME.trainXp);
+      sparkleAt(tr.hp.root.position, true);
+      Sound.sfx('sparkle', 0.2);
+      persist();
+      tr.timers.push(setTimeout(() => stopTraining(), 2000));
+    }
+  } else {
+    tr.misses++;
+    tr.phase = 'oops';
+    setTrickButtons(false);
+    trainMsg.textContent = 'UPS! VI PRØVER IGEN';
+    Sound.sfx('oops');
+    tr.timers.push(setTimeout(() => showSequence(), 1400));
+  }
+}
+function stopTraining() {
+  if (!train) return;
+  train.timers.forEach(clearTimeout);
+  train = null;
+  trainScreen.classList.remove('show');
+  if (game.state === 'home') document.getElementById('homeUI').classList.remove('hidden');
+  refreshHomeUI(true);
+}
+$('trainClose').addEventListener('click', () => { Sound.sfx('click'); stopTraining(); });
+
+// ---------- butik ----------
+const shopScreen = $('shopScreen');
+function openShop() { renderShop(); shopScreen.classList.add('show'); document.getElementById('homeUI').classList.add('hidden'); }
+function closeShop() { shopScreen.classList.remove('show'); if (game.state === 'home') document.getElementById('homeUI').classList.remove('hidden'); }
+function renderShop() {
+  const hp = selectedHP();
+  $('shopStars').textContent = `⭐ ${save.stars}`;
+  const list = $('shopList');
+  list.innerHTML = '';
+  const row = (ico, name, label, enabled, on, fn) => {
+    const d = document.createElement('div');
+    d.className = 'shop-item';
+    d.innerHTML = `<div class="ico">${ico}</div><div class="nm">${name}</div>`;
+    const b = document.createElement('button');
+    b.textContent = label; b.disabled = !enabled; if (on) b.classList.add('on');
+    b.addEventListener('click', fn);
+    d.appendChild(b);
+    list.appendChild(d);
+  };
+  const full = save.pets.length >= HOME.maxPets;
+  row('🥚', full ? 'NYT ÆG (HUSET ER FULDT)' : 'NYT ÆG', `${HOME.eggPrice} ⭐`, !full && save.stars >= HOME.eggPrice, false, buyEgg);
+  for (const [id, A] of Object.entries(ACCESSORIES)) {
+    const owned = save.owned.includes(id);
+    const wearing = hp && hp.data.acc === id;
+    if (!owned) row(A.icon, A.name, `${A.price} ⭐`, save.stars >= A.price, false, () => buyAccessory(id));
+    else row(A.icon, A.name, wearing ? 'TAG AF' : 'TAG PÅ', !!hp, wearing, () => toggleAccessory(id));
+  }
+  const lv = playerLevel();
+  const locked = Object.values(SPECIES).filter((sp) => sp.unlock > lv && sp.unlock < 99);
+  $('shopLocked').textContent = locked.length
+    ? `🔒 NYE DYR PÅ VEJ: ${locked.map((sp) => `${sp.name} (NIVEAU ${sp.unlock})`).join(' · ')}`
+    : 'DU HAR LÅST ALLE DYR OP!';
+}
+function buyAccessory(id) {
+  const A = ACCESSORIES[id];
+  if (save.stars < A.price) return;
+  save.stars -= A.price;
+  save.owned.push(id);
+  Sound.sfx('sparkle');
+  toggleAccessory(id, true);
+}
+function toggleAccessory(id, forceOn) {
+  const hp = selectedHP();
+  if (!hp) return;
+  hp.data.acc = (hp.data.acc === id && !forceOn) ? null : id;
+  attachAccessory(hp.root, hp.body, hp.data.type, hp.data.acc);
+  if (hp.data.acc) { playAnim(hp, 'happy', 0.8); sparkleAt(hp.root.position, false); }
+  Sound.sfx('click');
+  persist();
+  renderShop();
+}
+function buyEgg() {
+  if (save.stars < HOME.eggPrice || save.pets.length >= HOME.maxPets) return;
+  save.stars -= HOME.eggPrice;
+  closeShop();
+  // et æg dukker op foran scenen, vipper og klækker
+  const gold = Math.random() < CONFIG.eggs.goldChance;
+  const egg = buildEgg(gold);
+  const spot = new THREE.Vector3(1.6, 0, 3.8);
+  egg.root.position.copy(spot);
+  scene.add(egg.root);
+  Sound.sfx('spawn');
+  homeProps.push({ mesh: egg.root, t: 0, dur: 1.6, update(pr, k) {
+    pr.mesh.scale.setScalar(Math.max(0.001, easeOutBack(Math.min(1, k * 3))));
+    egg.body.rotation.z = Math.sin(k * 30) * 0.2 * k;
+    if (k >= 1 && !pr.hatched) {
+      pr.hatched = true;
+      hatchFX(spot, egg);
+      const p = addPet(gold ? 'goldDragon' : randomSpecies());
+      const hp = spawnHomePet(p, spot, true);
+      homePets.push(hp);
+      save.sel = homePets.length - 1;
+      Sound.sfx('pop'); Sound.sfx('crack', 0.06); Sound.sfx('pip', 0.3, SPECIES[p.type].pip);
+      if (gold) Sound.sfx('sparkle', 0.1);
+      toast(`VELKOMMEN, ${p.name}! (${SPECIES[p.type].name})`);
+      persist();
+      refreshHomeUI(true);
+    }
+  } });
+  refreshHomeUI(true);
+}
+$('shopClose').addEventListener('click', () => { Sound.sfx('click'); closeShop(); refreshHomeUI(true); });
+
+function closeHomeOverlays() {
+  if (train) stopTraining();
+  shopScreen.classList.remove('show');
+  trainScreen.classList.remove('show');
+}
+
+// ---------- hjemme-UI ----------
+const BAR_IDS = { hunger: 'barHunger', joy: 'barJoy', clean: 'barClean', energy: 'barEnergy' };
+function refreshHomeUI(full) {
+  if (game.state !== 'home') return;
+  const p = save.pets[save.sel];
+  $('starPill').textContent = `⭐ ${save.stars}`;
+  $('levelPill').textContent = `NIVEAU ${playerLevel()}`;
+  if (!p) return;
+  for (const k of STAT_KEYS) {
+    const el = $(BAR_IDS[k]);
+    const v = Math.round(p[k]);
+    el.style.width = `${v}%`;
+    el.style.background = v > 60 ? '#6cc551' : v > 35 ? '#ffc23d' : '#ff8a3d';
+  }
+  if (full) {
+    $('petNameText').textContent = p.name;
+    $('petInfo').textContent = `${SPECIES[p.type].name} · NIVEAU ${p.level}` + (p.level < HOME.petMaxLevel ? ` · ${Math.floor(p.xp)}/${HOME.petXpPerLevel * p.level}` : ' · MAX');
+    $('petPrev').disabled = $('petNext').disabled = save.pets.length < 2;
+    const sb = $('sleepBtn');
+    sb.innerHTML = p.sleeping ? '<span>☀️</span>VÆK' : '<span>🌙</span>SOV';
+    document.querySelectorAll('.act').forEach((b) => b.classList.toggle('dim', p.sleeping && b.dataset.act !== 'sleep' && b.dataset.act !== 'shop'));
+  }
+}
+function selectPet(delta) {
+  if (save.pets.length < 2) return;
+  const old = selectedHP();
+  if (old) { old.target = randomHomeSpot(); old.wait = 0; old.anim = null; }
+  save.sel = (save.sel + delta + save.pets.length) % save.pets.length;
+  const hp = selectedHP();
+  if (hp && !hp.data.sleeping) playAnim(hp, 'happy', 0.6);
+  Sound.sfx('pip', 0, SPECIES[hp.data.type].pip);
+  refreshHomeUI(true);
+}
+$('petPrev').addEventListener('click', () => selectPet(-1));
+$('petNext').addEventListener('click', () => selectPet(1));
+$('petName').addEventListener('click', () => {
+  // tryk på navnet for at give dyret et nyt navn
+  const p = save.pets[save.sel];
+  if (!p) return;
+  const used = new Set(save.pets.map((x) => x.name));
+  const i = PET_NAMES.indexOf(p.name);
+  for (let j = 1; j <= PET_NAMES.length; j++) {
+    const n = PET_NAMES[(i + j + PET_NAMES.length) % PET_NAMES.length];
+    if (!used.has(n)) { p.name = n; break; }
+  }
+  Sound.sfx('click');
+  persist();
+  refreshHomeUI(true);
+});
+document.querySelectorAll('.act').forEach((b) => b.addEventListener('click', () => homeAction(b.dataset.act)));
+$('homeBack').addEventListener('click', () => { Sound.sfx('click'); persist(); goMenu(); });
+
+// Lille besked øverst
+let toastTimer = 0;
+function toast(text) {
+  const el = $('toast');
+  el.textContent = text;
+  el.classList.remove('hidden');
+  el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+}
+
+
+/* =====================================================================
+   11. GAME LOOP OG STATE MACHINE (menu, spil, pause, slut, dyrehjem)
    ===================================================================== */
 const game = {
   state: 'menu',
@@ -1167,6 +2139,7 @@ function clearRound() {
   for (const r of rocks) removeObject(r.root);
   for (const fx of effects) removeObject(fx.mesh);
   eggs.length = followers.length = leaving.length = rocks.length = effects.length = 0;
+  clearHome();
 }
 
 function startGame() {
@@ -1212,10 +2185,26 @@ function endGame() {
   game.state = 'end';
   const isNew = game.score > game.record;
   if (isNew) { game.record = game.score; saveRecord(game.record); }
+  // stjerner + et nyt dyr med hjem
+  save.stars += game.score;
+  let friendText = '';
+  if (followers.length) {
+    if (save.pets.length < CONFIG.home.maxPets) {
+      const gold = followers.find((f) => f.type === 'goldDragon');
+      const pick = gold || followers[Math.floor(Math.random() * followers.length)];
+      const np = addPet(pick.type);
+      save.sel = save.pets.length - 1;
+      friendText = `NY VEN: ${np.name} (${SPECIES[np.type].name})`;
+    } else friendText = 'HUSET ER FULDT AF DYR';
+  }
+  addPlayerXp(Math.min(game.score, 40));
+  persist();
+  $('endStars').textContent = `+${game.score} ⭐`;
   $('endScore').textContent = String(game.score);
   $('endRecord').textContent = `REKORD: ${game.record}`;
   $('endNew').classList.toggle('hidden', !(isNew && game.score > 0));
-  $('endFriends').textContent = `VENNER MED HJEM: ${followers.length}`;
+  $('endFriends').textContent = friendText;
+  $('endFriends').classList.toggle('hidden', !friendText);
   $('menuRecord').textContent = `REKORD: ${game.record}`;
   const again = $('againBtn');
   again.disabled = true;
@@ -1226,6 +2215,8 @@ function endGame() {
 }
 
 $('playBtn').addEventListener('click', startGame);
+$('homeBtn').addEventListener('click', () => { Sound.sfx('click'); enterHome(); });
+$('endHomeBtn').addEventListener('click', () => { if (!$('againBtn').disabled) { Sound.sfx('click'); enterHome(); } });
 $('againBtn').addEventListener('click', startGame);
 $('resumeBtn').addEventListener('click', resumeGame);
 $('restartBtn').addEventListener('click', startGame);
@@ -1234,10 +2225,10 @@ $('menuRecord').textContent = `REKORD: ${game.record}`;
 
 // Pause automatisk i baggrunden, og pause al lyd
 document.addEventListener('visibilitychange', () => {
-  if (document.hidden) { pauseGame(); Sound.suspend(); }
+  if (document.hidden) { pauseGame(); persist(); Sound.suspend(); }
   else Sound.resume();
 });
-window.addEventListener('pagehide', () => { pauseGame(); Sound.suspend(); });
+window.addEventListener('pagehide', () => { pauseGame(); persist(); Sound.suspend(); });
 
 // ---------- opdatering pr. frame ----------
 const _move = new THREE.Vector3();
@@ -1464,6 +2455,13 @@ function updateCamera(dt) {
     camTarget.set(Math.sin(menuAngle) * 22, portrait ? 20 : 14, Math.cos(menuAngle) * 22);
     camera.position.lerp(camTarget, 1 - Math.exp(-2 * dt));
     camLook.lerp(_tmp.set(0, 0, 0), 1 - Math.exp(-3 * dt));
+  } else if (game.state === 'home') {
+    const hp = selectedHP();
+    const p = hp ? hp.root.position : _tmp.set(0, 0, 3);
+    const k = 1 - Math.exp(-3 * dt);
+    camTarget.set(p.x * 0.5 + 0.4, portrait ? 3.6 : 2.7, p.z + (portrait ? 6.6 : 5.0));
+    camera.position.lerp(camTarget, k);
+    camLook.lerp(_tmp.set(p.x - 0.3, portrait ? 0.15 : 0.55, p.z), k);
   } else {
     const p = player.root.position;
     const h = portrait ? C.portraitHeight : C.height, dist = portrait ? C.portraitDistance : C.distance;
@@ -1563,6 +2561,7 @@ function frame(now) {
   last = now;
   const t = now / 1000;
   if (game.state === 'play') updateGame(dt);
+  if (game.state === 'home') updateHome(dt, t);
   if (game.state !== 'pause') {
     updateEggs(dt);
     updateFollowers(dt);
@@ -1594,6 +2593,11 @@ window.__aeggejagt = {
   get score() { return game.score; },
   get followers() { return followers.length; },
   get eggs() { return eggs.length; },
+  get home() { return { pets: save.pets.length, stars: save.stars, xp: save.xp, level: playerLevel(), sel: save.sel, pet: save.pets[save.sel] }; },
+  act(kind) { homeAction(kind); },
+  enterHome() { enterHome(); },
+  trickTap(id) { onTrick(id); },
+  get training() { return train ? { phase: train.phase, seq: train.seq.slice(), idx: train.idx } : null; },
   get player() { return { x: player.root.position.x, z: player.root.position.z }; },
   get audio() { return { ctx: Sound.ctx ? Sound.ctx.state : null, music: Sound.musicOn, sfx: Sound.sfxOn, track: Sound.track }; },
   setTime(s) { game.timeLeft = s; },
