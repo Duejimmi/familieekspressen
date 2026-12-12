@@ -1,0 +1,1604 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Æggejagt">
+<meta name="theme-color" content="#9fdcf7">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+<link rel="icon" type="image/png" href="./icons/icon-192.png">
+<title>Æggejagt</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0; width: 100%;
+    height: 100vh; /* iOS-PWA: 100% og 100dvh er forkerte ved kold start – 100vh er korrekt */
+    overflow: hidden; background: #9fdcf7;
+    overscroll-behavior: none; touch-action: none;
+    -webkit-user-select: none; user-select: none;
+    -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+    -webkit-text-size-adjust: 100%;
+    font-family: ui-rounded, "SF Pro Rounded", "Arial Rounded MT Bold", "Trebuchet MS", system-ui, sans-serif;
+    text-transform: uppercase; color: #5a3d2b;
+  }
+  body { position: fixed; top: 0; left: 0; right: 0; height: 100vh; }
+  /* Canvas-størrelsen sættes i JS ud fra innerWidth/innerHeight (rigtigt både i Safari-fane og hjemmeskærm) */
+  #c { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; display: block; touch-action: none; }
+
+  /* ---------- HUD ---------- */
+  #hud {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 5;
+    padding: max(20px, calc(env(safe-area-inset-top, 0px) + 10px)) max(16px, calc(env(safe-area-inset-right, 0px) + 10px)) 0 max(16px, calc(env(safe-area-inset-left, 0px) + 10px));
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;
+    pointer-events: none;
+  }
+  .hud-group { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,.9); border-radius: 999px; padding: 8px 22px;
+    font-size: clamp(24px, 3.8vmin, 42px); font-weight: 900; line-height: 1.15;
+    box-shadow: 0 4px 0 rgba(0,0,0,.12); white-space: nowrap;
+  }
+  #time.hurry { background: #ffd166; animation: pulse .5s ease-in-out infinite alternate; }
+  @keyframes pulse { from { transform: scale(1); } to { transform: scale(1.08); } }
+  .hidden { display: none !important; }
+
+  .corner {
+    position: fixed; z-index: 20; display: flex; gap: 10px;
+    top: max(20px, calc(env(safe-area-inset-top, 0px) + 10px));
+    right: max(16px, calc(env(safe-area-inset-right, 0px) + 10px));
+  }
+  body.playing .corner { top: max(86px, calc(env(safe-area-inset-top, 0px) + 76px)); }
+  .iconbtn {
+    pointer-events: auto; position: relative;
+    width: 60px; height: 60px; border-radius: 50%; border: none; padding: 0;
+    background: rgba(255,255,255,.9); box-shadow: 0 4px 0 rgba(0,0,0,.12);
+    font-size: 28px; line-height: 60px; text-align: center; cursor: pointer;
+    font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
+  }
+  .iconbtn:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.12); }
+  .iconbtn.off { opacity: .55; }
+  .iconbtn.off::after {
+    content: ""; position: absolute; left: 12px; right: 12px; top: 50%; height: 5px;
+    margin-top: -2px; background: #e5484d; border-radius: 3px; transform: rotate(-40deg);
+  }
+  .iconbtn svg { width: 26px; height: 26px; vertical-align: middle; }
+
+  /* ---------- Touch-styring ---------- */
+  #joyZone {
+    position: fixed; left: 0; bottom: 0; width: 55%; top: 22%; z-index: 3;
+    touch-action: none;
+  }
+  #joyBase {
+    position: fixed; z-index: 4; width: 150px; height: 150px; border-radius: 50%;
+    background: rgba(255,255,255,.3); border: 5px solid rgba(255,255,255,.85);
+    transform: translate(-50%, -50%); pointer-events: none; display: none;
+  }
+  #joyKnob {
+    position: absolute; left: 50%; top: 50%; width: 70px; height: 70px;
+    margin: -35px 0 0 -35px; border-radius: 50%; background: #fff;
+    box-shadow: 0 4px 0 rgba(0,0,0,.15);
+  }
+  #joyHint {
+    position: fixed; z-index: 3; pointer-events: none;
+    left: max(40px, calc(env(safe-area-inset-left, 0px) + 24px));
+    bottom: max(40px, calc(env(safe-area-inset-bottom, 0px) + 24px));
+    width: 130px; height: 130px; border-radius: 50%;
+    border: 5px dashed rgba(255,255,255,.75);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 900; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.25);
+    text-align: center; line-height: 1.1;
+  }
+  #jump {
+    position: fixed; z-index: 6;
+    right: max(30px, calc(env(safe-area-inset-right, 0px) + 20px));
+    bottom: max(30px, calc(env(safe-area-inset-bottom, 0px) + 20px));
+    width: 130px; height: 130px; border-radius: 50%; border: none;
+    background: #ff8a3d; color: #fff; font: inherit; font-weight: 900; font-size: 34px;
+    box-shadow: 0 8px 0 #c85f1d; touch-action: none; cursor: pointer;
+  }
+  #jump.down { transform: translateY(6px); box-shadow: 0 2px 0 #c85f1d; }
+
+  /* ---------- Skærme ---------- */
+  .screen {
+    position: fixed; inset: 0; z-index: 10; display: none;
+    flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+    text-align: center;
+    padding: max(24px, calc(env(safe-area-inset-top, 0px) + 16px)) max(20px, calc(env(safe-area-inset-right, 0px) + 16px))
+             max(20px, calc(env(safe-area-inset-bottom, 0px) + 16px)) max(20px, calc(env(safe-area-inset-left, 0px) + 16px));
+    background: radial-gradient(ellipse at center, rgba(255,250,235,.55), rgba(159,220,247,.2) 70%);
+  }
+  .screen.show { display: flex; }
+  .title {
+    margin: 0; font-size: clamp(56px, 13vmin, 130px); font-weight: 900; color: #fff; letter-spacing: 2px;
+    text-shadow: 0 6px 0 #ff8a3d, 0 10px 0 rgba(0,0,0,.15);
+  }
+  .card {
+    background: rgba(255,255,255,.92); border-radius: 32px; padding: 18px 28px;
+    box-shadow: 0 8px 0 rgba(0,0,0,.1); max-width: 640px;
+  }
+  .card p { margin: 6px 0; font-size: clamp(20px, 3.4vmin, 30px); font-weight: 800; line-height: 1.25; }
+  .big { font-size: clamp(40px, 8vmin, 80px) !important; font-weight: 900; color: #ff6b3d; }
+  .newrec { color: #e0a100; animation: pulse .45s ease-in-out infinite alternate; }
+  .big-btn {
+    font: inherit; font-size: clamp(34px, 6.5vmin, 60px); font-weight: 900;
+    padding: 18px 64px; border: none; border-radius: 999px;
+    background: #ff8a3d; color: #fff; box-shadow: 0 9px 0 #c85f1d; cursor: pointer;
+    text-transform: uppercase;
+  }
+  .big-btn.alt { background: #6cc551; box-shadow: 0 9px 0 #3f8f2f; font-size: clamp(26px, 5vmin, 44px); padding: 14px 44px; }
+  .big-btn:active { transform: translateY(7px); box-shadow: 0 2px 0 #c85f1d; }
+  .big-btn:disabled { opacity: .6; }
+  .row { display: flex; gap: 18px; flex-wrap: wrap; justify-content: center; }
+
+  .popup {
+    position: fixed; z-index: 7; pointer-events: none; font-weight: 900;
+    font-size: clamp(30px, 5vmin, 52px); color: #fff;
+    text-shadow: 0 3px 0 #ff8a3d, 0 5px 0 rgba(0,0,0,.2);
+    transform: translate(-50%, -50%); animation: floatUp .9s ease-out forwards;
+  }
+  .popup.gold { color: #ffe066; text-shadow: 0 3px 0 #b8860b, 0 5px 0 rgba(0,0,0,.25); font-size: clamp(40px, 7vmin, 70px); }
+  @keyframes floatUp {
+    0% { opacity: 0; transform: translate(-50%, -30%) scale(.6); }
+    20% { opacity: 1; transform: translate(-50%, -60%) scale(1.15); }
+    100% { opacity: 0; transform: translate(-50%, -170%) scale(1); }
+  }
+</style>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="hud" class="hidden">
+  <div class="hud-group">
+    <div class="pill" id="time">TID 90</div>
+    <div class="pill" id="score">POINT 0</div>
+  </div>
+  <div class="hud-group">
+    <button class="iconbtn" id="pauseBtn" aria-label="PAUSE">
+      <svg viewBox="0 0 24 24"><rect x="5" y="4" width="5" height="16" rx="2" fill="#5a3d2b"/><rect x="14" y="4" width="5" height="16" rx="2" fill="#5a3d2b"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="corner">
+  <button class="iconbtn" id="musicBtn" aria-label="MUSIK TIL/FRA">🎵</button>
+  <button class="iconbtn" id="sfxBtn" aria-label="EFFEKTER TIL/FRA">🔊</button>
+</div>
+
+<div id="joyZone" class="hidden"></div>
+<div id="joyBase"><div id="joyKnob"></div></div>
+<div id="joyHint" class="hidden">STYR<br>HER</div>
+<button id="jump" class="hidden" aria-label="HOP">HOP</button>
+
+<section class="screen show" id="menuScreen">
+  <h1 class="title">ÆGGEJAGT</h1>
+  <div class="card">
+    <p>KLÆK ÆGGENE OG FÅ NYE VENNER!</p>
+    <p>⭐ GULDÆG = 5 POINT</p>
+    <p>PAS PÅ DE RULLENDE STEN!</p>
+    <p id="menuRecord">REKORD: 0</p>
+  </div>
+  <button class="big-btn" id="playBtn">SPIL</button>
+</section>
+
+<section class="screen" id="pauseScreen">
+  <h1 class="title">PAUSE</h1>
+  <div class="row">
+    <button class="big-btn" id="resumeBtn">FORTSÆT</button>
+    <button class="big-btn alt" id="restartBtn">FORFRA</button>
+  </div>
+</section>
+
+<section class="screen" id="endScreen">
+  <h1 class="title">TIDEN ER GÅET!</h1>
+  <div class="card">
+    <p>DINE POINT</p>
+    <p class="big" id="endScore">0</p>
+    <p id="endRecord">REKORD: 0</p>
+    <p id="endNew" class="newrec hidden">NY REKORD!</p>
+    <p id="endFriends">VENNER MED HJEM: 0</p>
+  </div>
+  <button class="big-btn" id="againBtn">SPIL IGEN</button>
+</section>
+
+<script type="module">
+import * as THREE from 'three';
+
+/* =====================================================================
+   1. CONFIG – alle tal samlet her, så de er lette at justere
+   ===================================================================== */
+const CONFIG = {
+  roundTime: 90,              // sekunder pr. runde
+  islandRadius: 13,           // øens størrelse
+  maxPixelRatio: 2,
+
+  player: {
+    speed: 6.0,               // løbefart (enheder/sek)
+    accel: 14,                // hvor hurtigt figuren når fuld fart
+    radius: 0.6,
+    jumpVelocity: 7.5,        // hop-kraft
+    gravity: 22,
+    invulnTime: 1.6,          // sekunder man er "beskyttet" efter et stød
+    knockback: 7,
+  },
+
+  eggs: {
+    startMax: 3,              // æg på øen ved start
+    endMax: 8,                // æg på øen til sidst
+    spawnStart: 2.0,          // sek. mellem nye æg ved start
+    spawnEnd: 0.8,            // sek. mellem nye æg til sidst
+    goldChance: 0.12,         // chance for gyldent æg (0-1)
+    goldPoints: 5,
+    normalPoints: 1,
+    pickupRadius: 1.15,
+    minDistFromPlayer: 3,
+  },
+
+  rocks: {
+    startCount: 2,            // sten ved start
+    endCount: 3,              // sten efter extraAt
+    extraAt: 0.5,             // andel af runden, før den ekstra sten kommer
+    speedStart: 1.6,          // stenfart ved start
+    speedEnd: 3.0,            // stenfart til sidst
+    radius: 0.85,
+    jumpClearHeight: 1.0,     // hvor højt man skal hoppe for at undgå sten
+  },
+
+  chain: { spacing: 1.05, follow: 9 },
+
+  camera: { fov: 45, height: 9.5, distance: 10, portraitHeight: 13, portraitDistance: 12.5, smooth: 4 },
+
+  audio: {
+    master: 0.8,              // samlet lydstyrke (0-1)
+    music: 0.4,               // musik i forhold til master (ca. 40 %)
+    sfx: 1.0,                 // lydeffekter i forhold til master
+    crossfade: 0.5,           // sek. crossfade mellem musikspor
+    hurryAt: 15,              // sidste X sek.: musikken bliver hurtigere
+    hurryTempo: 1.1,          // +10 % tempo
+    lookahead: 0.1,           // sek. sequenceren planlægger frem
+    schedulerMs: 25,
+    pitchVariation: 0.05,     // ±5 % på gentagne lyde
+  },
+
+  storage: {
+    record: 'aeggejagt.rekord',
+    music: 'aeggejagt.musik',
+    sfx: 'aeggejagt.effekter',
+  },
+};
+
+const R = CONFIG.islandRadius;
+const rand = (a, b) => a + Math.random() * (b - a);
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const easeOutBack = (t) => { const c1 = 1.70158, c3 = c1 + 1; return 1 + c3 * Math.pow(t - 1, 3) + c1 * Math.pow(t - 1, 2); };
+
+function storageGet(key, fallback) {
+  try { const v = localStorage.getItem(key); return v === null ? fallback : v; } catch (_) { return fallback; }
+}
+function storageSet(key, value) {
+  try { localStorage.setItem(key, String(value)); } catch (_) { /* privat tilstand e.l. */ }
+}
+
+/* =====================================================================
+   2. SCENE OG LYS
+   ===================================================================== */
+const canvas = document.getElementById('c');
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, CONFIG.maxPixelRatio));
+renderer.shadowMap.enabled = false; // vi bruger "fake" skygger (mørke cirkler)
+
+const scene = new THREE.Scene();
+const SKY = 0x9fdcf7;
+scene.background = new THREE.Color(SKY);
+scene.fog = new THREE.Fog(SKY, 40, 95);
+
+const camera = new THREE.PerspectiveCamera(CONFIG.camera.fov, 1, 0.1, 200);
+camera.position.set(0, 16, 22);
+
+scene.add(new THREE.HemisphereLight(0xfff6e0, 0x8fc77a, 1.6));
+const sun = new THREE.DirectionalLight(0xffffff, 2.2);
+sun.position.set(8, 14, 6);
+scene.add(sun);
+
+// Toon-gradient (3 trin) – deles af alle toon-materialer
+const gradientMap = new THREE.DataTexture(new Uint8Array([110, 190, 255]), 3, 1, THREE.RedFormat);
+gradientMap.minFilter = THREE.NearestFilter;
+gradientMap.magFilter = THREE.NearestFilter;
+gradientMap.needsUpdate = true;
+
+// Delte geometrier (genbruges overalt)
+const GEO = {
+  sphere: new THREE.SphereGeometry(1, 20, 14),
+  sphereLow: new THREE.SphereGeometry(1, 10, 8),
+  rock: new THREE.SphereGeometry(1, 7, 5),
+  cone: new THREE.ConeGeometry(1, 1, 12),
+  cyl: new THREE.CylinderGeometry(1, 1, 1, 16),
+  capsule: new THREE.CapsuleGeometry(0.5, 1, 4, 10),
+  box: new THREE.BoxGeometry(1, 1, 1),
+  shellTop: new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, 0, Math.PI / 2),
+  shellBottom: new THREE.SphereGeometry(1, 16, 8, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2),
+  shadow: new THREE.CircleGeometry(1, 24),
+};
+
+// Delte materialer (cache pr. farve)
+const matCache = new Map();
+function toon(color, opts = {}) {
+  const key = `t${color}|${opts.side || 0}|${opts.flat ? 1 : 0}|${opts.emissive || 0}`;
+  if (!matCache.has(key)) {
+    matCache.set(key, new THREE.MeshToonMaterial({
+      color, gradientMap,
+      side: opts.side || THREE.FrontSide,
+      emissive: opts.emissive || 0x000000,
+    }));
+  }
+  return matCache.get(key);
+}
+function basic(color) {
+  const key = `b${color}`;
+  if (!matCache.has(key)) matCache.set(key, new THREE.MeshBasicMaterial({ color }));
+  return matCache.get(key);
+}
+const shadowMat = new THREE.MeshBasicMaterial({ color: 0x1d3b1a, transparent: true, opacity: 0.25, depthWrite: false });
+const rockMat = new THREE.MeshLambertMaterial({ color: 0x9a948c, flatShading: true }); // toon understøtter ikke flatShading
+const goldMat = new THREE.MeshToonMaterial({ color: 0xffcc33, gradientMap, emissive: 0x6b4a00 });
+
+function part(geo, mat, scale, pos, parent, rot) {
+  const m = new THREE.Mesh(geo, typeof mat === 'number' ? toon(mat) : mat);
+  m.scale.set(scale[0], scale[1], scale[2]);
+  m.position.set(pos[0], pos[1], pos[2]);
+  if (rot) m.rotation.set(rot[0], rot[1], rot[2]);
+  parent.add(m);
+  return m;
+}
+function makeShadow(size) {
+  const s = new THREE.Mesh(GEO.shadow, shadowMat);
+  s.rotation.x = -Math.PI / 2;
+  s.position.y = 0.02;
+  s.scale.setScalar(size);
+  s.renderOrder = 1;
+  return s;
+}
+// Fjerner et objekt fra scenen. Delte geometrier/materialer frigives ikke her,
+// kun ressourcer markeret som "egne" (userData.owned).
+function removeObject(obj) {
+  if (!obj) return;
+  if (obj.parent) obj.parent.remove(obj);
+  obj.traverse((o) => {
+    if (o.userData.ownedGeometry && o.geometry) o.geometry.dispose();
+    if (o.userData.ownedMaterial && o.material) o.material.dispose();
+  });
+}
+
+/* =====================================================================
+   3. Ø OG OMGIVELSER
+   ===================================================================== */
+const world = new THREE.Group();
+scene.add(world);
+
+// Vand
+const water = new THREE.Mesh(new THREE.CircleGeometry(90, 48), new THREE.MeshToonMaterial({ color: 0x5ec8f0, gradientMap }));
+water.rotation.x = -Math.PI / 2;
+water.position.y = -0.55;
+world.add(water);
+
+// Skum-ring rundt om øen
+const foam = new THREE.Mesh(new THREE.RingGeometry(R - 0.2, R + 0.9, 48),
+  new THREE.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: 0.55, depthWrite: false }));
+foam.rotation.x = -Math.PI / 2;
+foam.position.y = -0.5;
+world.add(foam);
+
+// Selve øen: græs, strand og jord
+part(GEO.cyl, 0x86d45f, [R, 0.4, R], [0, -0.2, 0], world);
+part(GEO.cyl, 0xf0d58c, [R + 0.35, 0.5, R + 0.35], [0, -0.6, 0], world);
+part(GEO.cone, 0xb07a4f, [R * 0.95, 6, R * 0.95], [0, -3.85, 0], world, [Math.PI, 0, 0]);
+
+// Træer (bruges også til kollision)
+const TREES = [
+  { x: -7.5, z: -5.5 }, { x: 8, z: -6 }, { x: -9, z: 4.5 }, { x: 6.5, z: 7.5 }, { x: 0.5, z: -9.5 },
+];
+const TREE_RADIUS = 0.9;
+for (const t of TREES) {
+  const g = new THREE.Group();
+  g.position.set(t.x, 0, t.z);
+  part(GEO.cyl, 0x9b6a43, [0.28, 1.6, 0.28], [0, 0.8, 0], g);
+  part(GEO.sphere, 0x5fbf4a, [1.2, 1.1, 1.2], [0, 2.1, 0], g);
+  part(GEO.sphere, 0x76d35c, [0.85, 0.8, 0.85], [0.5, 2.7, 0.3], g);
+  part(GEO.sphere, 0x6ccb52, [0.75, 0.7, 0.75], [-0.55, 2.5, -0.2], g);
+  // små røde frugter
+  part(GEO.sphereLow, 0xff6b6b, [0.14, 0.14, 0.14], [0.7, 2.0, 0.95], g);
+  part(GEO.sphereLow, 0xff6b6b, [0.14, 0.14, 0.14], [-0.8, 2.3, 0.7], g);
+  g.add(makeShadow(1.3));
+  world.add(g);
+}
+
+// Blomster og græstuer som InstancedMesh (få draw calls)
+{
+  const N = 40;
+  const stems = new THREE.InstancedMesh(GEO.cyl, toon(0x4fa83d), N);
+  const heads = new THREE.InstancedMesh(GEO.sphereLow, toon(0xffffff), N);
+  const tufts = new THREE.InstancedMesh(GEO.cone, toon(0x5fb847), 50);
+  const colors = [0xff8fab, 0xffd166, 0xffffff, 0xc77dff, 0xff9f68];
+  const m = new THREE.Matrix4(), q = new THREE.Quaternion(), s = new THREE.Vector3(), p = new THREE.Vector3(), c = new THREE.Color();
+  const placeOK = (x, z) => TREES.every((t) => Math.hypot(t.x - x, t.z - z) > 1.6);
+  let i = 0;
+  while (i < N) {
+    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * (R - 0.8);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (!placeOK(x, z)) continue;
+    m.compose(p.set(x, 0.15, z), q.identity(), s.set(0.04, 0.3, 0.04)); stems.setMatrixAt(i, m);
+    m.compose(p.set(x, 0.33, z), q, s.set(0.13, 0.1, 0.13)); heads.setMatrixAt(i, m);
+    heads.setColorAt(i, c.setHex(colors[i % colors.length]));
+    i++;
+  }
+  for (let j = 0; j < 50; j++) {
+    const a = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * (R - 0.5);
+    m.compose(p.set(Math.cos(a) * r, 0.12, Math.sin(a) * r), q.identity(), s.set(0.12, 0.25, 0.12));
+    tufts.setMatrixAt(j, m);
+  }
+  world.add(stems, heads, tufts);
+}
+
+// Skyer
+const clouds = [];
+for (let i = 0; i < 5; i++) {
+  const g = new THREE.Group();
+  part(GEO.sphereLow, 0xffffff, [1.6, 1.0, 1.2], [0, 0, 0], g);
+  part(GEO.sphereLow, 0xffffff, [1.2, 0.85, 1.0], [1.4, -0.15, 0.2], g);
+  part(GEO.sphereLow, 0xffffff, [1.1, 0.8, 1.0], [-1.3, -0.2, -0.1], g);
+  const a = (i / 5) * Math.PI * 2;
+  g.userData = { angle: a, radius: rand(18, 28), speed: rand(0.02, 0.04) };
+  g.position.set(Math.cos(a) * g.userData.radius, rand(8, 12), Math.sin(a) * g.userData.radius);
+  world.add(g);
+  clouds.push(g);
+}
+
+/* =====================================================================
+   4. SPILLER
+   ===================================================================== */
+function buildPlayer() {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  root.add(makeShadow(0.7));
+  const PINK = 0xff9eb5;
+  part(GEO.sphere, PINK, [0.62, 0.58, 0.62], [0, 0.62, 0], body);
+  part(GEO.sphere, 0xffffff, [0.15, 0.17, 0.1], [-0.2, 0.78, 0.52], body);
+  part(GEO.sphere, 0xffffff, [0.15, 0.17, 0.1], [0.2, 0.78, 0.52], body);
+  part(GEO.sphere, 0x2b2b2b, [0.08, 0.1, 0.06], [-0.2, 0.77, 0.6], body);
+  part(GEO.sphere, 0x2b2b2b, [0.08, 0.1, 0.06], [0.2, 0.77, 0.6], body);
+  part(GEO.sphere, 0xff6f91, [0.1, 0.06, 0.05], [-0.36, 0.6, 0.47], body);
+  part(GEO.sphere, 0xff6f91, [0.1, 0.06, 0.05], [0.36, 0.6, 0.47], body);
+  part(GEO.sphere, 0xc94f6d, [0.07, 0.04, 0.04], [0, 0.6, 0.6], body); // smil
+  part(GEO.cone, 0xffd166, [0.12, 0.3, 0.12], [0, 1.3, 0], body);       // lille top
+  part(GEO.sphere, 0xffd166, [0.09, 0.09, 0.09], [0, 1.45, 0], body);
+  const armL = part(GEO.sphere, PINK, [0.14, 0.14, 0.14], [-0.6, 0.55, 0.05], body);
+  const armR = part(GEO.sphere, PINK, [0.14, 0.14, 0.14], [0.6, 0.55, 0.05], body);
+  const footL = part(GEO.sphere, 0xff8a3d, [0.18, 0.1, 0.25], [-0.24, 0.08, 0.08], root);
+  const footR = part(GEO.sphere, 0xff8a3d, [0.18, 0.1, 0.25], [0.24, 0.08, 0.08], root);
+  return { root, body, armL, armR, footL, footR, shadow: root.children[1] };
+}
+
+const player = {
+  ...buildPlayer(),
+  vel: new THREE.Vector3(),
+  knock: new THREE.Vector3(),
+  y: 0, vy: 0, onGround: true,
+  facing: 0, walkPhase: 0, stepTimer: 0,
+  invuln: 0, squash: 0,
+};
+scene.add(player.root);
+
+/* =====================================================================
+   5. ÆG OG DYR
+   ===================================================================== */
+const EGG_COLORS = [0xffb3c7, 0xa0e7e5, 0xb4f8c8, 0xfbe7c6, 0xcdb4ff, 0xffd6a5, 0x9bf6ff];
+const eggs = [];       // æg på øen
+const followers = [];  // dyr i kæden
+const leaving = [];    // dyr der hopper væk
+const effects = [];    // skaller og gnister
+
+function buildEgg(gold) {
+  const root = new THREE.Group();
+  const body = new THREE.Group();
+  root.add(body);
+  root.add(makeShadow(0.5));
+  const color = gold ? null : EGG_COLORS[Math.floor(Math.random() * EGG_COLORS.length)];
+  const mat = gold ? goldMat : toon(color);
+  part(GEO.sphere, mat, [0.42, 0.55, 0.42], [0, 0.55, 0], body);
+  part(GEO.cyl, gold ? 0xffffff : 0xffffff, [0.432, 0.08, 0.432], [0, 0.5, 0], body);
+  if (!gold) {
+    part(GEO.sphereLow, 0xffffff, [0.08, 0.08, 0.04], [0.15, 0.78, 0.36], body);
+    part(GEO.sphereLow, 0xffffff, [0.06, 0.06, 0.04], [-0.18, 0.28, 0.36], body);
+  } else {
+    // små stjerne-gnister omkring guldæg
+    for (let i = 0; i < 3; i++) {
+      const s = part(GEO.box, basic(0xfff3b0), [0.1, 0.1, 0.1], [0, 0.6, 0], body);
+      s.userData.orbit = (i / 3) * Math.PI * 2;
+    }
+  }
+  return { root, body, color: gold ? 0xffcc33 : color, gold };
+}
+
+function spawnEgg(progress) {
+  for (let tries = 0; tries < 40; tries++) {
+    const a = Math.random() * Math.PI * 2;
+    const r = Math.sqrt(Math.random()) * (R - 1.6);
+    const x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (Math.hypot(x - player.root.position.x, z - player.root.position.z) < CONFIG.eggs.minDistFromPlayer) continue;
+    if (TREES.some((t) => Math.hypot(t.x - x, t.z - z) < 1.8)) continue;
+    if (eggs.some((e) => Math.hypot(e.root.position.x - x, e.root.position.z - z) < 1.6)) continue;
+    const gold = Math.random() < CONFIG.eggs.goldChance;
+    const egg = buildEgg(gold);
+    egg.root.position.set(x, 0, z);
+    egg.root.rotation.y = Math.random() * Math.PI * 2;
+    egg.age = 0;
+    egg.wobble = Math.random() * 10;
+    egg.root.scale.setScalar(0.001);
+    scene.add(egg.root);
+    eggs.push(egg);
+    Sound.sfx('spawn');
+    return;
+  }
+}
+
+// --- Dyr bygget af primitiver (fremad = +z) ---
+function buildChick() {
+  const g = new THREE.Group();
+  part(GEO.sphere, 0xffe14d, [0.35, 0.33, 0.37], [0, 0.35, 0], g);
+  part(GEO.sphere, 0xffe14d, [0.25, 0.25, 0.25], [0, 0.72, 0.12], g);
+  part(GEO.cone, 0xff9f1c, [0.07, 0.15, 0.07], [0, 0.69, 0.41], g, [Math.PI / 2, 0, 0]);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.05, 0.04], [-0.1, 0.78, 0.33], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.05, 0.04], [0.1, 0.78, 0.33], g);
+  part(GEO.sphere, 0xffd000, [0.08, 0.18, 0.22], [-0.33, 0.38, 0], g);
+  part(GEO.sphere, 0xffd000, [0.08, 0.18, 0.22], [0.33, 0.38, 0], g);
+  part(GEO.cone, 0xffd000, [0.05, 0.14, 0.05], [0, 1.0, 0.1], g);
+  return g;
+}
+function buildBunny() {
+  const g = new THREE.Group();
+  const W = 0xf4efe9;
+  part(GEO.sphere, W, [0.34, 0.36, 0.38], [0, 0.36, 0], g);
+  part(GEO.sphere, W, [0.26, 0.25, 0.25], [0, 0.74, 0.15], g);
+  part(GEO.capsule, W, [0.15, 0.24, 0.1], [-0.1, 1.08, 0.08], g, [0, 0, 0.18]);
+  part(GEO.capsule, W, [0.15, 0.24, 0.1], [0.1, 1.08, 0.08], g, [0, 0, -0.18]);
+  part(GEO.capsule, 0xffb3c7, [0.07, 0.17, 0.05], [-0.1, 1.07, 0.12], g, [0, 0, 0.18]);
+  part(GEO.capsule, 0xffb3c7, [0.07, 0.17, 0.05], [0.1, 1.07, 0.12], g, [0, 0, -0.18]);
+  part(GEO.sphereLow, 0xff8fab, [0.05, 0.04, 0.04], [0, 0.72, 0.4], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.05, 0.04], [-0.11, 0.8, 0.36], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.05, 0.04], [0.11, 0.8, 0.36], g);
+  part(GEO.sphereLow, 0xffffff, [0.11, 0.11, 0.11], [0, 0.35, -0.38], g);
+  return g;
+}
+function buildDragon(gold) {
+  const g = new THREE.Group();
+  const bodyC = gold ? 0xffcc33 : 0x7ed957;
+  const belly = gold ? 0xfff1b8 : 0xd9f99d;
+  const wing = gold ? 0xff9f1c : 0xb185db;
+  part(GEO.sphere, gold ? goldMat : bodyC, [0.36, 0.34, 0.42], [0, 0.38, 0], g);
+  part(GEO.sphere, belly, [0.26, 0.24, 0.2], [0, 0.34, 0.25], g);
+  part(GEO.sphere, gold ? goldMat : bodyC, [0.27, 0.25, 0.27], [0, 0.74, 0.22], g);
+  part(GEO.sphere, belly, [0.16, 0.11, 0.14], [0, 0.67, 0.46], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [-0.11, 0.82, 0.42], g);
+  part(GEO.sphereLow, 0x2b2b2b, [0.045, 0.055, 0.04], [0.11, 0.82, 0.42], g);
+  part(GEO.cone, 0xfff3b0, [0.05, 0.16, 0.05], [-0.12, 1.0, 0.18], g, [0, 0, 0.2]);
+  part(GEO.cone, 0xfff3b0, [0.05, 0.16, 0.05], [0.12, 1.0, 0.18], g, [0, 0, -0.2]);
+  for (let i = 0; i < 3; i++) part(GEO.cone, wing, [0.07, 0.16, 0.07], [0, 0.72 - i * 0.08, -0.08 - i * 0.16], g, [-0.4, 0, 0]);
+  part(GEO.cone, wing, [0.04, 0.32, 0.22], [-0.38, 0.55, -0.05], g, [0, 0, 0.9]);
+  part(GEO.cone, wing, [0.04, 0.32, 0.22], [0.38, 0.55, -0.05], g, [0, 0, -0.9]);
+  part(GEO.cone, gold ? goldMat : bodyC, [0.12, 0.45, 0.12], [0, 0.3, -0.55], g, [-Math.PI / 2, 0, 0]);
+  return g;
+}
+
+const ANIMALS = {
+  chick: { build: buildChick, pip: 1.6 },
+  bunny: { build: () => buildBunny(), pip: 1.0 },
+  dragon: { build: () => buildDragon(false), pip: 0.7 },
+  goldDragon: { build: () => buildDragon(true), pip: 0.85 },
+};
+
+function createAnimal(type, pos) {
+  const root = new THREE.Group();
+  const body = ANIMALS[type].build();
+  root.add(body);
+  root.add(makeShadow(0.42));
+  root.position.copy(pos);
+  root.scale.setScalar(0.001);
+  scene.add(root);
+  return { root, body, type, age: 0, hopPhase: Math.random() * 6, vy: 0, y: 0 };
+}
+
+function hatchEgg(egg) {
+  const pos = egg.root.position.clone();
+  removeObject(egg.root);
+  eggs.splice(eggs.indexOf(egg), 1);
+
+  // skalhalvdele
+  const shellMat = egg.gold ? goldMat : toon(egg.color, { side: THREE.DoubleSide });
+  const top = new THREE.Mesh(GEO.shellTop, shellMat);
+  top.scale.set(0.42, 0.55, 0.42);
+  top.position.set(pos.x, 0.55, pos.z);
+  const bottom = new THREE.Mesh(GEO.shellBottom, shellMat);
+  bottom.scale.set(0.42, 0.55, 0.42);
+  bottom.position.set(pos.x, 0.55, pos.z);
+  scene.add(top, bottom);
+  const a = Math.random() * Math.PI * 2;
+  effects.push({ mesh: top, vel: new THREE.Vector3(Math.cos(a) * 2.5, 6, Math.sin(a) * 2.5), spin: new THREE.Vector3(rand(-8, 8), 0, rand(-8, 8)), life: 0, max: 0.9, base: top.scale.clone(), ground: 0.15 });
+  effects.push({ mesh: bottom, vel: new THREE.Vector3(-Math.cos(a) * 1.2, 2.5, -Math.sin(a) * 1.2), spin: new THREE.Vector3(rand(-3, 3), 0, rand(-3, 3)), life: 0, max: 0.9, base: bottom.scale.clone(), ground: 0.25 });
+
+  // gnister
+  const n = egg.gold ? 26 : 14;
+  const sparkColors = egg.gold ? [0xffe066, 0xfff3b0, 0xffffff, 0xffb703] : [0xffe066, 0xffffff, egg.color];
+  for (let i = 0; i < n; i++) {
+    const s = new THREE.Mesh(GEO.box, basic(sparkColors[i % sparkColors.length]));
+    const sc = rand(0.08, 0.16);
+    s.scale.setScalar(sc);
+    s.position.set(pos.x, 0.6, pos.z);
+    scene.add(s);
+    const ang = Math.random() * Math.PI * 2, sp = rand(2, egg.gold ? 6 : 4.5);
+    effects.push({ mesh: s, vel: new THREE.Vector3(Math.cos(ang) * sp, rand(3, 7), Math.sin(ang) * sp), spin: new THREE.Vector3(rand(-10, 10), rand(-10, 10), 0), life: 0, max: rand(0.5, 0.8), base: s.scale.clone(), ground: 0.05, gravity: 12 });
+  }
+
+  // dyr
+  let type;
+  if (egg.gold) type = 'goldDragon';
+  else type = ['chick', 'bunny', 'dragon'][Math.floor(Math.random() * 3)];
+  const animal = createAnimal(type, pos);
+  animal.y = 0; animal.vy = 5;
+  followers.push(animal);
+
+  const pts = egg.gold ? CONFIG.eggs.goldPoints : CONFIG.eggs.normalPoints;
+  game.score += pts;
+  game.friends = followers.length;
+  updateHUD();
+  showPopup(`+${pts}`, pos, egg.gold);
+
+  Sound.sfx('pop');
+  Sound.sfx('crack', 0.06);
+  Sound.sfx('pip', 0.25, ANIMALS[type].pip);
+  if (egg.gold) Sound.sfx('sparkle', 0.1);
+}
+
+function loseAnimal(fromPos) {
+  const a = followers.pop();
+  if (!a) return;
+  game.friends = followers.length;
+  const dir = new THREE.Vector3(a.root.position.x - fromPos.x, 0, a.root.position.z - fromPos.z);
+  if (dir.lengthSq() < 0.01) dir.set(Math.random() - 0.5, 0, Math.random() - 0.5);
+  dir.normalize();
+  a.leaveVel = dir.multiplyScalar(4.5);
+  a.vy = 8; a.age = 0;
+  leaving.push(a);
+  Sound.sfx('wiii', 0.12);
+}
+
+/* =====================================================================
+   6. FORHINDRINGER (rullende sten)
+   ===================================================================== */
+const rocks = [];
+const _axis = new THREE.Vector3();
+const _up = new THREE.Vector3(0, 1, 0);
+
+function addRock() {
+  const root = new THREE.Group();
+  const r = CONFIG.rocks.radius;
+  const mesh = new THREE.Mesh(GEO.rock, rockMat);
+  mesh.scale.setScalar(r);
+  mesh.position.y = r;
+  root.add(mesh);
+  // lidt mos ovenpå (følger med rundt)
+  part(GEO.sphereLow, 0x7cc35a, [0.35, 0.2, 0.35], [0.2, 0.9, 0.1], mesh);
+  root.add(makeShadow(r * 0.95));
+  // start langt fra spilleren
+  const pa = Math.atan2(player.root.position.z, player.root.position.x);
+  const a = pa + Math.PI + rand(-1, 1);
+  root.position.set(Math.cos(a) * (R - 2), 0, Math.sin(a) * (R - 2));
+  const toward = rand(-0.6, 0.6) + a + Math.PI;
+  const dir = new THREE.Vector3(Math.cos(toward), 0, Math.sin(toward));
+  scene.add(root);
+  rocks.push({ root, mesh, dir, r });
+}
+
+function updateRocks(dt, speed) {
+  for (const rk of rocks) {
+    const p = rk.root.position;
+    const step = speed * dt;
+    p.addScaledVector(rk.dir, step);
+    // rul: drej om aksen vinkelret på bevægelsen
+    _axis.crossVectors(_up, rk.dir).normalize();
+    rk.mesh.rotateOnWorldAxis(_axis, step / rk.r);
+
+    // kant: vend om og drej lidt
+    const d = Math.hypot(p.x, p.z);
+    const maxD = R - rk.r - 0.4;
+    if (d > maxD) {
+      const nx = p.x / d, nz = p.z / d;
+      const dot = rk.dir.x * nx + rk.dir.z * nz;
+      if (dot > 0) {
+        rk.dir.x -= 2 * dot * nx; rk.dir.z -= 2 * dot * nz;
+        rk.dir.applyAxisAngle(_up, rand(-0.5, 0.5)).normalize();
+      }
+      p.x = nx * maxD; p.z = nz * maxD;
+    }
+    // træer
+    for (const t of TREES) {
+      const dx = p.x - t.x, dz = p.z - t.z, dd = Math.hypot(dx, dz), min = TREE_RADIUS + rk.r;
+      if (dd < min && dd > 0.001) {
+        const nx = dx / dd, nz = dz / dd;
+        const dot = rk.dir.x * nx + rk.dir.z * nz;
+        if (dot < 0) { rk.dir.x -= 2 * dot * nx; rk.dir.z -= 2 * dot * nz; rk.dir.normalize(); }
+        p.x = t.x + nx * min; p.z = t.z + nz * min;
+      }
+    }
+  }
+}
+
+/* =====================================================================
+   7. INPUT (joystick, hop-knap og tastatur)
+   ===================================================================== */
+const joyZone = document.getElementById('joyZone');
+const joyBase = document.getElementById('joyBase');
+const joyKnob = document.getElementById('joyKnob');
+const joyHint = document.getElementById('joyHint');
+const jumpBtn = document.getElementById('jump');
+const JOY_R = 60;
+const joy = { id: null, cx: 0, cy: 0, x: 0, y: 0 };
+const keys = new Set();
+let jumpQueued = 0;
+
+joyZone.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  if (joy.id !== null || game.state !== 'play') return;
+  joy.id = e.pointerId;
+  joy.cx = e.clientX; joy.cy = e.clientY; joy.x = joy.y = 0;
+  try { joyZone.setPointerCapture(e.pointerId); } catch (_) {}
+  joyBase.style.left = `${joy.cx}px`;
+  joyBase.style.top = `${joy.cy}px`;
+  joyBase.style.display = 'block';
+  joyKnob.style.transform = 'translate(0px, 0px)';
+  joyHint.classList.add('hidden');
+});
+joyZone.addEventListener('pointermove', (e) => {
+  if (e.pointerId !== joy.id) return;
+  e.preventDefault();
+  let dx = e.clientX - joy.cx, dy = e.clientY - joy.cy;
+  const len = Math.hypot(dx, dy);
+  if (len > JOY_R) { dx *= JOY_R / len; dy *= JOY_R / len; }
+  joy.x = dx / JOY_R; joy.y = dy / JOY_R;
+  joyKnob.style.transform = `translate(${dx}px, ${dy}px)`;
+});
+function endJoy(e) {
+  if (e && e.pointerId !== joy.id) return;
+  joy.id = null; joy.x = joy.y = 0;
+  joyBase.style.display = 'none';
+}
+joyZone.addEventListener('pointerup', endJoy);
+joyZone.addEventListener('pointercancel', endJoy);
+joyZone.addEventListener('lostpointercapture', endJoy);
+
+jumpBtn.addEventListener('pointerdown', (e) => {
+  e.preventDefault();
+  jumpQueued = 0.15;
+  jumpBtn.classList.add('down');
+});
+['pointerup', 'pointercancel', 'pointerleave'].forEach((t) => jumpBtn.addEventListener(t, () => jumpBtn.classList.remove('down')));
+
+const KEYMAP = { KeyW: 'up', ArrowUp: 'up', KeyS: 'down', ArrowDown: 'down', KeyA: 'left', ArrowLeft: 'left', KeyD: 'right', ArrowRight: 'right' };
+window.addEventListener('keydown', (e) => {
+  if (KEYMAP[e.code]) { keys.add(KEYMAP[e.code]); e.preventDefault(); }
+  if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) jumpQueued = 0.15; }
+  if ((e.code === 'Escape' || e.code === 'KeyP') && !e.repeat) {
+    if (game.state === 'play') pauseGame(); else if (game.state === 'pause') resumeGame();
+  }
+  if (e.code === 'Enter' && !e.repeat) {
+    if (game.state === 'menu') startGame();
+    else if (game.state === 'end' && !document.getElementById('againBtn').disabled) startGame();
+  }
+});
+window.addEventListener('keyup', (e) => { if (KEYMAP[e.code]) keys.delete(KEYMAP[e.code]); });
+window.addEventListener('blur', () => keys.clear());
+
+function readMove(out) {
+  let x = 0, z = 0;
+  if (joy.id !== null) { x = joy.x; z = joy.y; }
+  else {
+    if (keys.has('left')) x -= 1;
+    if (keys.has('right')) x += 1;
+    if (keys.has('up')) z -= 1;
+    if (keys.has('down')) z += 1;
+  }
+  let len = Math.hypot(x, z);
+  if (len < 0.15) { x = z = 0; len = 0; }
+  else if (len > 1) { x /= len; z /= len; len = 1; }
+  out.set(x, 0, z);
+  return len;
+}
+
+// Stop zoom, scroll, dobbelttryk-zoom og pull-to-refresh
+['gesturestart', 'gesturechange', 'gestureend'].forEach((t) => document.addEventListener(t, (e) => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', (e) => e.preventDefault(), { passive: false });
+// Safari-fane: swipe fra kanten = frem/tilbage. Bloker berøringer, der starter helt ude ved kanten.
+document.addEventListener('touchstart', (e) => {
+  const t = e.touches[0];
+  if (t && (t.clientX < 20 || t.clientX > window.innerWidth - 20) && !e.target.closest('button')) e.preventDefault();
+}, { passive: false });
+document.addEventListener('dblclick', (e) => e.preventDefault(), { passive: false });
+let lastTouchEnd = 0;
+document.addEventListener('touchend', (e) => {
+  const now = Date.now();
+  if (now - lastTouchEnd < 350 && !e.target.closest('button')) e.preventDefault();
+  lastTouchEnd = now;
+}, { passive: false });
+document.addEventListener('contextmenu', (e) => e.preventDefault());
+document.addEventListener('selectstart', (e) => e.preventDefault());
+
+/* =====================================================================
+   8. UI (HUD og menuer)
+   ===================================================================== */
+const $ = (id) => document.getElementById(id);
+const hud = $('hud'), timeEl = $('time'), scoreEl = $('score');
+const screens = { menu: $('menuScreen'), pause: $('pauseScreen'), end: $('endScreen') };
+
+function loadRecord() { return parseInt(storageGet(CONFIG.storage.record, '0'), 10) || 0; }
+function saveRecord(v) { storageSet(CONFIG.storage.record, v); }
+
+function updateHUD() {
+  const t = Math.max(0, Math.ceil(game.timeLeft));
+  timeEl.textContent = `TID ${t}`;
+  timeEl.classList.toggle('hurry', game.state === 'play' && t <= 10);
+  scoreEl.textContent = `POINT ${game.score}`;
+}
+
+function showScreen(name) {
+  for (const k in screens) screens[k].classList.toggle('show', k === name);
+  const playing = game.state === 'play' || game.state === 'pause';
+  hud.classList.toggle('hidden', !playing);
+  document.body.classList.toggle('playing', playing);
+  joyZone.classList.toggle('hidden', game.state !== 'play');
+  jumpBtn.classList.toggle('hidden', game.state !== 'play');
+  joyHint.classList.toggle('hidden', !(game.state === 'play' && game.showHint));
+  if (game.state !== 'play') endJoy();
+}
+
+const _proj = new THREE.Vector3();
+function showPopup(text, pos, gold) {
+  _proj.set(pos.x, 1.4, pos.z).project(camera);
+  const el = document.createElement('div');
+  el.className = 'popup' + (gold ? ' gold' : '');
+  el.textContent = text;
+  el.style.left = `${(_proj.x + 1) / 2 * window.innerWidth}px`;
+  el.style.top = `${(1 - _proj.y) / 2 * window.innerHeight}px`;
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 950);
+}
+
+/* =====================================================================
+   9. LYD OG MUSIK (Web Audio API – ingen lydfiler)
+   ===================================================================== */
+const Sound = (() => {
+  const A = CONFIG.audio;
+  let ctx = null, master = null, musicBus = null, sfxBus = null, noiseBuf = null;
+  let musicOn = storageGet(CONFIG.storage.music, '1') !== '0';
+  let sfxOn = storageGet(CONFIG.storage.sfx, '1') !== '0';
+  let wantedTrack = 'menu';
+  let current = null;       // aktiv sequencer
+  let tempoMul = 1;
+  let schedulerId = null;
+  const active = new Set(); // sequencere der spiller (også under crossfade)
+  const vary = () => 1 + (Math.random() * 2 - 1) * A.pitchVariation;
+  const mtof = (m) => 440 * Math.pow(2, (m - 69) / 12);
+
+  function unlock() {
+    try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (_) {}
+    if (!ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      ctx = new AC();
+      master = ctx.createGain(); master.gain.value = A.master; master.connect(ctx.destination);
+      musicBus = ctx.createGain(); musicBus.gain.value = musicOn ? A.music : 0; musicBus.connect(master);
+      sfxBus = ctx.createGain(); sfxBus.gain.value = sfxOn ? A.sfx : 0; sfxBus.connect(master);
+      noiseBuf = ctx.createBuffer(1, ctx.sampleRate, ctx.sampleRate);
+      const d = noiseBuf.getChannelData(0);
+      for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+      // iOS: spil en tom buffer i selve touch-handleren
+      const src = ctx.createBufferSource(); src.buffer = ctx.createBuffer(1, 1, 22050); src.connect(ctx.destination); src.start(0);
+      schedulerId = setInterval(schedule, A.schedulerMs);
+      playTrack(wantedTrack, true);
+    }
+    if (ctx.state === 'suspended' && !document.hidden) ctx.resume();
+  }
+
+  // ---------- byggeklodser ----------
+  function env(g, t, vol, attack, dur) {
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.linearRampToValueAtTime(vol, t + attack);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  }
+  function tone({ freq, to, dur = 0.15, type = 'sine', vol = 0.3, attack = 0.008, when = 0, dest = sfxBus, filter }) {
+    const t = ctx.currentTime + when;
+    const o = ctx.createOscillator(), g = ctx.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(freq, t);
+    if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur * 0.9);
+    env(g, t, vol, attack, dur);
+    let node = o;
+    if (filter) { const f = ctx.createBiquadFilter(); f.type = 'lowpass'; f.frequency.value = filter; o.connect(f); node = f; }
+    node.connect(g); g.connect(dest);
+    o.start(t); o.stop(t + dur + 0.05);
+  }
+  function noise({ dur = 0.1, vol = 0.2, when = 0, type = 'bandpass', freq = 2000, q = 1, dest = sfxBus, attack = 0.003 }) {
+    const t = ctx.currentTime + when;
+    const s = ctx.createBufferSource(); s.buffer = noiseBuf;
+    const f = ctx.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+    const g = ctx.createGain();
+    env(g, t, vol, attack, dur);
+    s.connect(f); f.connect(g); g.connect(dest);
+    s.start(t, Math.random() * 0.5); s.stop(t + dur + 0.05);
+  }
+
+  // ---------- lydeffekter ----------
+  let stepAlt = false;
+  const SFX = {
+    step() { stepAlt = !stepAlt; const v = vary(); tone({ freq: (stepAlt ? 520 : 440) * v, to: 300 * v, dur: 0.06, vol: 0.07, type: 'triangle' }); },
+    jump() { const v = vary(); tone({ freq: 260 * v, to: 720 * v, dur: 0.22, vol: 0.18, type: 'sine' }); tone({ freq: 390 * v, to: 1000 * v, dur: 0.18, vol: 0.05, type: 'triangle', when: 0.02 }); },
+    land() { tone({ freq: 180 * vary(), to: 120, dur: 0.08, vol: 0.08 }); },
+    spawn() { tone({ freq: 900 * vary(), to: 1300, dur: 0.08, vol: 0.05, type: 'sine' }); },
+    pop() { const v = vary(); tone({ freq: 500 * v, to: 1300 * v, dur: 0.1, vol: 0.28, type: 'sine' }); },
+    crack() { noise({ dur: 0.09, vol: 0.22, freq: 2500, q: 0.8 }); tone({ freq: 1200 * vary(), to: 500, dur: 0.06, vol: 0.08, type: 'triangle', when: 0.01 }); },
+    pip(p = 1) { const v = vary() * p; tone({ freq: 900 * v, to: 1250 * v, dur: 0.09, vol: 0.16, type: 'sine' }); tone({ freq: 1100 * v, to: 1500 * v, dur: 0.1, vol: 0.14, type: 'sine', when: 0.11 }); },
+    sparkle() { [72, 76, 79, 84, 88, 91].forEach((m, i) => tone({ freq: mtof(m) * vary(), dur: 0.25, vol: 0.1, type: 'triangle', when: i * 0.06 })); },
+    bonk() { const v = vary(); tone({ freq: 220 * v, to: 110 * v, dur: 0.22, vol: 0.3, type: 'sine', attack: 0.004 }); noise({ dur: 0.06, vol: 0.06, type: 'lowpass', freq: 600 }); },
+    wiii() { const v = vary(); tone({ freq: 600 * v, to: 1500 * v, dur: 0.45, vol: 0.12, type: 'sine', attack: 0.02 }); },
+    tick() { tone({ freq: 1250, dur: 0.05, vol: 0.12, type: 'sine', attack: 0.002 }); },
+    click() { tone({ freq: 1100 * vary(), to: 800, dur: 0.04, vol: 0.12, type: 'triangle', attack: 0.002 }); },
+  };
+  function sfx(name, delay = 0, arg) {
+    if (!ctx || !sfxOn || ctx.state !== 'running') return;
+    if (delay > 0) setTimeout(() => SFX[name](arg), delay * 1000); else SFX[name](arg);
+  }
+
+  // ---------- musik: lille sequencer ----------
+  // Noder skrives som "C5 E5 . G5 ~" – "." = pause, "~" = hold forrige tone et trin mere.
+  const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  function parse(str) {
+    const toks = str.trim().split(/\s+/);
+    const out = [];
+    for (let i = 0; i < toks.length; i++) {
+      const tk = toks[i];
+      if (tk === '.' || tk === '~') { out.push(null); continue; }
+      const m = /^([A-G])(#?)(\d)$/.exec(tk);
+      const midi = 12 * (parseInt(m[3], 10) + 1) + NOTE[m[1]] + (m[2] ? 1 : 0);
+      let len = 1; while (toks[i + len] === '~') len++;
+      out.push({ midi, len });
+    }
+    return out;
+  }
+  const SONGS = {
+    // Rolig menumusik: marimba-arpeggio, C – F – Am – G
+    menu: {
+      bpm: 104, stepsPerBeat: 2, loop: true,
+      voices: [
+        { type: 'sine', vol: 0.22, decay: 0.35, notes: parse(`
+          C5 E5 G5 C6 G5 E5 C5 G4   F4 A4 C5 F5 C5 A4 F4 C5
+          A4 C5 E5 A5 E5 C5 A4 E4   G4 B4 D5 G5 D5 B4 G4 D5
+          C5 E5 G5 C6 G5 E5 C5 G4   F4 A4 C5 F5 C5 A4 F4 A4
+          G4 B4 D5 G5 F5 D5 B4 G4   C5 G4 E4 G4 C5 . . .`) },
+        { type: 'triangle', vol: 0.22, decay: 0.7, notes: parse(`
+          C3 . . . G2 . . .   F2 . . . C3 . . .   A2 . . . E2 . . .   G2 . . . D3 . . .
+          C3 . . . G2 . . .   F2 . . . C3 . . .   G2 . . . D3 . . .   C3 . . . . . . .`) },
+      ],
+      hat: '. . x . . . x .',
+      kick: '',
+    },
+    // Glad spilmusik: chiptune/marimba, C – Am – F – G
+    game: {
+      bpm: 116, stepsPerBeat: 2, loop: true,
+      voices: [
+        { type: 'triangle', vol: 0.26, decay: 0.2, notes: parse(`
+          C5 E5 G5 E5 C6 . G5 .   A5 . G5 E5 C5 . E5 .
+          F5 A5 C6 A5 F5 . A5 .   G5 . B5 . D6 . B5 G5
+          E5 G5 C6 G5 E6 . D6 C6  A5 C6 E5 A5 C6 . B5 A5
+          F5 A5 C6 A5 G5 B5 D6 B5 C6 . G5 . C5 . . .`) },
+        { type: 'square', vol: 0.045, decay: 0.12, notes: parse(`
+          C5 E5 G5 E5 C6 . G5 .   A5 . G5 E5 C5 . E5 .
+          F5 A5 C6 A5 F5 . A5 .   G5 . B5 . D6 . B5 G5
+          E5 G5 C6 G5 E6 . D6 C6  A5 C6 E5 A5 C6 . B5 A5
+          F5 A5 C6 A5 G5 B5 D6 B5 C6 . G5 . C5 . . .`) },
+        { type: 'triangle', vol: 0.3, decay: 0.28, notes: parse(`
+          C3 . G3 . C3 . G3 .   A2 . E3 . A2 . E3 .
+          F2 . C3 . F2 . C3 .   G2 . D3 . G2 . D3 .
+          C3 . G3 . C3 . G3 .   A2 . E3 . A2 . E3 .
+          F2 . C3 . G2 . D3 .   C3 . G3 . C3 . . .`) },
+      ],
+      hat: '. x x x . x x x',
+      kick: 'x . . . x . . .',
+    },
+    // Kort sejrsfanfare (looper ikke)
+    win: {
+      bpm: 132, stepsPerBeat: 2, loop: false,
+      voices: [
+        { type: 'triangle', vol: 0.3, decay: 0.3, notes: parse(`G4 C5 E5 G5 . E5 G5 ~ C6 ~ ~ ~ ~ ~ . .`) },
+        { type: 'square', vol: 0.05, decay: 0.25, notes: parse(`G4 C5 E5 G5 . E5 G5 ~ C6 ~ ~ ~ ~ ~ . .`) },
+        { type: 'triangle', vol: 0.2, decay: 0.3, notes: parse(`. . . . . . . . E5 ~ ~ ~ ~ ~ . .`) },
+        { type: 'triangle', vol: 0.3, decay: 0.4, notes: parse(`C3 . G3 . C3 . G3 . C3 ~ ~ ~ ~ ~ . .`) },
+      ],
+      hat: '',
+      kick: 'x . . . x . . . x . . . . . . .',
+    },
+  };
+
+  function makeSeq(name) {
+    const song = SONGS[name];
+    const steps = Math.max(...song.voices.map((v) => v.notes.length));
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0001;
+    gain.connect(musicBus);
+    return { name, song, steps, step: 0, next: ctx.currentTime + 0.05, gain, stopAt: Infinity, done: false };
+  }
+
+  function playStep(seq, t, stepDur) {
+    const s = seq.step;
+    for (const v of seq.song.voices) {
+      const n = v.notes[s];
+      if (!n) continue;
+      const dur = Math.max(v.decay, stepDur * n.len * 0.95);
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = v.type; o.frequency.setValueAtTime(mtof(n.midi), t);
+      env(g, t, v.vol, 0.006, dur);
+      o.connect(g); g.connect(seq.gain);
+      o.start(t); o.stop(t + dur + 0.05);
+    }
+    const pat = (p) => { if (!p) return false; const a = p.trim().split(/\s+/); return a[s % a.length] === 'x'; };
+    if (pat(seq.song.hat)) {
+      const src = ctx.createBufferSource(); src.buffer = noiseBuf;
+      const f = ctx.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = 7000;
+      const g = ctx.createGain(); env(g, t, 0.06, 0.002, 0.04);
+      src.connect(f); f.connect(g); g.connect(seq.gain); src.start(t, Math.random() * 0.5); src.stop(t + 0.08);
+    }
+    if (pat(seq.song.kick)) {
+      const o = ctx.createOscillator(), g = ctx.createGain();
+      o.type = 'sine'; o.frequency.setValueAtTime(140, t); o.frequency.exponentialRampToValueAtTime(45, t + 0.12);
+      env(g, t, 0.35, 0.003, 0.16);
+      o.connect(g); g.connect(seq.gain); o.start(t); o.stop(t + 0.2);
+    }
+  }
+
+  function schedule() {
+    if (!ctx || ctx.state !== 'running') return;
+    const horizon = ctx.currentTime + A.lookahead;
+    for (const seq of active) {
+      const mul = seq === current ? tempoMul : 1;
+      const stepDur = 60 / (seq.song.bpm * mul) / seq.song.stepsPerBeat;
+      while (seq.next < horizon && !seq.done) {
+        if (seq.next < seq.stopAt) playStep(seq, seq.next, stepDur);
+        seq.next += stepDur;
+        seq.step++;
+        if (seq.step >= seq.steps) {
+          if (seq.song.loop) seq.step = 0; else seq.done = true;
+        }
+      }
+      if (ctx.currentTime > seq.stopAt + 0.1 || (seq.done && ctx.currentTime > seq.next + 2)) {
+        seq.gain.disconnect();
+        active.delete(seq);
+        if (current === seq) current = null;
+      }
+    }
+  }
+
+  function playTrack(name, instant) {
+    wantedTrack = name;
+    if (!ctx) return;
+    if (current && current.name === name && !current.done) return;
+    const now = ctx.currentTime, fade = instant ? 0.05 : A.crossfade;
+    if (current) {
+      const old = current;
+      old.gain.gain.cancelScheduledValues(now);
+      old.gain.gain.setValueAtTime(Math.max(old.gain.gain.value, 0.0001), now);
+      old.gain.gain.linearRampToValueAtTime(0.0001, now + fade);
+      old.stopAt = now + fade;
+    }
+    const seq = makeSeq(name);
+    seq.gain.gain.setValueAtTime(0.0001, now);
+    seq.gain.gain.linearRampToValueAtTime(1, now + fade);
+    active.add(seq);
+    current = seq;
+    tempoMul = 1;
+  }
+
+  function setTempo(mul) { tempoMul = mul; }
+
+  function setMusic(on) {
+    musicOn = on; storageSet(CONFIG.storage.music, on ? '1' : '0');
+    if (ctx) musicBus.gain.setTargetAtTime(on ? A.music : 0, ctx.currentTime, 0.05);
+  }
+  function setSfx(on) {
+    sfxOn = on; storageSet(CONFIG.storage.sfx, on ? '1' : '0');
+    if (ctx) sfxBus.gain.setTargetAtTime(on ? A.sfx : 0, ctx.currentTime, 0.05);
+  }
+  function suspend() { if (ctx && ctx.state === 'running') ctx.suspend(); }
+  function resume() { if (ctx && ctx.state === 'suspended') ctx.resume(); }
+
+  return {
+    unlock, sfx, playTrack, setTempo, setMusic, setSfx, suspend, resume,
+    get musicOn() { return musicOn; }, get sfxOn() { return sfxOn; },
+    get ctx() { return ctx; }, get track() { return current ? current.name : null; },
+  };
+})();
+
+// Lås lyden op ved første berøring/tast (iOS kræver en brugerhandling)
+const unlockAudio = () => Sound.unlock();
+['pointerdown', 'touchend', 'keydown'].forEach((t) => window.addEventListener(t, unlockAudio, { capture: true, passive: true }));
+
+// Musik/effekt-knapper
+const musicBtn = $('musicBtn'), sfxBtn = $('sfxBtn');
+function refreshSoundButtons() {
+  musicBtn.classList.toggle('off', !Sound.musicOn);
+  sfxBtn.classList.toggle('off', !Sound.sfxOn);
+  musicBtn.setAttribute('aria-pressed', String(Sound.musicOn));
+  sfxBtn.setAttribute('aria-pressed', String(Sound.sfxOn));
+}
+musicBtn.addEventListener('click', () => { Sound.setMusic(!Sound.musicOn); refreshSoundButtons(); Sound.sfx('click'); });
+sfxBtn.addEventListener('click', () => { Sound.setSfx(!Sound.sfxOn); refreshSoundButtons(); Sound.sfx('click'); });
+refreshSoundButtons();
+
+/* =====================================================================
+   10. GAME LOOP OG STATE MACHINE (menu, spil, pause, slut)
+   ===================================================================== */
+const game = {
+  state: 'menu',
+  timeLeft: CONFIG.roundTime,
+  score: 0, friends: 0,
+  eggTimer: 0, lastTick: 0, shake: 0,
+  showHint: true, endTimer: 0, record: loadRecord(),
+};
+
+function clearRound() {
+  for (const e of eggs) removeObject(e.root);
+  for (const a of followers) removeObject(a.root);
+  for (const a of leaving) removeObject(a.root);
+  for (const r of rocks) removeObject(r.root);
+  for (const fx of effects) removeObject(fx.mesh);
+  eggs.length = followers.length = leaving.length = rocks.length = effects.length = 0;
+}
+
+function startGame() {
+  clearRound();
+  Sound.sfx('click');
+  game.state = 'play';
+  game.timeLeft = CONFIG.roundTime;
+  game.score = 0; game.friends = 0;
+  game.eggTimer = CONFIG.eggs.spawnStart;
+  game.lastTick = 0; game.shake = 0;
+  player.root.position.set(0, 0, 2);
+  player.vel.set(0, 0, 0); player.knock.set(0, 0, 0);
+  player.y = 0; player.vy = 0; player.invuln = 0; player.facing = 0;
+  player.body.visible = true;
+  for (let i = 0; i < CONFIG.eggs.startMax; i++) spawnEgg(0);
+  for (let i = 0; i < CONFIG.rocks.startCount; i++) addRock();
+  updateHUD();
+  showScreen(null);
+  Sound.playTrack('game');
+}
+
+function pauseGame() {
+  if (game.state !== 'play') return;
+  game.state = 'pause';
+  keys.clear();
+  showScreen('pause');
+}
+function resumeGame() {
+  if (game.state !== 'pause') return;
+  Sound.sfx('click');
+  game.state = 'play';
+  showScreen(null);
+}
+function goMenu() {
+  clearRound();
+  game.state = 'menu';
+  $('menuRecord').textContent = `REKORD: ${game.record}`;
+  showScreen('menu');
+  Sound.playTrack('menu');
+}
+
+function endGame() {
+  game.state = 'end';
+  const isNew = game.score > game.record;
+  if (isNew) { game.record = game.score; saveRecord(game.record); }
+  $('endScore').textContent = String(game.score);
+  $('endRecord').textContent = `REKORD: ${game.record}`;
+  $('endNew').classList.toggle('hidden', !(isNew && game.score > 0));
+  $('endFriends').textContent = `VENNER MED HJEM: ${followers.length}`;
+  $('menuRecord').textContent = `REKORD: ${game.record}`;
+  const again = $('againBtn');
+  again.disabled = true;
+  setTimeout(() => { again.disabled = false; }, 900); // undgå utilsigtet tryk
+  game.endTimer = 0;
+  showScreen('end');
+  Sound.playTrack('win');
+}
+
+$('playBtn').addEventListener('click', startGame);
+$('againBtn').addEventListener('click', startGame);
+$('resumeBtn').addEventListener('click', resumeGame);
+$('restartBtn').addEventListener('click', startGame);
+$('pauseBtn').addEventListener('click', () => { Sound.sfx('click'); pauseGame(); });
+$('menuRecord').textContent = `REKORD: ${game.record}`;
+
+// Pause automatisk i baggrunden, og pause al lyd
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { pauseGame(); Sound.suspend(); }
+  else Sound.resume();
+});
+window.addEventListener('pagehide', () => { pauseGame(); Sound.suspend(); });
+
+// ---------- opdatering pr. frame ----------
+const _move = new THREE.Vector3();
+const _tmp = new THREE.Vector3();
+
+function updatePlayer(dt) {
+  const P = CONFIG.player;
+  const amount = readMove(_move);
+  const target = _move.multiplyScalar(P.speed);
+  const k = 1 - Math.exp(-P.accel * dt);
+  player.vel.x += (target.x - player.vel.x) * k;
+  player.vel.z += (target.z - player.vel.z) * k;
+
+  const pos = player.root.position;
+  pos.x += (player.vel.x + player.knock.x) * dt;
+  pos.z += (player.vel.z + player.knock.z) * dt;
+  player.knock.multiplyScalar(Math.exp(-6 * dt));
+
+  // hold figuren på øen
+  const d = Math.hypot(pos.x, pos.z), maxD = R - 0.8;
+  if (d > maxD) { pos.x *= maxD / d; pos.z *= maxD / d; }
+  // træer
+  for (const t of TREES) {
+    const dx = pos.x - t.x, dz = pos.z - t.z, dd = Math.hypot(dx, dz), min = TREE_RADIUS + P.radius;
+    if (dd < min && dd > 0.001) { pos.x = t.x + dx / dd * min; pos.z = t.z + dz / dd * min; }
+  }
+
+  // hop
+  if (jumpQueued > 0) jumpQueued -= dt;
+  if (jumpQueued > 0 && player.onGround) {
+    player.vy = P.jumpVelocity; player.onGround = false; jumpQueued = 0;
+    Sound.sfx('jump');
+  }
+  if (!player.onGround) {
+    player.vy -= P.gravity * dt;
+    player.y += player.vy * dt;
+    if (player.y <= 0) { player.y = 0; player.vy = 0; player.onGround = true; player.squash = 1; Sound.sfx('land'); }
+  }
+
+  // retning og animation
+  const speed = Math.hypot(player.vel.x, player.vel.z);
+  if (speed > 0.3) {
+    const want = Math.atan2(player.vel.x, player.vel.z);
+    let diff = want - player.facing;
+    diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+    player.facing += diff * (1 - Math.exp(-12 * dt));
+  }
+  player.root.rotation.y = player.facing;
+  const moving = speed > 0.5 && player.onGround;
+  if (moving) {
+    player.walkPhase += dt * speed * 2.6;
+    player.stepTimer -= dt * speed;
+    if (player.stepTimer <= 0) { player.stepTimer = 1.6; Sound.sfx('step'); }
+  }
+  const bob = moving ? Math.abs(Math.sin(player.walkPhase)) * 0.12 : 0;
+  player.squash = Math.max(0, player.squash - dt * 5);
+  const sq = player.squash * 0.18;
+  player.body.position.y = player.y + bob;
+  player.body.scale.set(1 + sq, 1 - sq + (moving ? Math.sin(player.walkPhase * 2) * 0.03 : 0), 1 + sq);
+  player.footL.position.z = 0.08 + (moving ? Math.sin(player.walkPhase) * 0.18 : 0);
+  player.footR.position.z = 0.08 - (moving ? Math.sin(player.walkPhase) * 0.18 : 0);
+  player.footL.position.y = player.footR.position.y = 0.08 + player.y;
+  player.armL.position.y = player.armR.position.y = 0.55 + (player.onGround ? 0 : 0.2);
+  player.shadow.scale.setScalar(0.7 * (1 - Math.min(player.y, 1.5) * 0.3));
+
+  // blink når man er beskyttet
+  if (player.invuln > 0) {
+    player.invuln -= dt;
+    player.body.visible = Math.floor(player.invuln * 12) % 2 === 0;
+    if (player.invuln <= 0) player.body.visible = true;
+  }
+}
+
+function updateEggs(dt) {
+  const pp = player.root.position;
+  for (let i = eggs.length - 1; i >= 0; i--) {
+    const e = eggs[i];
+    e.age += dt;
+    const s = e.age < 0.4 ? Math.max(0.001, easeOutBack(e.age / 0.4)) : 1;
+    e.root.scale.setScalar(s);
+    e.wobble += dt;
+    e.body.rotation.z = Math.sin(e.wobble * 3) * 0.08;
+    if (e.gold) {
+      e.body.rotation.y += dt * 1.5;
+      for (const c of e.body.children) if (c.userData.orbit !== undefined) {
+        const a = c.userData.orbit + e.wobble * 2.5;
+        c.position.set(Math.cos(a) * 0.65, 0.6 + Math.sin(e.wobble * 4 + a) * 0.2, Math.sin(a) * 0.65);
+        c.rotation.set(e.wobble * 3, e.wobble * 2, 0);
+      }
+    }
+    if (game.state === 'play' && e.age > 0.2) {
+      const d = Math.hypot(e.root.position.x - pp.x, e.root.position.z - pp.z);
+      if (d < CONFIG.eggs.pickupRadius && player.y < 1.5) hatchEgg(e);
+    }
+  }
+  goldMat.emissiveIntensity = 0.7 + Math.sin(performance.now() / 180) * 0.3;
+}
+
+function updateFollowers(dt) {
+  let leader = player.root.position;
+  const S = CONFIG.chain.spacing;
+  const k = 1 - Math.exp(-CONFIG.chain.follow * dt);
+  for (let i = 0; i < followers.length; i++) {
+    const a = followers[i];
+    a.age += dt;
+    const s = a.age < 0.45 ? Math.max(0.001, easeOutBack(a.age / 0.45)) : 1;
+    a.root.scale.setScalar(s);
+    const p = a.root.position;
+    const dx = leader.x - p.x, dz = leader.z - p.z, d = Math.hypot(dx, dz);
+    let moved = 0;
+    if (d > S && a.age > 0.3) {
+      const m = (d - S) * k;
+      p.x += dx / d * m; p.z += dz / d * m;
+      moved = m / dt;
+    }
+    if (d > 0.05) {
+      const want = Math.atan2(dx, dz);
+      let diff = want - a.root.rotation.y; diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+      a.root.rotation.y += diff * (1 - Math.exp(-10 * dt));
+    }
+    // hop: små skridt når dyret bevæger sig, glad hop til sidst
+    if (a.vy !== 0 || a.y > 0) {
+      a.vy -= 20 * dt; a.y += a.vy * dt;
+      if (a.y <= 0) { a.y = 0; a.vy = 0; }
+    } else if (game.state === 'end') {
+      a.endHop = (a.endHop || i * 0.12) - dt;
+      if (a.endHop <= 0) { a.vy = 5; a.endHop = 0.8 + Math.random() * 0.4; }
+    }
+    a.hopPhase += dt * Math.min(moved, 8) * 2.2;
+    const hop = moved > 0.4 ? Math.abs(Math.sin(a.hopPhase)) * 0.18 : 0;
+    a.body.position.y = a.y + hop;
+    leader = p;
+  }
+}
+
+function updateLeaving(dt) {
+  for (let i = leaving.length - 1; i >= 0; i--) {
+    const a = leaving[i];
+    a.age += dt;
+    a.root.position.addScaledVector(a.leaveVel, dt);
+    a.vy -= 20 * dt; a.y += a.vy * dt;
+    if (a.y < 0) { a.y = 0; a.vy = 6; }
+    a.body.position.y = a.y;
+    a.root.rotation.y += dt * 8;
+    if (a.age > 0.9) a.root.scale.setScalar(Math.max(0.001, 1 - (a.age - 0.9) / 0.4));
+    if (a.age > 1.3) { removeObject(a.root); leaving.splice(i, 1); }
+  }
+}
+
+function updateEffects(dt) {
+  for (let i = effects.length - 1; i >= 0; i--) {
+    const fx = effects[i];
+    fx.life += dt;
+    fx.vel.y -= (fx.gravity || 18) * dt;
+    fx.mesh.position.addScaledVector(fx.vel, dt);
+    if (fx.mesh.position.y < fx.ground) { fx.mesh.position.y = fx.ground; fx.vel.y *= -0.35; fx.vel.x *= 0.6; fx.vel.z *= 0.6; }
+    fx.mesh.rotation.x += fx.spin.x * dt; fx.mesh.rotation.y += fx.spin.y * dt; fx.mesh.rotation.z += fx.spin.z * dt;
+    const t = fx.life / fx.max;
+    const s = t > 0.6 ? Math.max(0.001, 1 - (t - 0.6) / 0.4) : 1;
+    fx.mesh.scale.copy(fx.base).multiplyScalar(s);
+    if (fx.life >= fx.max) { removeObject(fx.mesh); effects.splice(i, 1); }
+  }
+}
+
+function checkRockHits() {
+  if (player.invuln > 0) return;
+  const pp = player.root.position;
+  for (const rk of rocks) {
+    const dx = pp.x - rk.root.position.x, dz = pp.z - rk.root.position.z, d = Math.hypot(dx, dz);
+    if (d < rk.r + CONFIG.player.radius * 0.85 && player.y < CONFIG.rocks.jumpClearHeight) {
+      const nx = d > 0.001 ? dx / d : 1, nz = d > 0.001 ? dz / d : 0;
+      player.knock.set(nx * CONFIG.player.knockback, 0, nz * CONFIG.player.knockback);
+      player.invuln = CONFIG.player.invulnTime;
+      player.squash = 1;
+      // stenen triller væk fra spilleren
+      rk.dir.set(-nx, 0, -nz).applyAxisAngle(_up, rand(-0.4, 0.4)).normalize();
+      game.shake = 0.35;
+      Sound.sfx('bonk');
+      loseAnimal(rk.root.position);
+      break;
+    }
+  }
+}
+
+function updateGame(dt) {
+  game.timeLeft -= dt;
+  const progress = clamp(1 - game.timeLeft / CONFIG.roundTime, 0, 1);
+
+  // æg: flere og hurtigere undervejs
+  const maxEggs = Math.round(lerp(CONFIG.eggs.startMax, CONFIG.eggs.endMax, progress));
+  game.eggTimer -= dt;
+  if (game.eggTimer <= 0) {
+    if (eggs.length < maxEggs) spawnEgg(progress);
+    game.eggTimer = lerp(CONFIG.eggs.spawnStart, CONFIG.eggs.spawnEnd, progress);
+  }
+  // sten: hurtigere, og en ekstra halvvejs
+  const wantRocks = progress >= CONFIG.rocks.extraAt ? CONFIG.rocks.endCount : CONFIG.rocks.startCount;
+  while (rocks.length < wantRocks) addRock();
+
+  updatePlayer(dt);
+  updateRocks(dt, lerp(CONFIG.rocks.speedStart, CONFIG.rocks.speedEnd, progress));
+  checkRockHits();
+
+  if (game.showHint && (joy.id !== null || player.vel.lengthSq() > 1)) { game.showHint = false; joyHint.classList.add('hidden'); }
+
+  // musik lidt hurtigere til sidst + nedtællings-tik
+  Sound.setTempo(game.timeLeft <= CONFIG.audio.hurryAt ? CONFIG.audio.hurryTempo : 1);
+  const sec = Math.ceil(game.timeLeft);
+  if (sec <= 5 && sec >= 1 && sec !== game.lastTick) { game.lastTick = sec; Sound.sfx('tick'); }
+
+  updateHUD();
+  if (game.timeLeft <= 0) { game.timeLeft = 0; updateHUD(); endGame(); }
+}
+
+// ---------- kamera ----------
+const camTarget = new THREE.Vector3();
+const camLook = new THREE.Vector3(0, 0, 0);
+let menuAngle = 0;
+function updateCamera(dt) {
+  const C = CONFIG.camera;
+  const portrait = camera.aspect < 1;
+  if (game.state === 'menu') {
+    menuAngle += dt * 0.12;
+    camTarget.set(Math.sin(menuAngle) * 22, portrait ? 20 : 14, Math.cos(menuAngle) * 22);
+    camera.position.lerp(camTarget, 1 - Math.exp(-2 * dt));
+    camLook.lerp(_tmp.set(0, 0, 0), 1 - Math.exp(-3 * dt));
+  } else {
+    const p = player.root.position;
+    const h = portrait ? C.portraitHeight : C.height, dist = portrait ? C.portraitDistance : C.distance;
+    // følg spilleren, men hold lidt mod midten, så man ser mere af øen
+    camTarget.set(p.x * 0.75, h, p.z * 0.75 + dist);
+    const k = 1 - Math.exp(-C.smooth * dt);
+    camera.position.lerp(camTarget, k);
+    camLook.lerp(_tmp.set(p.x * 0.8, 0.5, p.z * 0.8), k);
+  }
+  camera.lookAt(camLook);
+  if (game.shake > 0) {
+    game.shake = Math.max(0, game.shake - dt);
+    camera.position.x += (Math.random() - 0.5) * game.shake * 0.6;
+    camera.position.y += (Math.random() - 0.5) * game.shake * 0.6;
+  }
+}
+
+function updateAmbient(dt, t) {
+  for (const c of clouds) {
+    c.userData.angle += c.userData.speed * dt;
+    c.position.x = Math.cos(c.userData.angle) * c.userData.radius;
+    c.position.z = Math.sin(c.userData.angle) * c.userData.radius;
+  }
+  const f = 1 + Math.sin(t * 1.5) * 0.015;
+  foam.scale.set(f, f, 1);
+  foam.material.opacity = 0.45 + Math.sin(t * 1.5) * 0.12;
+}
+
+// ---------- resize / orientering ----------
+// iOS-noter: (1) innerWidth/innerHeight kan være forældede i op til ~0,5 s efter rotation,
+// så vi poller, til målene passer med den nye retning. (2) WebGL-canvas lækker hukommelse
+// ved hver størrelsesændring, så vi ændrer kun, når målene reelt er anderledes, og
+// opretter aldrig en ny WebGL-kontekst. (3) Pixel-budget holder canvas under iOS' grænser.
+const MAX_CANVAS_PIXELS = 6e6; // fysiske pixels (≈ iPad Pro 12,9" ved 2x)
+let lastW = 0, lastH = 0, lastPR = 0;
+function resize() {
+  const w = Math.round(window.innerWidth), h = Math.round(window.innerHeight);
+  if (!w || !h) return;
+  let pr = Math.min(window.devicePixelRatio || 1, CONFIG.maxPixelRatio);
+  if (w * h * pr * pr > MAX_CANVAS_PIXELS) pr = Math.sqrt(MAX_CANVAS_PIXELS / (w * h));
+  if (w === lastW && h === lastH && pr === lastPR) return;
+  lastW = w; lastH = h; lastPR = pr;
+  renderer.setPixelRatio(pr);
+  renderer.setSize(w, h, true); // sætter også canvas' CSS-størrelse = synligt område
+  camera.aspect = w / h;
+  camera.fov = w / h < 1 ? CONFIG.camera.fov + 8 : CONFIG.camera.fov;
+  camera.updateProjectionMatrix();
+}
+let resizeRaf = 0;
+function scheduleResize() { cancelAnimationFrame(resizeRaf); resizeRaf = requestAnimationFrame(resize); }
+window.addEventListener('resize', scheduleResize);
+if (window.visualViewport) window.visualViewport.addEventListener('resize', scheduleResize);
+
+let rotatePoll = 0;
+function onRotate() {
+  endJoy();                       // touch-koordinater er ugyldige efter rotation
+  jumpBtn.classList.remove('down');
+  const wantLandscape = (screen.orientation && screen.orientation.type)
+    ? screen.orientation.type.startsWith('landscape')
+    : Math.abs(window.orientation || 0) === 90;
+  clearInterval(rotatePoll);
+  const started = performance.now();
+  rotatePoll = setInterval(() => {
+    const done = (window.innerWidth > window.innerHeight) === wantLandscape;
+    if (done || performance.now() - started > 2000) {
+      clearInterval(rotatePoll);
+      resize();
+      refreshSafeArea();
+    }
+  }, 100);
+}
+window.addEventListener('orientationchange', onRotate);
+if (screen.orientation) screen.orientation.addEventListener('change', onRotate);
+
+// Hjemmeskærm-tilstand: WebKit beregner nogle gange env(safe-area-inset-*) forkert ved kold
+// start. Et kort skift viewport-fit=auto → cover tvinger en genberegning.
+const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
+function refreshSafeArea() {
+  if (!isStandalone) return;
+  const meta = document.querySelector('meta[name=viewport]');
+  const orig = meta.getAttribute('content');
+  meta.setAttribute('content', orig.replace('viewport-fit=cover', 'viewport-fit=auto'));
+  requestAnimationFrame(() => requestAnimationFrame(() => { meta.setAttribute('content', orig); scheduleResize(); }));
+}
+resize();
+[100, 500, 1000].forEach((ms) => setTimeout(() => { resize(); }, ms));
+setTimeout(refreshSafeArea, 150);
+
+// Hvis iOS smider WebGL-konteksten (hukommelsespres), pauses spillet; three.js genopretter selv.
+canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); pauseGame(); }, false);
+
+// ---------- hovedløkke ----------
+let last = performance.now();
+function frame(now) {
+  requestAnimationFrame(frame);
+  const dt = Math.min(0.05, (now - last) / 1000);
+  last = now;
+  const t = now / 1000;
+  if (game.state === 'play') updateGame(dt);
+  if (game.state !== 'pause') {
+    updateEggs(dt);
+    updateFollowers(dt);
+    updateLeaving(dt);
+    updateEffects(dt);
+    updateAmbient(dt, t);
+    if (game.state !== 'play') { // figuren står og hopper lidt i menu/slut
+      player.body.position.y = Math.abs(Math.sin(t * 3)) * (game.state === 'end' ? 0.35 : 0.08);
+      player.body.visible = true;
+    }
+  }
+  updateCamera(dt);
+  renderer.render(scene, camera);
+}
+requestAnimationFrame(frame);
+player.root.position.set(0, 0, 2);
+Sound.playTrack('menu');
+
+// Offline: registrér service worker (relativ sti → virker i undermappe)
+if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => { /* ignorér – spillet virker stadig online */ });
+  });
+}
+
+// Lille test-krog (bruges af automatiske tests; påvirker ikke spillet)
+window.__aeggejagt = {
+  get state() { return game.state; },
+  get score() { return game.score; },
+  get followers() { return followers.length; },
+  get eggs() { return eggs.length; },
+  get player() { return { x: player.root.position.x, z: player.root.position.z }; },
+  get audio() { return { ctx: Sound.ctx ? Sound.ctx.state : null, music: Sound.musicOn, sfx: Sound.sfxOn, track: Sound.track }; },
+  setTime(s) { game.timeLeft = s; },
+  hatchNearest() { if (eggs[0]) hatchEgg(eggs[0]); },
+};
+</script>
+</body>
+</html>
