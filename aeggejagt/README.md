@@ -3,7 +3,6 @@
 Et hyggeligt 3D-spil til børn på 5-8 år. Spillet er bygget med three.js og laver selv al sin lyd og musik. Det kører i Safari på iPad, og når det først er åbnet én gang, virker det også uden internet.
 
 **Link:** https://duejimmi.github.io/aeggejagt/
-(Linket virker først, når repoet er oprettet og GitHub Pages er slået til. Se "Udgivelse" nederst.)
 
 ## Sådan spiller man
 
