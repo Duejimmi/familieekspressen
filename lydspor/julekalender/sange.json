@@ -1,0 +1,28 @@
+{
+ "jul02_sang": {
+  "title": "Det første lys",
+  "lyrics": [
+   "Ding, siger klokken, nu er det tændt,",
+   "det første lys, og ønsket er sendt.",
+   "En morfar, en dreng, et bord med plads til to,",
+   "og sneen falder stille, og alting falder til ro."
+  ],
+  "file": "jul02_sang.mp3",
+  "start": 0.0,
+  "end": null,
+  "fadein": 0.05
+ },
+ "jul03_sang": {
+  "title": "Pippi i nissetjeneste",
+  "lyrics": [
+   "Pippi har en nissehue, rød med kvast på top,",
+   "næsen finder ønsker, og hun siger aldrig stop.",
+   "Snuse hist og snuse her, og forbi en pølse – nej!",
+   "Pippi, Pippi, sporhund, hun finder altid vej!"
+  ],
+  "file": "jul03_sang.mp3",
+  "start": 32.0,
+  "end": null,
+  "fadein": 1.2
+ }
+}

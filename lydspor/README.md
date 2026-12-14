@@ -40,3 +40,21 @@ python3 build/pwa.py netlify
 curl -X POST -H "Content-Type: application/zip" --data-binary @lydspor-netlify.zip https://api.netlify.com/api/v1/sites/cae4927a-a875-45ae-9922-8351355cc7f8/deploys
 ```
 Netlify-nøglen ligger som netværkshemmelighed for `api.netlify.com` i miljøet "Lawrence".
+
+## Julekalender: Nollers hemmelige julepost
+Ligger i samme app og på samme adresse, som en række låger øverst på forsiden. Lågerne åbner efter dato i december.
+- `julekalender/serie-bibel.md`: personer, regler, tone og afsnitsplan.
+- `julekalender/afsnit.json`: titler og korte beskrivelser af de 24 afsnit.
+- `julekalender/afsnit/julNN.txt`: manuskripter. `<short pause>` giver pause; `<sang julNN_sang>` indsætter et sangnummer.
+- `julekalender/sange.json`: sangtitler, tekster og klip (filerne ligger i `musik/sange/`).
+- `julekalender/lyd/julNN/`: oplæsningen i bidder (mp3) + `plan.json` (rækkefølge af bidder og sange).
+- `julekalender/billeder-til-chatgpt.md`: billedpakken til ChatGPT. Billederne lægges ind med `build/prep_jul_img.py <mappe>`.
+- Musik (Lyria 3 Pro): `musik/jul_tema_kor.mp3` (intro: første omkvæd; outro: sidste omkvæd; jingle: »ding, ding, ding« når flere afsnit høres samme aften), `jul_tema_orkester.mp3` (intro til afsnit 23-24), `jul_tema_hygge.mp3` (outro til afsnit 23-24).
+
+Oplæsning (Aoede) og sange:
+```
+python3 build/gen_jul.py julekalender/afsnit <wav-mappe> jul04
+python3 build/gen_jul_sange.py <sang-mappe> julNN_sang
+```
+Bygning: som ovenfor, med `LYDSPOR_JULWAV=<wav-mappe>` (mappen med julNN/plan.json og bidderne som wav).
+Nye localStorage-nøgler: `lydspor.julintro.v1` (dato for aftenens første julekalender-intro). Eksisterende nøgler er uændrede.
