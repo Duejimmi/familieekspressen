@@ -24,5 +24,48 @@
   "start": 32.0,
   "end": null,
   "fadein": 1.2
+ },
+ "jul06_sang": {
+  "title": "Knud og Martin-sangen",
+  "lyrics": [
+   "Knud har brune pletter, og han spiser hele dagen,",
+   "Martin er den lyse med en lille, rund mave.",
+   "Uiiik, siger Knud, og uiiik, siger Martin,",
+   "Knud og Martin, Knud og Martin – det glemmer far aldrig!"
+  ],
+  "file": "jul06_sang.mp3",
+  "start": 0.0,
+  "end": 34.5,
+  "fadein": 0.05
+ },
+ "jul08_sang": {
+  "title": "Alt, der skinner",
+  "lyrics": [
+   "Alt, der skinner, det er mit,",
+   "sølvpapir og glimmerglit,",
+   "julekugler, knapper, guld,",
+   "min fine rede, den er fuld!",
+   "Skra, skra, skra – jeg er Glimmer, ja,",
+   "den fineste skade herfra til Afrika!"
+  ],
+  "file": "jul08_sang.mp3",
+  "start": 27.0,
+  "end": null,
+  "fadein": 1.5
+ },
+ "jul14_sang": {
+  "title": "Lille nisse under trappen",
+  "lyrics": [
+   "Lille nisse under trappen,",
+   "med din hue, grå og lappet,",
+   "når det sner, og alle sover,",
+   "bliver jeg her, det har jeg lovet.",
+   "Du er mit smørøje, du,",
+   "jeg glemmer dig aldrig, aldrig nu."
+  ],
+  "file": "jul14_sang.mp3",
+  "start": 0.0,
+  "end": null,
+  "fadein": 0.05
  }
 }

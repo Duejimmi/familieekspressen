@@ -29,6 +29,7 @@ FIGURER (hold dem ens i alle billeder):
 - **Mor:** rolig mor med et lille, vidende smil.
 - **Bedstemor Karen:** lun bedstemor med sølvgråt hår i knold, briller på næsetippen, cardigan og strikketøj. Bor i lejligheden nedenunder, hvor der altid dufter af vaniljekranse.
 - **Overpostnisse Gnavpot:** lang, tynd, streng nisse med blå uniform og guldknapper, briller på næsetippen og en meget lang skriveblok.
+- **Observatør Pertentlig:** lille, meget tynd nisse fra Hovedpostkontoret i blå uniform med guldknapper og en blå hue, der står lige op. Kikkert om halsen og lang skriveblok. Stiv og pertentlig, men sød inderst inde.
 - **Frøken Glimmer:** en skade (sort og hvid fugl med lang hale), drilsk og forfængelig, med en lille perlekæde om halsen. Samler på alt, der skinner.
 
 STEDER:
@@ -60,13 +61,13 @@ Når jeg skriver et filnavn, laver du ét billede med præcis det navn. Til sids
 - **jul07.png – Et ønske til buschaufføren:** En venlig buschauffør med juletrøje ved rattet i en oplyst bus i snevejr. Vera og Esther afleverer et lille julekort til ham, og der er guirlander i bussen.
 
 ### Uge 2
-- **jul08.png – Glimmers skattekammer:** Oppe i et snedækket træ ligger skaden Frøken Glimmers rede fuld af skinnende ting: julekugler, nøgler, sølvpapir, knapper og breve med blanke segl. Glimmer poserer stolt med perlekæde.
-- **jul09.png – Bedstemor Karens syskrin:** Bedstemor Karen åbner et gammelt syskrin af træ. Indeni ligger en lillebitte, falmet nissehue og et gammelt sort-hvidt foto. Pigerne kigger nysgerrigt, og en tekande damper.
+- **jul08.png – Glimmers skattekammer:** En gammel, rusten rød postkasse med en krone på hænger på muren ved en nedlagt togstation i sne og skumring. Skaden Frøken Glimmer sidder stolt på kanten med sin perlekæde, og ud af sprækken glimter hendes skatte: julekugler, nøgler, sølvpapir, en cykelklokke og breve med guldkant. Vera og Esther og Pippi med nissehue står foran og ser op på hende.
+- **jul09.png – Bedstemor Karens syskrin:** Bedstemor Karen sidder med et gammelt syskrin af mørkt træ med malede roser, der folder sig ud som en trappe. I den nederste skuffe ligger en lillebitte, falmet rød nissehue med hvid kvast og et gammelt fotografi med bagsiden opad. Hun syr en ny arm på en kludedukke med garnhår. Pigerne kigger nysgerrigt, og en tekande damper.
 - **jul10.png – Nissernes hemmelige sprog:** Noller sidder ved et lillebitte skrivebord og lærer pigerne at skrive med en fjerpen, mens de ligger på maven på gulvet foran den lille dør med blyanter og papir.
-- **jul11.png – Ønsket fra en kat:** En rund, rødbrun kat sidder i et vindue med juleguirlande og ser forventningsfuldt ud. På vindueskarmen ligger et lille brev med poteaftryk. Pigerne vinker udenfor i sneen.
-- **jul12.png – Gnavpots spion:** I skumringen kigger en lille, streng nisse med blå uniform, kikkert og skriveblok frem bag en snedækket postkasse ved huset. Inde i det oplyste vindue ses pigerne.
-- **jul13.png – Pippi forsvinder:** Trappen om aftenen med en pølse midt på trinnet og et spor af små poteaftryk, der fører ud i sneen. Vera og Esther står med lommelygte og ser bekymrede ud. Noller titter frem.
-- **jul14.png – Det gamle fotografi:** Close-up af to børnehænder, der holder et gammelt sort-hvidt fotografi fra 1960'erne. Det viser en lille pige med fletninger ved den samme trætrappe og en lillebitte nissehue i hjørnet. Varmt lampelys omkring.
+- **jul11.png – Ønsket fra en kat:** Den store, runde orange kat Sofus med hvide poter og lange knurhår ligger og spinder i skødet på en lille, gammel dame med hvidt hår i en lænestol ved et vindue på et hyggeligt plejehjem med juletræ og papirnisser. Vera og Esther står ved siden af, og Pippi med nissehue bliver klappet af en gammel mand.
+- **jul12.png – Gnavpots spion:** I et koldt redskabsskur med blomsterpotter sidder observatør Pertentlig på en hylde bag en frødåse og fryser, så tænderne klaprer, med sin kikkert og lange skriveblok. Vera og Esther kigger ind med en lommelygte, og Pippi med nissehue snuser.
+- **jul13.png – Pippi forsvinder:** Et snedækket torv om aftenen med en oplyst pølsevogn. På en bænk sidder pølsemanden Kurt med stort gråt overskæg og forklæde, og Pippi med nissehue har lagt hovedet på hans knæ. Vera og Esther kommer løbende, og Noller titter op fra Esthers hætte.
+- **jul14.png – Det gamle fotografi:** Close-up af et gammelt sort-hvidt fotografi med takket hvid kant, der ligger på et køkkenbord med mel og brunkager. Billedet viser en lille pige med lange fletninger og snefnugtrøje, der sidder på en gammel trætrappe med en gelænderknop formet som et agern, og i hjørnet en lillebitte grå nissehue med en blå lap. Bedstemor Karens finger peger blidt på huen.
 
 ### Uge 3
 - **jul15.png – Lavine af breve:** Nissepostkontoret er ved at drukne i en lavine af breve, der vælter ud af den lille dør ind i trappeskabet. Kun Nollers hue og hånd stikker op. Pigerne graver ham fri og griner.
@@ -86,6 +87,9 @@ Når jeg skriver et filnavn, laver du ét billede med præcis det navn. Til sids
 Nogle afsnit har en lille sang med børnekor. Mens den spiller, vises et stort stemningsbillede. Lav dem i samme stil og samme 16:9-format, men her må motivet gerne fylde hele billedet, for der ligger ingen tekst ovenpå.
 - **jul02_sang.png – Det første lys:** Close-up af Nollers ønsketavle i nissepostkontoret. Det første af de 24 små stearinlys er netop tændt og kaster et gyldent skær. Noller står foran med tårer i skægget og hænderne foldet, og en lillebitte messingklokke svinger stadig. Udenfor et lille vindue falder sneen stille. Tryg og rørende stemning.
 - **jul03_sang.png – Pippi i nissetjeneste:** Pippi med sin røde nissehue med hvid kvast går stolt på sporet med næsen mod sneen ned ad en juleoplyst villavej. Vera og Esther følger efter i flyverdragter, og der er en pølsevogn i baggrunden, som Pippi kigger længselsfuldt efter. Munter og legesyg stemning.
+- **jul06_sang.png – Knud og Martin-sangen:** Far i juletrøje med en grydeske i hånden står foran marsvinenes bur og synger falsk med åben mund, mens Vera og Esther synger med. Knud og Martin laver glade popcorn-hop højt op i luften. Pippi logrer, og der er julelys i køkkenet. Sjov og varm stemning.
+- **jul08_sang.png – Glimmers sang:** Frøken Glimmer optræder som en stor diva på kanten af sin røde postkasse med vingerne slået ud og perlekæden glimtende, mens julekugler, sølvpapir og glimmer svæver omkring hende som en scene med spotlys af måneskin. Pigerne og Pippi ser forbløffede på. Fjollet og glamourøs stemning.
+- **jul14_sang.png – Den gamle nissevise:** Drømmeagtigt, varmt erindringsbillede: en lille pige med fletninger i 1960'er-tøj (Karen som barn) sidder på det tredje trin af den gamle trætrappe og synger for en ung Noller med kortere skæg, der sidder ved siden af hende med sin grå hue. Sneen falder uden for vinduet, og et stearinlys lyser. Nostalgisk og rørende.
 
 ---
 

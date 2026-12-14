@@ -51,7 +51,8 @@ Ligger i samme app og på samme adresse, som en række låger øverst på forsid
 - `julekalender/billeder-til-chatgpt.md`: billedpakken til ChatGPT. Billederne lægges ind med `build/prep_jul_img.py <mappe>`.
 - Musik (Lyria 3 Pro): `musik/jul_tema_kor.mp3` (intro: første omkvæd; outro: sidste omkvæd; jingle: »ding, ding, ding« når flere afsnit høres samme aften), `jul_tema_orkester.mp3` (intro til afsnit 23-24), `jul_tema_hygge.mp3` (outro til afsnit 23-24).
 
-Oplæsning (Aoede) og sange:
+Oplæsning (Aoede) og sange. NB: Gemini-stemmemodellen har en grænse på 100 forespørgsler pr. døgn (Tier 1); gen_jul.py venter og prøver igen ved 429.
+
 ```
 python3 build/gen_jul.py julekalender/afsnit <wav-mappe> jul04
 python3 build/gen_jul_sange.py <sang-mappe> julNN_sang

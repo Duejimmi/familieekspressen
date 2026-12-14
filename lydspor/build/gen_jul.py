@@ -30,11 +30,11 @@ def chunks(text, maxw=350):
 
 def tts(text, wav):
     tmp = wav.with_suffix('.txt'); tmp.write_text(text, encoding='utf-8')
-    for _ in range(8):
+    for _ in range(30):
         r = subprocess.run([sys.executable,'-X','utf8',str(TTS),'generate','--file',str(tmp),'--voice',VOICE,
                             '--style',STYLE,'--out',str(wav)],capture_output=True,text=True,env=env)
         if r.returncode and ('429' in r.stderr or '503' in r.stderr or '500' in r.stderr):
-            print('venter …', r.stderr.strip()[-120:], flush=True); time.sleep(60); continue
+            print('venter …', r.stderr.strip()[-200:], flush=True); time.sleep(45); continue
         break
     if r.returncode: sys.exit(f'FEJL {wav}: {r.stderr.strip()[:400]}')
 

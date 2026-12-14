@@ -10,7 +10,6 @@ BASE = ("A short song, about 35 seconds, for a cozy Danish Christmas advent-cale
         "Very short instrumental intro of at most 4 seconds, then the choir starts singing. Total length about 35 seconds. "
         "Clear start and a proper, satisfying final chord at the end. Sing these lyrics exactly once, word for word, without changing any words:\n")
 SANGE = {
- 'jul02_sang_b': None, 'jul02_sang_c': None,
  'jul02_sang': ("Gentle, heartwarming Christmas lullaby waltz in 3/4, slow, music box, harp and soft strings, "
                 "emotional and tender, like the moment the first candle is lit. ",
    "Ding, siger klokken, nu er det tændt,\ndet første lys, og ønsket er sendt.\n"
@@ -19,12 +18,26 @@ SANGE = {
                 "tuba, cheeky and joyful, about a brave little dog detective. ",
    "Pippi har en nissehue, rød med kvast på top,\nnæsen finder ønsker, og hun siger aldrig stop.\n"
    "Snuse hist og snuse her, og forbi en pølse – nej!\nPippi, Pippi, sporhund, hun finder altid vej!"),
+ 'jul06_sang': ("Funny, bouncy, catchy children's sing-along in a cheerful 2/4 polka feel, sleigh bells, accordion-like "
+                "woodwinds, pizzicato strings and a little glockenspiel, with two tiny squeaky 'uiiik' sounds as a joke. ",
+   "Knud har brune pletter, og han spiser hele dagen,\nMartin er den lyse med en lille, rund mave.\n"
+   "Uiiik, siger Knud, og uiiik, siger Martin,\nKnud og Martin, Knud og Martin – det glemmer far aldrig!"),
+ 'jul08_sang': ("Cheeky, vain and glamorous jazzy swing number in the style of a classic animated-film villain song, but cute "
+                "and funny, not scary: a sassy female solo singer (a show-off magpie), finger snaps, walking upright bass, "
+                "brushed drums, muted trumpet, celesta and sleigh bells, ending with a big showy final chord. ",
+   "Alt, der skinner, det er mit,\nsølvpapir og glimmerglit,\njulekugler, knapper, guld,\nmin fine rede, den er fuld!\n"
+   "Skra, skra, skra – jeg er Glimmer, ja,\nden fineste skade herfra til Afrika!"),
+ 'jul14_sang': ("Tender, old-fashioned Danish Christmas lullaby (a 'nissevise' from the 1960s) in a slow, rocking 3/4, sung "
+                "by a single warm, gentle and slightly fragile female voice, like a grandmother remembering a song from her "
+                "childhood. Music box, soft celesta, a little harp and warm, quiet strings. Intimate, nostalgic and very moving. ",
+   "Lille nisse under trappen,\nmed din hue, grå og lappet,\nnår det sner, og alle sover,\nbliver jeg her, det har jeg lovet.\n"
+   "Du er mit smørøje, du,\njeg glemmer dig aldrig, aldrig nu."),
 }
-SANGE['jul02_sang_b'] = SANGE['jul02_sang_c'] = SANGE['jul02_sang']
-want = sys.argv[2:] or [k for k in SANGE if not k.endswith(('_b', '_c'))]
+want = sys.argv[2:] or list(SANGE)  # ekstra optagelser: navn_b, navn_c …
 def make(name):
     if list(OUT.glob(f'{name}.*')): return f'findes {name}'
-    style, lyr = SANGE[name]
+    base = name[:-2] if name[-2] == '_' and name[-1] in 'bcdef' else name
+    style, lyr = SANGE[base]
     req = urllib.request.Request(URL, data=json.dumps({'contents': [{'parts': [{'text': BASE + lyr + '\n\nStyle: ' + style}]}]}).encode(),
                                  headers={'Content-Type': 'application/json', 'x-goog-api-key': 'dummy'})
     try:
