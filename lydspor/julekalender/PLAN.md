@@ -94,7 +94,8 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 
 - **Indtaling** med fuld stemme, en låge ad gangen, før den åbner. 15 og 16 først.
 - **11 nye lydeffekter** til 15–24 (frie optagelser, CC0, ellers ElevenLabs): vinger, nys, is der knækker, stige, slædeklokker, segl der klikker op, papirlavine, kirkeklokker, kælk på sne, hårtørrer og en flok fugle. De eksisterende (papir, ønskeklokke, trin, hund, skade, pen, dør, sne) genbruges.
-- **4 nye sange** laves med Lyria (`build/gen_jul_sange.py`, tekster i `sange.json`).
+- **4 nye sange** laves med Lyria (`build/gen_jul_sange.py`, tekster i `sange.json`). ✅ `jul16_sang` lavet 14/12 (bud c af 3: solo, der vokser til kor; hele teksten synges én gang; start 28,5 s, så sangen varer ca. 34 s).
+- ✅ **Effekter til 15–16** (14/12): `nys` (CC0) og `kaelk` (ElevenLabs) ligger i `musik/effekter/`. `lavine` mangler: ingen fri optagelse lød som en papirlavine (bedste 6/10), og ElevenLabs fejlede 3 gange. Låge 15 bygges uden den (døren høres stadig); prøves igen.
 - **Valg i julekalenderen (23 og 24):** Manus bruger `=== node ===`, `<valg>` med `* tekst -> node` og `<videre node>` (fortsætter automatisk). Appen skal kunne læse det, indtale hver del for sig, vise Vælg selv/Bare lyt-pop-uppen og kun køre autoplay efter slutningen. Bygges og testes, før låge 23 åbner.
 
 ## Rækkefølge

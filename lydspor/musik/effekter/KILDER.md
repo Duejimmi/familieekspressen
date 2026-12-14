@@ -1,6 +1,6 @@
 # Lydeffekter
 
-Alle effekter er rigtige optagelser fra freesound.org med licensen CC0 (fri brug, ingen krav om kreditering). De er klippet og lydjusteret i build. `oenske` er `klokke` og `glimmer` lagt sammen.
+Effekterne er rigtige optagelser fra freesound.org med licensen CC0 (fri brug, ingen krav om kreditering), undtagen `kaelk`, som er lavet med ElevenLabs. De er klippet og lydjusteret i build. `oenske` er `klokke` og `glimmer` lagt sammen.
 
 | Navn | Kilde | Licens |
 |---|---|---|
@@ -15,3 +15,8 @@ Alle effekter er rigtige optagelser fra freesound.org med licensen CC0 (fri brug
 | bus | [Bus Closing Door](https://freesound.org/people/am7/sounds/520753/) af am7 | CC0 |
 | hund | [Sniffing Dog.wav](https://freesound.org/people/ritaclare/sounds/353107/) af ritaclare | CC0 |
 | pen | [PEN SIGNATURE SIGNING 2.wav](https://freesound.org/people/ListenTonyBoy/sounds/326961/) af ListenTonyBoy | CC0 |
+| nys | [Mark sneezing.wav](https://freesound.org/people/Electron%20John/sounds/82538/) af Electron John | CC0 |
+| kaelk | Lavet med ElevenLabs' lydeffekt-model (eleven_text_to_sound_v3) til Lydspor: en trækælk, der suser ned ad en snebakke | Lavet til Lydspor |
+
+Effekter fra ElevenLabs (fordi der ikke fandtes en god fri optagelse) bruges ligesom de andre: kun i pauserne mellem tekstafsnit og kun hvor placeringen er bekræftet. `nys` og `kaelk` er lydjusteret til samme niveau som de øvrige (ca. -37 LUFS).
+
