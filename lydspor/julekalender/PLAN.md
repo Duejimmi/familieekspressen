@@ -28,7 +28,9 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 | Lydeffekter, der passer til historien | ✅ 27 effekter online i låge 1–14 · 5 sorteret fra (kunne ikke bekræftes) · 2 venter på ny indtaling |
 | Seriesiden: tryk på julebanneret, se alle låger, hvor langt I er, og start forfra (også låge 1) | ✅ |
 | Mappen »Billeder fra Nollers julepost« nederst på seriesiden (kun åbnede låger, tryk for stort billede, swipe) | ✅ |
-| QR-kode med link til appen (`lydspor/qr/`) | ✅ lavet · ⏳ lægges ind i appen under Indstillinger (»Del Lydspor«) ved næste opdatering |
+| QR-kode med link til appen (`lydspor/qr/`) | ✅ nederst på forsiden og i Indstillinger (»Del Lydspor«) |
+| Autoplay (Indstillinger + knap på seriesiden) | ✅ Julekalender: næste åbne låge. Godnathistorier: en uhørt godnathistorie, ellers en tilfældig (i »Bare lyt«). Nedtælling 8 sek. med Stop. Højst 3 i træk, så godnat. Søvntimeren stopper stadig |
+| Fuld skærm i julekalenderen | ✅ Billederne fylder skærmen, teksten kan foldes til en rund knap øverst til højre, knapperne gemmer sig efter 4 sek. og kommer frem ved tryk, skærmen holdes tændt. Titel og billede på låseskærmen |
 | Afsnit 15–22 (ca. 9 min) | ⏳ |
 | Afsnit 23 mini-special (ca. 15 min, 2 valg) | ⏳ |
 | Afsnit 24 julespecial (ca. 18 min, 4 valg) | ⏳ |
@@ -87,6 +89,6 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 ## Rækkefølge
 
 1. ✅ **I aften:** Låge 9–14 tilgængelige (lite), nye sange, pakke 2 + mor-rettelser + ønsketavle, 27 lydeffekter og seriesiden er online og testet på iPhone og iPad.
-2. **I morgen kl. ca. 9:** Kvoten på den fulde stemmemodel nulstilles. Først indtales 9–14 igen med fuld model, så rettelserne i 1, 6, 7 og 8 og prologen. QR-koden lægges ind i appen under Indstillinger. Bagefter køres ordgenkendelsen igen, så de 7 effekter, der mangler, prøves igen, og alt testes igen før det går online. Derefter 15 og 16.
+2. **I morgen kl. ca. 9:** Kvoten på den fulde stemmemodel nulstilles. Først indtales 9–14 igen med fuld model, så rettelserne i 1, 6, 7 og 8 og prologen. Bagefter køres ordgenkendelsen igen, så de 7 effekter, der mangler, prøves igen, og alt testes igen før det går online. Derefter 15 og 16.
 3. **I de følgende dage:** Afsnit 15–24 skrives, nye sange laves, og hvert afsnit indtales med fuld model, før dets låge åbner. Kvoten er 100 oplæsninger i døgnet, og det rækker til cirka 15–20 afsnit om dagen.
 4. Hver gang du sender billeder fra ChatGPT, lægger jeg dem ind og tester på iPhone og iPad.
