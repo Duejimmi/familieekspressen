@@ -902,7 +902,7 @@ ui_reps = [
  # fuld skærm: knapper i afspilleren og i tekstvinduet
  ("${btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}",
   "${b.series?btn('cinema','Fuld skærm',icon('expand',21),'circle enlarge')+btn('cinemaoff','Luk fuld skærm',icon('close',22),'circle cine-x')+btn('cinetext','Vis teksten',icon('book',24),'cine-bubble'):btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}"),
- ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=(current.series?btn('cinetext','Skjul teksten',icon('close',18),'cine-fold'):'')+head+content;"),
+ ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=(current.series?btn('cinetext','Skjul teksten','<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/></svg>','cine-fold'):'')+head+content;"),
  ("${current.series?julEnd():`<div class=\"end-badge\">", "${current.series?julEnd():(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">"),
  ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min');savePosition();drawReader();"),
  ("    case 'serie':go('serie');break;\n",
