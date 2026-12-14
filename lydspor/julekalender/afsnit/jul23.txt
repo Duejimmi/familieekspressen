@@ -1,0 +1,242 @@
+=== start ===
+
+Velkommen tilbage til Nollers hemmelige julepost. Treogtyvende låge. Redningen fra taget. Og i dag er det jer, der bestemmer, hvad der skal ske.
+
+<short pause>
+
+Sidst gjorde pigerne nisseposten klar til inspektionen. Mors gamle ønske gik i opfyldelse, og treogtyve lys brænder nu på ønsketavlen. Men guldbrevet kom ikke i nat. Det sidder frosset fast i tagrenden. Og Glimmer sidder på taget og tør ikke gå fra det.
+
+<short pause>
+
+<billede jul23_b>
+
+Pigerne stod nede i haven i nattøj og støvler og kiggede op. Taget var hvidt af rim. Tagrenden var fuld af is, og istapperne hang ned fra den som en lang, glitrende frynse. Og midt i isen, med seglet opad, sad guldbrevet. Fast. Helt fast.
+
+Glimmer sad lige over det. Hendes fjer stod ud til alle sider, og hun rystede.
+
+»Jeg kom i nat,« råbte hun ned. »Ligesom jeg lovede. Men jeg ville bare se på det én gang til. I måneskinnet. Oppe på taget, hvor det skinner bedst.« Hun gemte hovedet lidt mellem skuldrene. »Og så gled jeg på isen. Og brevet gled ned i tagrenden. Og så frøs det fast.«
+
+»Har du siddet der hele natten?« spurgte Esther.
+
+»Hvad skulle jeg ellers gøre?« sagde Glimmer. »Der er krager i byen. Og krager tager alt.«
+
+<short pause>
+
+<billede jul23_c>
+
+Pigerne løb ind og op på deres værelse. Det lå lige under taget, og vinduet vendte ud mod tagrenden. Vera åbnede det. Der kom en kold pust ind, og der var Glimmer, kun en armslængde væk. Næsten.
+
+Men kun næsten. For tagrenden sad højere oppe og længere ude, end en arm kan nå. Og alle ved, at man aldrig læner sig ud ad et vindue. Det sagde mor hver eneste dag, og det havde hun ret i.
+
+Så de gjorde det, de kunne. Esther gav Glimmer sin uldne hue. Glimmer krøb ind i den, så kun næbbet stak ud. Vera gav hende en vaniljekrans. Glimmer spiste den på to bid.
+
+»Tak,« sagde hun inde fra huen. Det var første gang, pigerne havde hørt hende sige det.
+
+<short pause>
+
+<billede jul23_d>
+
+Nede i nisseposten gik Noller frem og tilbage. Han kunne ikke gå ud. Solen skinnede, og i fuldt lys må en nisse ikke vise sig. Han kunne kun vente.
+
+Pertentlig sad ved skrivebordet med sin blok og sit lommeur.
+
+»Overpostnisse Gnavpot lander, når månen står over kirketårnet,« sagde han. »Det er i aften. Og når han er landet, skal guldbrevet ligge her. På skrivebordet. Ellers …« Han lukkede blokken. Han sagde ikke resten.
+
+Dagen gik. Far var på arbejde den sidste dag før jul. Mor var ude at købe ind. Solen skinnede på taget, men det var så koldt, at isen ikke smeltede en dråbe. Pigerne løb op til vinduet hver halve time og spurgte, om Glimmer var okay. Og hver gang sagde hun ja. Men hun rystede mere og mere.
+
+<short pause>
+
+<billede jul23>
+
+Så blev det mørkt. Månen kom op over hustagene, stor og rund og gul, og den begyndte langsomt at kravle op mod kirketårnet.
+
+Noller kom ud. Han stod i sneen i haven med pigerne og Pippi og kiggede op på taget, hvor guldbrevet glimtede i måneskinnet. Glimmer sad stadig over det i Esthers hue.
+
+»Der er to måder at gøre det på,« sagde Noller. »Vi kan bede far om hjælp. Han er lige kommet hjem, og han har en stige og en lang ledning. Eller vi kan bede Glimmer om at kalde på alle byens fugle. Hun kender dem allesammen. Men fugle er ikke så gode til at samarbejde.«
+
+Pigerne kiggede på hinanden. De vidste ikke, hvad de skulle vælge.
+
+Det må I bestemme. Hvad skal pigerne gøre?
+
+<valg>
+* Bed far om hjælp -> far
+* Glimmer kalder på byens fugle -> fugle
+</valg>
+
+=== far ===
+
+<billede jul23_far_a>
+
+»Far!« råbte pigerne og løb ind i huset.
+
+Far stod i entréen med frakken halvt af. »Hvad er der? Har nissen brug for hjælp igen?«
+
+»Ja,« sagde Vera. »Hans fineste brev sidder frosset fast i tagrenden. Og der sidder en skade og passer på det.«
+
+Far kiggede på dem. Så tog han frakken på igen.
+
+»Så skal vi bruge stigen,« sagde han. »Og hårtørreren. Og mor.«
+
+»Mor?« sagde Esther.
+
+»Ja,« sagde far. »Man går aldrig op ad en stige, uden at der er en voksen, der holder den.«
+
+<short pause>
+
+<billede jul23_far_b>
+
+Så stod de der i måneskinnet. Mor holdt stigen med begge hænder. Pigerne holdt lommelygten. Pippi holdt øje. Og far kravlede op med hårtørreren i den ene hånd og den lange, orange forlængerledning slæbende efter sig gennem sneen og ind ad køkkendøren.
+
+Glimmer pustede sig op, da hun så ham komme.
+
+»Hvem er det?« skræppede hun.
+
+»Det er vores far,« råbte Esther. »Han vil hjælpe.«
+
+»Han ligner en, der taber ting.«
+
+Far kunne ikke forstå, hvad hun sagde. Men han kunne godt høre, at det ikke var pænt.
+
+»Rolig nu, lille skade,« sagde han. »Jeg kommer i fred.«
+
+<short pause>
+
+<billede jul23_far_c>
+
+<lyd haartoerrer>
+
+Han tændte for hårtørreren. Den brummede, og varm luft blæste hen over tagrenden. Glimmers fjer flagrede. Hun lukkede øjnene. Det var det varmeste, hun havde mærket hele natten.
+
+Isen begyndte at dryppe. Drip. Drip. Først langsomt. Så hurtigere. Istapperne blev tyndere og tyndere. Og så, med et lille knæk, gav isen slip.
+
+<lyd is>
+
+Guldbrevet gled ud af tagrenden. Lige forbi fars hånd.
+
+»Nej!« råbte far.
+
+Det dalede ned gennem luften, vendte sig én gang i måneskinnet og landede blødt i sneen. Lige foran Pippis poter. Pippi tog det forsigtigt i munden, som om det var lavet af glas. Og så logrede hun.
+
+<short pause>
+
+<billede jul23_far_d>
+
+Far kom ned ad stigen. Mor slap den og krammede ham. Og så skete der noget, ingen havde regnet med. Glimmer fløj ned fra taget i Esthers hue og satte sig på fars skulder.
+
+Far stod helt stille.
+
+»Hun kan lide mig,« hviskede han.
+
+»Han lugter af pebernødder,« sagde Glimmer.
+
+Pigerne grinede så meget, at de måtte sætte sig i sneen. Og bag busken ved trappen, hvor ingen voksne kunne se ham, stod Noller og grinede med.
+
+<short pause>
+
+<billede jul23_slut_a>
+
+De bar guldbrevet ind og ned i nisseposten. Noller lagde det midt på sit skrivebord under ønsketavlen. Seglet var varmt. Det lyste svagt, som en lille sol.
+
+»Kun den, der skrev det, kan åbne det,« sagde Noller. »Og først når det er åbnet og læst, er det afleveret.« Han kiggede op på det sidste, hvide lys på tavlen. »I morgen. Juleaften.«
+
+Pertentlig kiggede ud ad vinduet. Månen stod lige over kirketårnet nu.
+
+Og så hørte de det.
+
+<lyd slaedeklokker>
+
+Klokker. Små, klare slædeklokker højt oppe i luften. De kom nærmere og nærmere. Og ude i haven, i det store, hvide lys fra månen, landede en lang, smal postslæde med et sus. Ud af den steg en lang, tynd nisse i blå uniform. Han satte et par briller på næsetippen, tog en meget lang skriveblok frem og kiggede op på huset.
+
+»Hmm,« sagde Overpostnisse Gnavpot. »Uacceptabelt koldt.«
+
+<billede jul_tavle_23>
+
+Under trappen brændte treogtyve lys på Nollers ønsketavle. Guldbrevet lå på skrivebordet. Og i morgen var det juleaften.
+
+=== fugle ===
+
+<billede jul23_fugl_a>
+
+»Glimmer,« råbte Esther op mod taget. »Kan du kalde på byens fugle?«
+
+Glimmer stak hovedet ud af huen. »Allesammen?«
+
+»Allesammen,« sagde Vera.
+
+Glimmer tænkte sig om. Hun havde aldrig bedt nogen om noget før. Det var hende, der tog ting. Ikke hende, der bad.
+
+Så rejste hun sig op på tagrenden, pustede brystet op og skræppede. Højt. Så højt, at det rungede mellem husene og helt hen til kirketårnet.
+
+<lyd skade>
+
+Og så ventede de.
+
+<short pause>
+
+<billede jul23_fugl_b>
+
+Først kom der ingenting. Så kom der en spurv. Én lille, brun spurv, som satte sig på tagrenden og kiggede på Glimmer med hovedet på skrå.
+
+Så kom der to musvitter. Så en solsort. Så kom duerne fra kirketårnet, og de så sure ud, men de kom. Så kom mejserne fra Holgers fuglekasse. Og til sidst, med et stort sus, kom en hel flok krager og satte sig i en lang, sort række på tagryggen.
+
+Glimmer holdt vejret. Krager tager alt.
+
+Men den største krage nikkede bare. »Vi hørte, at nogen havde hængt talgkugler op i kastanjetræet,« sagde den. »Til alle. Det var pænt gjort.«
+
+<short pause>
+
+<billede jul23_fugl_c>
+
+Så gik de i gang. Alle fuglene på én gang. De hakkede i isen med deres næb. Spurvene i den ene ende. Kragerne i den anden. Og duerne i midten, selv om de brokkede sig.
+
+<lyd fugle>
+
+Pik, pik, pik, pik. Det lød som tusind små trommer. Isen revnede. Istapperne faldt ned i sneen én efter én og klirrede som glas.
+
+<lyd is>
+
+Og så var guldbrevet fri.
+
+Men det var tungt. Seglet var af ægte guld. Glimmer kunne ikke bære det alene.
+
+Så tog spurvene fat i det ene hjørne. Musvitterne i det andet. Kragerne løftede i midten. Og Glimmer holdt i seglet med næbbet. Og sammen, med et stort, langsomt vingesus, fløj de ned fra taget med guldbrevet mellem sig. Ned gennem måneskinnet. Ned i Esthers åbne hænder.
+
+<lyd vinger>
+
+<short pause>
+
+<billede jul23_fugl_d>
+
+Fuglene satte sig i æbletræet og på hegnet og på havelågen, og de kiggede på pigerne. Pippi gøede ikke en eneste gang. Hun sad bare med åben mund og kiggede.
+
+»Tak,« sagde Vera. »Tak, allesammen.«
+
+Glimmer satte sig på Esthers skulder. Hun var stadig iført Esthers hue.
+
+»Jeg har aldrig bedt nogen om hjælp før,« sagde hun.
+
+»Det har Noller heller ikke,« sagde Esther. »Ikke før i år.«
+
+Og bag busken ved trappen stod Noller og pudsede næsen meget længe.
+
+<short pause>
+
+<billede jul23_slut_b>
+
+De bar guldbrevet ind og ned i nisseposten. Noller lagde det midt på sit skrivebord under ønsketavlen. Seglet var varmt. Det lyste svagt, som en lille sol.
+
+»Kun den, der skrev det, kan åbne det,« sagde Noller. »Og først når det er åbnet og læst, er det afleveret.« Han kiggede op på det sidste, hvide lys på tavlen. »I morgen. Juleaften.«
+
+Pertentlig kiggede ud ad vinduet. Månen stod lige over kirketårnet nu.
+
+Og så hørte de det.
+
+<lyd slaedeklokker>
+
+Klokker. Små, klare slædeklokker højt oppe i luften. De kom nærmere og nærmere. Og ude i haven, i det store, hvide lys fra månen, landede en lang, smal postslæde med et sus. Alle fuglene i æbletræet fløj op på én gang. Ud af slæden steg en lang, tynd nisse i blå uniform. Han satte et par briller på næsetippen, tog en meget lang skriveblok frem og kiggede op på huset.
+
+»Hmm,« sagde Overpostnisse Gnavpot. »Uacceptabelt mange fugle.«
+
+<billede jul_tavle_23>
+
+Under trappen brændte treogtyve lys på Nollers ønsketavle. Guldbrevet lå på skrivebordet. Og i morgen var det juleaften.

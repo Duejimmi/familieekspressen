@@ -637,6 +637,25 @@ function autoNextTarget(){
   const b=pool[Math.floor(Math.random()*pool.length)];
   return {id:b.id,title:b.title,series:false};
 }
+// Historier med flere slutninger: spørg, om I vil vælge selv eller bare lytte.
+function askMode(id){
+  const b=getBook(id);
+  if(!b||b.series||current?.id===id){openStory(id);return;}
+  const h=state.history[id],resume=h&&!complete(b);
+  dialog(esc(b.title),`<p class="mode-q">${resume?'Hvordan vil I høre resten?':'Hvordan vil I høre historien?'}</p>
+  <div class="mode-pick">
+    <button class="primary" data-act="startmode" data-mode="choose" data-id="${b.id}">${icon('branch',22)}<span>Vælg selv<small>I bestemmer, hvad der skal ske</small></span></button>
+    <button class="secondary" data-act="startmode" data-mode="listen" data-id="${b.id}">${icon('headphones',22)}<span>Bare lyt<small>Historien vælger selv og stopper ved slutningen</small></span></button>
+  </div>`);
+}
+function autoButton(){
+  const on=!!state.autoNext;
+  return `<button type="button" class="tool auto-tg" data-act="autonext" aria-pressed="${on}" aria-label="Autoplay" title="Autoplay ${on?'til':'fra'}"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5.5 14.5 12 5 18.5z"/><path d="M18.5 5.5v13"/></svg><small>Auto</small></button>`;
+}
+function autoChanged(){
+  document.querySelectorAll('.auto-tg').forEach(el=>{el.setAttribute('aria-pressed',String(!!state.autoNext));el.title='Autoplay '+(state.autoNext?'til':'fra');});
+  if(!state.autoNext&&autoTimer&&current){clearAutoNext();drawReader();}
+}
 function autoCard(t){
   return `<div class="auto-next" id="autoNext">${icon('play',22)}<span>${t.series?'Næste låge':'Næste historie'} starter om <b>8</b> sek.<small>${esc(t.title)}</small></span>
     <div class="acts"><button class="primary" data-act="autogo">${icon('play',17)}Start nu</button><button class="secondary" data-act="autostop">Stop</button></div></div>`;
@@ -837,6 +856,16 @@ HOME_CSS = """
 .gal-prev{left:10px}.gal-next{right:10px}
 .gal-count{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:#0a142ecc;color:#fff;font-size:14px;font-weight:600}
 .jul-auto{gap:8px;padding:10px 16px;border-radius:999px;background:#0a142e99;color:#fff;font-weight:650;font-size:15px;border:1px solid #ffffff33}
+.mode-q{margin:4px 0 18px;color:var(--soft,#c9cbe0)}
+.mode-pick{display:grid;gap:12px}
+.mode-pick button{display:flex;align-items:center;gap:14px;text-align:left;width:100%;box-sizing:border-box;max-width:100%;white-space:normal;min-height:72px;padding:14px 18px;border-radius:16px;font-size:18px;justify-content:flex-start}
+.mode-pick button span{display:flex;flex-direction:column;gap:3px}
+.mode-pick small{font-size:13px;font-weight:500;opacity:.8;white-space:normal}
+.mode-pick button>svg{flex-shrink:0}
+.controls .play-pause{flex-shrink:0}
+.controls .tool{min-width:0;flex-shrink:1}
+.auto-tg{color:#9a9dbf}.auto-tg[aria-pressed=true]{color:var(--gold)}
+.controls .auto-tg small{top:auto;bottom:-3px;font-size:9px;letter-spacing:.05em}
 .jul-auto[aria-checked=true]{background:#ffda9033;border-color:var(--gold);color:var(--gold)}
 .auto-next{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;padding:14px 16px;border-radius:16px;background:#ffda901c;border:1px solid #ffda9055;margin-bottom:6px}
 .auto-next{position:relative;overflow:hidden}
@@ -919,6 +948,14 @@ ui_reps = [
   "const train = id === 'tog', woods = id === 'skov', space = id === 'drage', fire = id === 'pejs';"),
  ("      if (space) {\n", "      if (fire) {\n        samples[i] = .55 * rumble + .07 * wind;\n      } else if (space) {\n"),
  ("    if (woods) {\n", "    if (fire) {\n      for (let t = .2; t < span - .3; t += .04 + Math.random() * Math.random() * .9) {\n        const s0 = Math.round(t * hz), amp = .04 + .5 * Math.random() ** 4;\n        for (let j = 0; j < hz * .01; j++) samples[s0 + j] += amp * (Math.random() * 2 - 1) * Math.exp(-j / (hz * .0018));\n      }\n    }\n    if (woods) {\n"),
+ # play på en historie med flere slutninger: spørg Vælg selv / Bare lyt
+ ("    case 'open':openStory(id);break;",
+  "    case 'open':askMode(id);break;\n    case 'startmode':openStory(id,button.dataset.mode==='listen');break;"),
+ # autoplay er slået til som standard (et gemt valg om at slå det fra respekteres)
+ ("state={saved:[],history:{},speed:1,volume:.6,lastVolume:.6,textSize:1,follow:true,readChoices:true};",
+  "state={saved:[],history:{},speed:1,volume:.6,lastVolume:.6,textSize:1,follow:true,readChoices:true,autoNext:true};"),
+ # autoplay-knap i afspilleren, til højre for +10
+ ("${btn('forward','10 sekunder frem',icon('forward',28)+'<small>10</small>')}", "${btn('forward','10 sekunder frem',icon('forward',28)+'<small>10</small>')}\n            ${autoButton()}"),
  # forsiden: Del Lydspor med QR-kode nederst
  ("main.innerHTML=julRow()+hero(books[featured])+shelfRows();", "main.innerHTML=julRow()+hero(books[featured])+shelfRows()+shareCard();"),
  # Indstillinger: autoplay og Del Lydspor
@@ -941,7 +978,7 @@ ui_reps = [
  ("${current.series?julEnd():`<div class=\"end-badge\">", "${current.series?julEnd():(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">"),
  ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min','cine-hide');clearTimeout(cineIdle);savePosition();drawReader();"),
  ("    case 'serie':go('serie');break;\n",
-  "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget},true);break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
+  "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();autoChanged();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget},true);break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
 ]
 for a_, b_ in ui_reps:
     assert html.count(a_) == 1, a_[:80]
