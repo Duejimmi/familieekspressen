@@ -35,6 +35,29 @@ SANGE = {
                 "childhood. Music box, soft celesta, a little harp and warm, quiet strings. Intimate, nostalgic and very moving. Voices: the warm female voice is clear, rich and present, close to the microphone; on the last two lines two soft, sweet young girls' voices quietly join her in harmony. ",
    "Lille nisse under trappen,\nmed din hue, grå og lappet,\nnår det sner, og alle sover,\nbliver jeg her, det har jeg lovet.\n"
    "Du er mit smørøje, du,\njeg glemmer dig aldrig, aldrig nu."),
+ 'jul16_sang': ("Warm, hopeful Danish Christmas church song in a gentle, slow 4/4, soft church organ, a little piano and warm strings, "
+                "growing from fragile to big and glowing. Voices: a clear, slightly shy 9-year-old boy soloist sings the first two lines alone, "
+                "close to the microphone; then a warm congregation and children's choir join in full harmony on the last two lines, "
+                "with one cheerful, slightly off-key dad voice audible in the crowd for fun. ",
+   "Når mørket er stort, og du føler dig lille,\nså tænd et lys, og syng ganske stille.\n"
+   "For ser du dig om, står der én ved din side,\nog ingen er alene i juletide."),
+ 'jul20_sang': ("Nostalgic, cozy 1960s-style Danish Christmas song in a gentle, swaying 3/4, like an old vinyl record: soft brushed snare, "
+                "upright bass, celesta, a little accordion and sleigh bells, warm and slightly vintage sound. Voices: a sweet, bright "
+                "8-year-old girl's voice and a small, warm, slightly husky gnome voice sing together as a duet, taking turns line by line, "
+                "and singing the last line together in harmony. ",
+   "Det sneede og sneede den vinter for længe siden,\nen pige med fletninger fandt en nisse i driven.\n"
+   "De delte et smørøje, de delte en sang,\nog sneen den dalede hele natten lang."),
+ 'jul22_sang': ("Very soft, tender Danish Christmas lullaby in a slow, rocking 3/4, music box, harp, soft celesta and quiet strings, "
+                "calm and sleepy, like singing someone to sleep by candlelight. Voices: two sweet young sisters' voices sing together "
+                "softly and clearly, close to the microphone, in gentle two-part harmony. ",
+   "Treogtyve lys på hylden står og skinner,\nog ét står og venter, til natten forsvinder.\n"
+   "Sov sødt, lille nisse, sov sødt, lille ven,\ni morgen kommer brevet, og alt bli'r godt igen."),
+ 'jul24_sang': ("Big, joyful, heartwarming Danish Christmas finale song in a festive, swinging 3/4 waltz, full orchestra, sleigh bells, "
+                "church bells and glockenspiel, like the final number of a Christmas family film. Voices: a big warm family-and-children's "
+                "choir with two bright girls' voices on top, a warm grandmother's voice, and one tall, grumpy old gnome voice that sings "
+                "a little off-key and then joins happily; everyone sings the last line together, loud and glowing. ",
+   "Nu brænder de alle, de fireogtyve lys,\nen nisse fik en hue, og to piger fik et kys.\n"
+   "Og ønsket fra dengang fandt endelig frem:\nat ingen er alene, når man har et hjem."),
 }
 want = sys.argv[2:] or list(SANGE)  # ekstra optagelser: navn_b, navn_c …
 def make(name):

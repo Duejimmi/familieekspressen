@@ -97,5 +97,81 @@
    "jul14_sang_b",
    "jul14_sang_c"
   ]
+ },
+ "jul16_sang": {
+  "title": "Ingen er alene",
+  "lyrics": [
+   "Når mørket er stort, og du føler dig lille,",
+   "så tænd et lys, og syng ganske stille.",
+   "For ser du dig om, står der én ved din side,",
+   "og ingen er alene i juletide."
+  ],
+  "file": "jul16_sang.mp3",
+  "start": 4.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul16_sang",
+   "jul16_sang_b",
+   "jul16_sang_c"
+  ]
+ },
+ "jul20_sang": {
+  "title": "Sneen i 1966",
+  "lyrics": [
+   "Det sneede og sneede den vinter for længe siden,",
+   "en pige med fletninger fandt en nisse i driven.",
+   "De delte et smørøje, de delte en sang,",
+   "og sneen den dalede hele natten lang."
+  ],
+  "file": "jul20_sang.mp3",
+  "start": 4.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul20_sang",
+   "jul20_sang_b",
+   "jul20_sang_c"
+  ]
+ },
+ "jul22_sang": {
+  "title": "Treogtyve lys",
+  "lyrics": [
+   "Treogtyve lys på hylden står og skinner,",
+   "og ét står og venter, til natten forsvinder.",
+   "Sov sødt, lille nisse, sov sødt, lille ven,",
+   "i morgen kommer brevet, og alt bli'r godt igen."
+  ],
+  "file": "jul22_sang.mp3",
+  "start": 4.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul22_sang",
+   "jul22_sang_b",
+   "jul22_sang_c"
+  ]
+ },
+ "jul24_sang": {
+  "title": "Fireogtyve lys",
+  "lyrics": [
+   "Nu brænder de alle, de fireogtyve lys,",
+   "en nisse fik en hue, og to piger fik et kys.",
+   "Og ønsket fra dengang fandt endelig frem:",
+   "at ingen er alene, når man har et hjem."
+  ],
+  "file": "jul24_sang.mp3",
+  "start": 4.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul24_sang",
+   "jul24_sang_b",
+   "jul24_sang_c"
+  ]
  }
 }

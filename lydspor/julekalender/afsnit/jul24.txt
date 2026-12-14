@@ -1,0 +1,397 @@
+=== start ===
+
+Velkommen til Nollers hemmelige julepost. Fireogtyvende låge. Juleaften. Inspektionen. Og i aften er det igen jer, der bestemmer.
+
+<short pause>
+
+Sidst blev guldbrevet reddet ned fra taget. Nu ligger det på Nollers skrivebord, og treogtyve lys brænder på ønsketavlen. Men i måneskinnet landede en postslæde i haven. Overpostnisse Gnavpot er kommet.
+
+<short pause>
+
+<billede jul24_b>
+
+Gnavpot havde ikke sagt meget, da han landede. Han havde bare kigget sig omkring i nisseposten med sine briller på næsetippen og sagt: »Seng.«
+
+Så Pertentlig havde givet ham sin plads i dukkehuset. Glimmer var flyttet op på taget af dukkehuset. Og Noller havde sovet på gulvet ved siden af ønsketavlen med en vante som dyne. Han havde ikke lukket et øje.
+
+Gnavpot snorkede hele natten. Det lød som en gammel dør, der gik op og i, op og i.
+
+<short pause>
+
+Juleaftensmorgen vågnede pigerne tidligt. Det var stadig mørkt, og huset duftede allerede af gran og appelsin. Men de blev ikke liggende og tænkte på gaver. De listede ned ad trappen. Forbi det tredje trin, som de sprang over, så det ikke knirkede.
+
+Inde i nisseposten stod Overpostnisse Gnavpot midt på gulvet. Han var lang og tynd, meget længere end Noller, og han havde en blå uniform med mange blanke knapper. Hans briller sad helt ude på næsetippen. Og under armen havde han en skriveblok, der var så lang, at den var rullet sammen som en rulle tapet.
+
+Noller stod ret ved siden af sit skrivebord med vesten knappet forkert. Pertentlig stod ved siden af ham og så ud, som om han gerne ville gemme sig i dukkehuset.
+
+<short pause>
+
+<billede jul24_c>
+
+Gnavpot gik langsomt rundt. Han kørte sin hvide handske hen over hylderne. Den forblev hvid. Han løftede et øjenbryn. Så skrev han.
+
+<lyd pen>
+
+»Postsækken,« sagde han. »Lappet. Elleve gange.« Han skrev. »Uacceptabelt.«
+
+»Arkivet. Væltet ned i en lavine. Ifølge rapporten.« Han skrev. »Uacceptabelt.«
+
+Så kiggede han over brillekanten på Vera og Esther.
+
+»Og hjælpere. Mennesker. To af dem.« Han skrev noget meget langt. »Paragraf ét i Nissepostens Regelbog: Mennesker må ikke se nisser. Uacceptabelt. Meget uacceptabelt.«
+
+Noller blev helt hvid om skægget.
+
+Til sidst stillede Gnavpot sig foran ønsketavlen. Han talte lysene. Han talte dem en gang til.
+
+»Treogtyve,« sagde han. »Der mangler ét.« Han pegede med sin lange finger på guldbrevet på skrivebordet. »Det ønske har stået på min liste i tres år. Når kirkeklokkerne ringer julen ind i aften klokken fem, skal det være afleveret. Åbnet og læst af den, der skrev det. Ellers lukker jeg nisseposten under trappen. Og postnisse Noller rejser med mig til Nordpolen. I nat.«
+
+<short pause>
+
+<billede jul24_d>
+
+Pigerne gik ud i entréen og satte sig på trappen. Denne gang på det tredje trin. Det knirkede, men det var lige meget nu.
+
+»Han er så sur,« sagde Vera.
+
+»Han er ikke sur,« sagde Esther. »Han ligner bare en, der aldrig har haft det rart.«
+
+De tænkte længe. Hvordan får man en overpostnisse i godt humør? Juleaftensdag?
+
+Det må I bestemme. Hvad skal pigerne gøre?
+
+<valg>
+* Giv Gnavpot risengrød med en stor klat smør -> groed
+* Vis Gnavpot Pippi og marsvinene -> dyr
+</valg>
+
+=== groed ===
+
+<billede jul24_groed_a>
+
+Til middag lavede mor risengrød. Det gør man juleaftensdag. Hele huset duftede af kanel og mælk og vanilje.
+
+Vera tog et fingerbøl og fyldte det med grød. Esther kom kanel på og satte en klat smør i midten. En stor klat. Den smeltede langsomt og lavede en lille, gylden sø. Et smørøje.
+
+De bar det ind til Gnavpot.
+
+Han kiggede ned i fingerbøllet. Han snusede. Han rynkede næsen.
+
+»Uacceptabelt,« sagde han. »Meget meget smør.«
+
+Men han tog skeen. Og han spiste. Først en lille bid. Så en til. Så spiste han det hele og skrabede bunden, og til sidst stak han tungen ned i fingerbøllet for at få det sidste med.
+
+Der var helt stille i nisseposten.
+
+<short pause>
+
+<billede jul24_groed_b>
+
+»Jeg har ikke fået risengrød i trehundrede år,« sagde Gnavpot. Hans stemme var anderledes nu. Mindre spids. »Den sidste, der gav mig risengrød …« Han stoppede. Han tog brillerne af og pudsede dem i ærmet. »Det er lige meget.«
+
+Så rakte han fingerbøllet frem.
+
+»Må jeg få en til?«
+
+Esther hentede en til. Og mens han spiste den, tog han sin lange skriveblok frem og skrev noget. Noller kiggede over hans skulder. Der stod: Grød. Acceptabel.
+
+Noller måtte sætte sig ned. Det var første gang i hundrede år, at Gnavpot havde skrevet acceptabel om noget som helst.
+
+Bagefter sad Gnavpot længe med det tomme fingerbøl i hænderne. Han drejede det rundt og rundt. Og pigerne så, at han kiggede på smørøjet, der var tilbage i bunden. Han kiggede på det, som man kigger på noget, man har savnet uden at vide det.
+
+<videre eftermiddag>
+
+=== dyr ===
+
+<billede jul24_dyr_a>
+
+»Pippi,« sagde Vera. »Kom.«
+
+Pippi kom med sin røde nissehue på skrå. Hun satte sig pænt foran Gnavpot. Hun rakte pote. Hun lagde sig ned og rullede om på ryggen. Og så snusede hun til hans lange, blå støvler og nøs.
+
+<lyd hund>
+
+Gnavpot tog et skridt tilbage. »Uacceptabelt,« sagde han. »En hund. I en nissepost.«
+
+»Hun er sporhund,« sagde Esther. »Hun har fundet næsten alle ønskerne.«
+
+Gnavpot kiggede på Pippi. Pippi kiggede på Gnavpot med sine kloge, brune øjne. Og så logrede hun. Sådan en hale, der siger: Det er okay.
+
+Gnavpot sagde ingenting. Men han skrev heller ikke noget.
+
+<short pause>
+
+<billede jul24_dyr_b>
+
+Så tog pigerne ham med ind i stuen, mens far og mor var ude i køkkenet. De satte ham forsigtigt ved siden af buret.
+
+Knud kom frem først. Han snusede til Gnavpots støvler. Så kom Martin med sin helt hvide næse og snusede til hans skæg.
+
+»Uiiik,« sagde Martin.
+
+Og så skete der noget mærkeligt. Gnavpot rakte en lang finger ind og kløede Martin på den hvide næse. Og Martin lukkede øjnene. Og Gnavpot lavede en lyd. En lille, rusten lyd, som når en gammel dør bliver åbnet for første gang i mange år.
+
+Han fnisede.
+
+Han tog sig hurtigt sammen. Han rettede på brillerne. Så tog han sin lange skriveblok frem og skrev. Noller kiggede over hans skulder. Der stod: Marsvin. Acceptable.
+
+»Hvad hedder de?« spurgte Gnavpot.
+
+»Knud og Martin,« sagde pigerne.
+
+»Gode navne,« sagde Gnavpot. »Lette at huske.«
+
+Pigerne kiggede på hinanden og grinede. Det var ikke helt rigtigt. Ikke for alle.
+
+Gnavpot blev siddende ved buret længe efter. Han sagde, at han observerede marsvinene. Men pigerne kunne se, at han bare kløede Martin på næsen. Og at Martin lod ham gøre det.
+
+<videre eftermiddag>
+
+=== eftermiddag ===
+
+<billede jul24_e>
+
+Eftermiddagen gik langsomt, som den altid gør juleaften.
+
+Pigerne fik bad og tog deres julekjoler på. Vera den røde. Esther den grønne. Far øvede sig på »Nu er det jul igen« i badet, og det lød, som om nogen trådte en kat over halen.
+
+Gnavpot gik rundt i stuen, hvor de voksne ikke kunne se ham, og inspicerede juletræet. Han kiggede op på stjernen i toppen. Den sad skævt.
+
+»Uacceptabelt,« sagde han.
+
+Og så gjorde han noget, pigerne aldrig havde troet. Han kravlede op i juletræet. Gren for gren, med sin lange skriveblok i munden. Helt op til toppen. Og han rettede stjernen, så den sad lige.
+
+»Sådan,« sagde han. Det var det første, han havde gjort i hele huset, som ikke var at skrive ned.
+
+Far kom ind lidt efter og kiggede op. »Se,« sagde han til mor. »Jeg satte den lige i går.« Mor smilede.
+
+<short pause> Far pakkede gaver ind i køkkenet. Han brugte alt for meget tape. Mor stod ved komfuret, og det duftede af and og brunede kartofler. Og ude i vinduerne begyndte lysene at blive tændt i hele byen.
+
+Klokken blev fire. Så halv fem.
+
+Bedstemor Karen skulle komme op klokken fem. Sammen med Fru Hansen. Og guldbrevet lå stadig på Nollers skrivebord.
+
+Noller sad ved siden af det og kiggede på det. Han havde ikke rørt det.
+
+»Hvad nu, hvis det ikke virker?« sagde han stille. »Hvad nu, hvis hun ikke kan åbne det mere? Hun var otte år dengang. Nu er hun gammel.«
+
+»Man holder ikke op med at være den, man er,« sagde Esther. »Selv om man bliver gammel.«
+
+Pertentlig nikkede. »Det står ikke i regelbogen,« sagde han. »Men det er rigtigt.«
+
+<short pause>
+
+<billede jul24_f>
+
+Gnavpot stod ved vinduet og kiggede ud på kirketårnet. Han havde sit lommeur i hånden.
+
+»Femogtyve minutter,« sagde han.
+
+Pigerne kiggede på guldbrevet. Så kiggede de på hinanden.
+
+Det må I bestemme. Hvordan skal guldbrevet komme frem til bedstemor Karen?
+
+<valg>
+* Pigerne bærer det ned til hende -> ned
+* Glimmer flyver med det som luftpost -> luftpost
+</valg>
+
+=== ned ===
+
+<billede jul24_ned_a>
+
+»Vi bærer det ned til hende,« sagde Vera. »Nu.«
+
+Esther tog guldbrevet i begge hænder. Det var varmt, som en kop te. Noller kravlede op i hendes hætte. Og Gnavpot kiggede på Veras hætte i lang tid.
+
+»Uacceptabelt,« sagde han. »En overpostnisse rejser ikke i en hætte.«
+
+»Så må du gå,« sagde Vera. »Men så kommer du for sent.«
+
+Gnavpot kravlede op i hætten. Hans lange skriveblok hang ud over kanten og slæbte efter dem hele vejen ned ad trappen.
+
+<lyd trin>
+
+<short pause>
+
+<billede jul24_ned_b>
+
+Bedstemor Karen sad i sin lænestol i sin fineste, mørkeblå kjole. Hun havde perlekæde på og en lille pakke med rødt gavebånd i skødet. Hun kiggede op, da pigerne kom ind.
+
+Esther gik hen til hende og lagde guldbrevet i hendes hænder.
+
+Bedstemor Karen så på det. Seglet. Den runde, gyldne plet med en lille stjerne i midten. Hun strøg med tommelfingeren hen over det, ligesom Noller havde gjort mange gange.
+
+»Ikke her,« sagde hun. »Det skal læses ved trappen. Der hvor det blev skrevet.«
+
+Så rejste hun sig. Hun tog pigerne i hånden. Og sammen gik de op ad trappen. Med to nisser i hætterne og et guldbrev mellem sig. Fru Hansen kom bagefter med en kage.
+
+Inde i stuen var juletræet tændt. Og i køkkenvinduet, som far havde ladet stå på klem igen, sad Glimmer med en lille stump guirlande om halsen. Hun fløj hen og satte sig på Gnavpots skulder, som om hun altid havde siddet der. Og han lod hende sidde.
+
+<videre finale>
+
+=== luftpost ===
+
+<billede jul24_luft_a>
+
+»Glimmer,« sagde Esther. »Glimmer kan bringe det.«
+
+Bedstemor Karen var allerede kommet op. Hun sad i den store lænestol ved juletræet i sin fineste, mørkeblå kjole, og Fru Hansen sad ved siden af hende. Far og mor var der. Og alle kunne se det, hvis et guldbrev pludselig kom svævende gennem stuen af sig selv.
+
+Men ikke, hvis en skade bar det.
+
+Vera åbnede vinduet i trappeskabet og fløjtede. Og to sekunder efter landede Glimmer i vindueskarmen. Hun havde sat en lille stump guirlande om halsen i dagens anledning.
+
+»Luftpost?« sagde hun. »Til hvem?«
+
+»Til den, der skrev det,« sagde Esther og rakte hende guldbrevet.
+
+Glimmer tog det i næbbet. Hun holdt det helt forsigtigt. Og så fløj hun.
+
+<lyd vinger>
+
+<short pause>
+
+<billede jul24_luft_b>
+
+Hun fløj gennem entréen og ind i stuen. Hun fløj én gang rundt om juletræet, så stjernen i toppen vippede. Far råbte: »Det er skaden! Hun kan lide mig!« Mor tabte en grydelap.
+
+Og så landede Glimmer blødt i bedstemor Karens skød og lagde guldbrevet i hendes hænder.
+
+Bedstemor Karen kiggede ned på det. På seglet. Og så kiggede hun på Glimmer, der sad på armlænet med hovedet på skrå. Hun havde en lille hvid plet over det ene øje.
+
+»Dig kender jeg,« sagde bedstemor stille. »Din oldemor havde også sådan en plet.«
+
+Glimmer fløj op og satte sig på en skulder. Det var Gnavpots. Han var kommet ind i stuen bag pigerne, og han stod helt stille ved juletræet, hvor kun børn og en gammel dame kunne se ham.
+
+»Luftpost,« mumlede Gnavpot. »Uacceptabelt.« Han kiggede på Glimmer. »Og meget effektivt.«
+
+<videre finale>
+
+=== finale ===
+
+<billede jul24>
+
+Så begyndte kirkeklokkerne at ringe. Langt væk, over sneen og hustagene. Det var klokken fem. Julen blev ringet ind.
+
+<lyd kirkeklokker>
+
+Bedstemor Karen holdt guldbrevet i begge hænder. Og så, ganske stille, uden at hun gjorde noget, gik seglet op. Klik. Som om brevet havde ventet i tres år på lige præcis de hænder.
+
+<lyd segl>
+
+Hun foldede det ud. Papiret var gult, og skriften var skrå og sirlig, og bogstaverne hældede lidt fremad, som om de havde travlt med at komme hjem. Hun tog brillerne på. Og så læste hun det højt. For alle i stuen. Også for dem, hun ikke kunne se.
+
+Kære julemand. Jeg hedder Karen, og jeg er otte år. I år ønsker jeg mig ikke noget til mig selv. Jeg ønsker kun én ting. At Noller aldrig skal være alene igen. Ikke til jul. Og ikke nogensinde. Kærlig hilsen Karen.
+
+<short pause>
+
+<billede jul24_g>
+
+Der var helt stille i stuen.
+
+Far kiggede på mor. Mor smilede og tørrede en tåre. Fru Hansen tog Karens hånd.
+
+Og ovre ved juletræet stod Overpostnisse Gnavpot helt stille. Han tog sine briller af. Han tørrede dem i ærmet. Og så tørrede han øjnene i ærmet.
+
+»Da jeg var en lille nisse,« sagde han, så kun pigerne og nisserne kunne høre det, »havde jeg heller ingen familie. Jeg blev sendt til et lille postkontor helt alene. Hver jul sad jeg med en kold skål grød. Og ingen skrev nogensinde et ønske til mig.« Han kiggede på Noller. »Jeg troede, det var sådan, det skulle være. For postnisser.«
+
+Så tog han sin lange skriveblok frem. Han rullede den ud. Han rev alle siderne med Uacceptabelt af, én for én, og krøllede dem sammen. Og på en ny, ren side skrev han:
+
+<lyd pen>
+
+Nisseposten under trappen. Acceptabel. Mere end acceptabel. Den forbliver åben. Postnisse Noller forbliver. Med to hjælpere, Vera og Esther. En observatør. Og en luftpost-skade.
+
+»Observatør?« sagde Pertentlig.
+
+»Hvis du vil,« sagde Gnavpot.
+
+Pertentlig nikkede så hurtigt, at hans hue faldt af. Han havde fundet et rigtigt hjem.
+
+<short pause>
+
+<lyd oenske>
+
+<billede jul24_h>
+
+Og så ringede klokken under trappen. Ding.
+
+Det fireogtyvende lys blussede op. Og alle fireogtyve lys brændte så klart, at lyset strømmede ud under den lille røde dør, ud i entréen og helt ind i stuen. Det glimtede i julekuglerne og i Fru Hansens kage og i fars briller.
+
+Og i det lys så bedstemor Karen ham.
+
+Ikke et glimt i øjenkrogen. Ham. Lige dér. En lille nisse med hvidt skæg og en grå hue med fjorten lapper, der stod på gulvet ved siden af hendes stol og kiggede op på hende.
+
+»Hej, Noller,« sagde hun.
+
+»Hej, Karen,« sagde han.
+
+<short pause>
+
+<billede jul24_i>
+
+Bedstemor Karen tog den lille pakke med det røde gavebånd fra sit skød. Hun bøjede sig ned og gav ham den. Indeni lå en lillebitte rød nissehue med en hvid kvast og et lille N strikket på kanten.
+
+»Jeg strikkede den til dig i 1966,« sagde hun. »Men du lukkede ikke døren op.«
+
+Noller tog sin gamle grå hue af. Den med alle lapperne. Han satte den røde på. Den passede, som om den var strikket i går.
+
+Så gav han den gamle hue til hende.
+
+»Så har du noget fra mig,« sagde han. »Den første lap er din.«
+
+Pigerne kunne ikke lade være. De sang. Og Gnavpot sang med. Falsk. Næsten lige så falsk som far.
+
+<sang jul24_sang>
+
+<short pause>
+
+<billede jul24_j>
+
+Så kom far ind fra køkkenet med risalamanden i en stor skål. Han satte den på bordet. Og så gjorde han noget, han gjorde hver aften. Han gik hen til buret.
+
+»Glædelig jul,« sagde far. »Glædelig jul, Knud. Glædelig jul, Martin.«
+
+Der blev helt stille.
+
+Alle kiggede på far. Mor kiggede. Bedstemor kiggede. Pigerne kiggede. Og inde i buret kiggede to marsvin på far med store, runde øjne.
+
+»Hvad?« sagde far. »Det hedder de jo.«
+
+»UIIIK!«
+
+Og så hoppede Knud. Og Martin hoppede. Højt op i luften, igen og igen, med alle fire ben på én gang. Popcorn-hop. Så højt, at halmen fløj. Og Gnavpot grinede. Højt. For første gang i trehundrede år.
+
+<short pause>
+
+<billede jul24_k>
+
+Den aften fandt Gnavpot mandlen i risalamanden. Mandelgaven var en lille marcipangris. Han sagde, at det var den første gave, han nogensinde havde fået. Han spiste den ikke. Han puttede den i inderlommen.
+
+Og ude i byen var der lys i alle vinduer. Hos Holger, hvor Malte og pølsemanden Kurt sad ved det store bord. Hos Asta og Yusuf, der havde fået hver sin kælk og skulle kælke sammen i morgen. I det hvide hus, hvor Noas mormor havde sin ring på. Og i kirken, hvor Emil sang, så det kunne høres helt ud på gaden. Alle de steder, hvor et ønske var nået frem i år.
+
+<short pause>
+
+<billede jul24_l>
+
+Sent, sent den aften, da pigerne lå i deres senge, kom der en lille skikkelse i rød hue op i vindueskarmen.
+
+»Tak,« sagde Noller. »Fordi I hjalp mig.«
+
+»Tak, fordi du lod os,« sagde Esther.
+
+»Kommer du igen næste jul?« spurgte Vera.
+
+Noller smilede under skægget. »Jeg går ingen steder,« sagde han. »Jeg bor jo under trappen.«
+
+Så gav han dem hver et lillebitte kys på næsen. Det kildede. Og så var han væk.
+
+Og fra det tredje trin på trappen kom der en lille knirken. Den sidste den jul.
+
+<lyd trin>
+
+<billede jul_tavle_24>
+
+Under trappen brændte fireogtyve lys på Nollers ønsketavle. Der var ingen tilbage.
+
+Glædelig jul, Vera. Glædelig jul, Esther. Og godnat.
