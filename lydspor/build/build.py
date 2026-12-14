@@ -622,7 +622,8 @@ function julEnd(){
 // Julekalender: næste låge (kun låger, der er åbnet). Godnathistorier: kun godnathistorier,
 // først dem, I ikke har hørt til ende; er alle hørt, en tilfældig. De kører i "Bare lyt".
 // Stop = godnat og outro som normalt. Med skærmen slukket startes den næste med det samme.
-let autoTimer=0,autoPending=false,autoSkipIntro=false,autoTarget=null;
+let autoTimer=0,autoPending=false,autoSkipIntro=false,autoTarget=null,autoChain=0;
+const AUTO_MAX=3; // som Netflix: efter 3 automatisk i træk holder den pause (godnat)
 function clearAutoNext(){if(autoTimer){clearInterval(autoTimer);autoTimer=0;}}
 function autoNextTarget(){
   if(!state.autoNext||!current||node().choices.length||window.sleepDue?.())return null;
@@ -640,7 +641,7 @@ function autoCard(t){
   return `<div class="auto-next" id="autoNext">${icon('play',22)}<span>${t.series?'Næste låge':'Næste historie'} starter om <b>8</b> sek.<small>${esc(t.title)}</small></span>
     <div class="acts"><button class="primary" data-act="autogo">${icon('play',17)}Start nu</button><button class="secondary" data-act="autostop">Stop</button></div></div>`;
 }
-function startNext(t){clearAutoNext();autoSkipIntro=document.hidden;openStory(t.id,!t.series);}
+function startNext(t,manual=false){clearAutoNext();autoChain=manual?0:autoChain+1;autoSkipIntro=document.hidden;openStory(t.id,!t.series);}
 function runAutoNext(nx){
   if(document.hidden){startNext(nx);return;}
   let left=8;
@@ -652,7 +653,8 @@ function runAutoNext(nx){
   },1000);
 }
 function endedNaturally(){
-  const nx=autoNextTarget();
+  let nx=autoNextTarget();
+  if(nx&&autoChain>=AUTO_MAX){nx=null;autoChain=0;notify('Godnat! Autoplay holder pause efter 3 i træk.');}
   autoTarget=nx;autoPending=!!nx;finish(!nx);autoPending=false;
   if(nx)runAutoNext(nx);
 }
@@ -668,7 +670,7 @@ async function keepAwake(on){
 function cinema(on){
   const b=document.body;
   if(on===b.classList.contains('cinema'))return;
-  b.classList.toggle('cinema',on);b.classList.remove('cine-hide');cineSync();keepAwake(on);
+  b.classList.toggle('cinema',on);b.classList.remove('cine-hide');cineSync();keepAwake(on);cinePoke();
   const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
   if(on){
     const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
@@ -682,11 +684,39 @@ function cinema(on){
 for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{if(cineFS&&!(document.fullscreenElement||document.webkitFullscreenElement)){cineFS=false;cinema(false);}});
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('cinema'))keepAwake(true);});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema')&&!modal.open){e.stopImmediatePropagation();cinema(false);}},true);
+// Som YouTube/Netflix: knapperne gemmer sig efter 4 sek., mens den spiller; et tryk viser dem igen.
+let cineIdle=0;
+function cinePoke(){
+  const b=document.body;clearTimeout(cineIdle);
+  if(!b.classList.contains('cinema'))return;
+  b.classList.remove('cine-hide');
+  cineIdle=setTimeout(()=>{if(b.classList.contains('cinema')&&!audio.paused&&!$('#autoNext'))b.classList.add('cine-hide');},4000);
+}
 document.addEventListener('click',e=>{
   const b=document.body;
   if(!b.classList.contains('cinema')||e.target.closest('button,input,a,#reader,#songpic,dialog'))return;
-  if(e.target.closest('.jacket'))b.classList.toggle('cine-hide');
+  if(!e.target.closest('.jacket'))return;
+  if(b.classList.contains('cine-hide'))cinePoke();else{clearTimeout(cineIdle);b.classList.add('cine-hide');}
 });
+document.addEventListener('input',e=>{if(e.target.id==='seek')cinePoke();});
+document.addEventListener('play',e=>{if(e.target===audio)cinePoke();},true);
+document.addEventListener('pause',e=>{if(e.target===audio&&document.body.classList.contains('cinema')){clearTimeout(cineIdle);document.body.classList.remove('cine-hide');}},true);
+// Som Spotify: titel og billede på låseskærmen / i kontrolcenteret.
+function mediaMeta(){
+  if(!('mediaSession' in navigator)||!current||typeof MediaMetadata==='undefined')return;
+  try{
+    const art=(current.series&&sceneShown)||current.art;
+    navigator.mediaSession.metadata=new MediaMetadata({title:current.title,artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:'Lydspor · Godnathistorier',album:'Lydspor',
+      artwork:art?[{src:new URL(art,location.href).href,type:'image/webp'}]:[]});
+  }catch{}
+}
+try{
+  const ms=navigator.mediaSession;
+  ms?.setActionHandler('play',()=>{if(current)play();});
+  ms?.setActionHandler('pause',()=>{audio.pause();});
+  ms?.setActionHandler('seekbackward',()=>{if(current)jump(Math.max(0,audio.currentTime-10));});
+  ms?.setActionHandler('seekforward',()=>{if(current)jump(audio.currentTime+10);});
+}catch{}
 // Del Lydspor: QR-kode og link (forsiden og Indstillinger).
 const appUrl='https://lydspor-godnat.netlify.app/', qrSrc='__QR__';
 function qrBox(sz){return `<div class="qr-box"><img src="${qrSrc}" alt="QR-kode til Lydspor" width="${sz}" height="${sz}" draggable="false"></div>`;}
@@ -722,7 +752,7 @@ function sceneView(t){
   if(!jk||!n?.pics?.length)return;
   let src=current.art;
   for(const p of n.pics){if(p.t<=t+.05)src=p.src;else{const im=new Image();im.src=p.src;break;}}
-  if(src===sceneShown)return; sceneShown=src;
+  if(src===sceneShown)return; sceneShown=src;mediaMeta();
   let ls=jk.querySelectorAll('img.scene');
   if(!ls.length){const base=jk.querySelector('.cover');for(let i=0;i<2;i++){const im=document.createElement('img');im.className='cover scene';im.alt='';im.draggable=false;base.after(im);}ls=jk.querySelectorAll('img.scene');}
   const [a,b]=ls, top=a.classList.contains('on')?b:a, old=top===a?b:a;
@@ -809,6 +839,9 @@ HOME_CSS = """
 .jul-auto{gap:8px;padding:10px 16px;border-radius:999px;background:#0a142e99;color:#fff;font-weight:650;font-size:15px;border:1px solid #ffffff33}
 .jul-auto[aria-checked=true]{background:#ffda9033;border-color:var(--gold);color:var(--gold)}
 .auto-next{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;padding:14px 16px;border-radius:16px;background:#ffda901c;border:1px solid #ffda9055;margin-bottom:6px}
+.auto-next{position:relative;overflow:hidden}
+.auto-next:after{content:'';position:absolute;left:0;bottom:0;height:4px;width:100%;background:var(--gold);animation:autobar 8s linear forwards}
+@keyframes autobar{to{width:0}}
 .auto-next>svg{color:var(--gold)}
 .auto-next span{font-weight:650;font-size:16px}.auto-next small{display:block;color:#c3c4db;font-weight:500;font-size:14px;margin-top:2px}
 .auto-next .acts{grid-column:1/-1;display:flex;gap:10px}.auto-next .acts button{flex:1;margin:0;min-height:46px;gap:8px}
@@ -899,14 +932,16 @@ ui_reps = [
   "  if(autoSkipIntro){autoSkipIntro=false;introPending=false;}\n  if(introPending&&!record().ended&&record().path.length===1&&record().time<.5){introPending=false;playIntro();return;}"),
  ("function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);\n", "function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);cinema(false);clearAutoNext();\n"),
  ("function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;clearAutoNext();cineSync();\n"),
+ ("  window.refreshSleepTimer?.();\n  persist();\n  window.scrollTo(0,0);", "  window.refreshSleepTimer?.();\n  persist();mediaMeta();\n  window.scrollTo(0,0);"),
  # fuld skærm: knapper i afspilleren og i tekstvinduet
  ("${btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}",
   "${b.series?btn('cinema','Fuld skærm',icon('expand',21),'circle enlarge')+btn('cinemaoff','Luk fuld skærm',icon('close',22),'circle cine-x')+btn('cinetext','Vis teksten',icon('book',24),'cine-bubble'):btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}"),
  ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=(current.series?btn('cinetext','Skjul teksten','<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/></svg>','cine-fold'):'')+head+content;"),
+ ("function handle(button){\n  const {act,id,index,rate}=button.dataset;\n", "function handle(button){\n  const {act,id,index,rate}=button.dataset;\n  if(act!=='autogo')autoChain=0;cinePoke();\n"),
  ("${current.series?julEnd():`<div class=\"end-badge\">", "${current.series?julEnd():(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">"),
- ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min');savePosition();drawReader();"),
+ ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min','cine-hide');clearTimeout(cineIdle);savePosition();drawReader();"),
  ("    case 'serie':go('serie');break;\n",
-  "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget});break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
+  "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget},true);break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
 ]
 for a_, b_ in ui_reps:
     assert html.count(a_) == 1, a_[:80]
