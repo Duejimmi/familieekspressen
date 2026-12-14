@@ -455,7 +455,13 @@ function door(d,next){
 function julRow(){
   if(!julDoors.length)return '';
   const nextDoor=julDoors.find(d=>d.id&&julOpen(d.day)&&!complete(getBook(d.id)));
-  return `<section class="shelf jul"><div class="section-head"><h2>${icon('stars',24)}Nollers hemmelige julepost</h2><span class="jul-sub">Julekalender · ${julLit()} af 24 lys tændt</span></div>
+  const nb=nextDoor&&getBook(nextDoor.id);
+  const head=julBanner?`<div class="jul-hero"><img class="cover" src="${julBanner}" alt="" draggable="false"><div class="jul-copy">
+      <div class="eyebrow">${icon('stars',18)}Julekalender</div><h2>Nollers hemmelige julepost</h2>
+      <p>${julLit()} af 24 lys tændt på Nollers ønsketavle</p>
+      ${nb?`<button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${state.history[nb.id]?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button>`:''}</div></div>`
+    :`<div class="section-head"><h2>${icon('stars',24)}Nollers hemmelige julepost</h2><span class="jul-sub">Julekalender · ${julLit()} af 24 lys tændt</span></div>`;
+  return `<section class="shelf jul">${head}
     <div class="tiles row-scroll" id="julRow">${julDoors.map(d=>door(d,d===nextDoor)).join('')}</div></section>`;
 }
 const shelves=[['Fortsæt, hvor I slap',b=>state.history[b.id]&&!complete(b)&&!b.series],['Eventyr',b=>b.genre==='Eventyr'],['Sjove historier',b=>b.genre==='Humor'],['Spænding og dyr',b=>['Mysterium','Dyr'].includes(b.genre)]];
@@ -499,6 +505,13 @@ HOME_CSS = """
 #songpic img{max-width:min(92vw,1100px);max-height:68vh;border-radius:20px;box-shadow:0 20px 60px #000a;animation:kb 40s ease-out both}
 #songpic .note-ph{font-size:120px;color:var(--gold)}
 #songpic .lyr{white-space:pre-line;text-align:center;color:#fff3dc;font:400 clamp(17px,2.1vw,24px)/1.45 var(--serif);max-width:34em}
+.jul-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:clamp(250px,27vw,360px);display:flex;align-items:flex-end;padding:clamp(20px,3vw,40px);margin:20px 0 16px;box-shadow:0 12px 33px #06061638,inset 0 0 0 1px #fff2}
+.jul-hero .cover{object-fit:cover;object-position:55% 35%}
+.jul-hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(0deg,#0a142ef2 0%,#0a142ea6 30%,transparent 62%),linear-gradient(90deg,#0a142e99,transparent 55%)}
+.jul-copy{max-width:36em}.jul-copy h2{font:400 clamp(32px,3.8vw,56px)/1.04 var(--serif);margin:6px 0 4px;letter-spacing:-.02em}
+.jul-copy p{color:#efe7da;margin:0 0 14px;font-size:clamp(15px,1.2vw,18px)}
+.jul-copy .eyebrow{color:var(--gold);gap:8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.jul-copy .primary{display:inline-flex;align-items:center;gap:8px}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
 @media(max-width:720px){.row-scroll>.tile{flex-basis:80%}}
 """
