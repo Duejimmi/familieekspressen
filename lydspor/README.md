@@ -59,3 +59,10 @@ python3 build/gen_jul_sange.py <sang-mappe> julNN_sang
 ```
 Bygning: som ovenfor, med `LYDSPOR_JULWAV=<wav-mappe>` (mappen med julNN/plan.json og bidderne som wav).
 Nye localStorage-nøgler: `lydspor.julintro.v1` (dato for aftenens første julekalender-intro). Eksisterende nøgler er uændrede.
+
+## Afspilleren (ens for alle historier)
+- Godnathistorier og julekalender afspilles ens: fuld skærm med billedet, teksten i en boks, der kan foldes sammen, og valgknapper, der altid kan ses (boksen ruller selv ned til valget).
+- Godnathistoriernes scenebilleder (2×2-arket `<id>_scenes`) klippes ud i fire hele billeder ved bygningen, så de kan vises i fuld skærm.
+- Lyden spiller videre, når man går tilbage i appen. En bjælke nederst viser, hvad der spiller, med pause og luk; tryk på bjælken for at komme tilbage. Ved et valg står der "Tid til at vælge", og ved "Bare lyt" tæller bjælken ned til næste historie.
+- Lyd i baggrunden og på låst skærm bruger telefonens mediestyring (Media Session). Om iPhone holder lyden kørende i baggrunden, skal prøves på en rigtig iPhone.
+- Netlifys mærke "Powered by Netlify" er en del af gratisplanen og må ikke skjules. Hvis det dækker bjælken, lægger bjælken sig oven over det (CSS-variablen `--nlb`).

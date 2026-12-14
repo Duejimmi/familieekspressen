@@ -73,7 +73,9 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 - ✅ **Pakke 2** (modtaget, online): 101 scenebilleder til låge 1–14 (7–10 pr. låge), der skifter undervejs i historien, og 13 sangbilleder, så hver sang har 3 billeder, der skifter i takt med sangen. Tryk på billedet i appen for at se det stort.
 - ✅ **Rettelse til pakke 2:** mor med i 8 billeder mere (modtaget, online).
 - ✅ **Ønsketavlen:** 24 billeder af tavlen med 1–24 tændte lys (modtaget, talt efter, online i låge 2–14; låge 1 har 0 lys).
-- 🟡 **Pakke 3** (klar til ChatGPT: `billeder-pakke-3.md`): 102 billeder. 90 scenebilleder til 15–24, inkl. valgene i 23 og 24, og 12 sangbilleder til de fire nye sange. Tjekket mod manus: hvert billednavn i manus står i pakken og omvendt.
+- ✅ **Pakke 3** (modtaget 14/12): 102 billeder. 90 scenebilleder til 15–24, inkl. valgene i 23 og 24, og 12 sangbilleder til de fire nye sange. Alle navne passer med pakken, og alle er set igennem for, at figurerne ligner pakke 1–2. De vises i appen, når lågerne er indtalt.
+- 🟡 **Rettelse 2 til pakke 3** (`billeder-pakke-3-rettelse-2.md`): `jul24_sang` og `jul24_sang_b` laves om (pigerne i julesweatre, Karen i rustrød cardigan og perler). Valgfrit: en lille blå lap på den unge Nollers hue i `jul20_sang`–`_c`.
+- ✅ **Rettelser til pakke 1–2** (modtaget 14/12, online): 15 billeder rettet af ChatGPT (banner, jul06, jul02_g, jul03_sang_c, jul04_e, jul04_g, jul06_d, jul07_e, jul08_sang_c, jul10_c, jul10_h, jul11_f, jul13_h, jul14_b, jul14_d).
 
 ## Lyd
 

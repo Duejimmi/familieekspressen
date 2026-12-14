@@ -184,6 +184,18 @@ for m in META:
          'nodes': nodes, 'count': 3, 'ends': 4, 'min': round(exp / 60),
          'art': uri((IMG / f"{m['id']}_art.webp").read_bytes(), 'image/webp'),
          'scenes': uri((IMG / f"{m['id']}_scenes.webp").read_bytes(), 'image/webp')}
+    # Scenebillederne klippes ud af 2x2-arket, så de kan vises hele i fuld skærm (som i julekalenderen).
+    from PIL import Image as _Img
+    sheet = _Img.open(IMG / f"{m['id']}_scenes.webp").convert('RGB')
+    hw, hh = sheet.width // 2, sheet.height // 2
+    quads = []
+    for q in range(4):
+        x0, y0 = (q % 2) * hw, (q // 2) * hh
+        qb = io.BytesIO()
+        sheet.crop((x0 + 6, y0 + 6, x0 + hw - 6, y0 + hh - 6)).save(qb, 'WEBP', quality=88, method=6)
+        quads.append(uri(qb.getvalue(), 'image/webp'))
+    for n_ in nodes.values():
+        if 'pic' in n_: n_['pics'] = [{'t': 0.0, 'src': quads[n_.pop('pic')]}]
     books.append(b)
     print('ok', m['id'], {s: (nodes[s]['duration'], len(nodes[s]['text'])) for s in SEGS})
 
@@ -415,7 +427,7 @@ const music = (() => {
     buf[k] ??= fetch(src[k]).then(r => r.arrayBuffer()).then(a => ac().decodeAudioData(a));
     return buf[k];
   }
-  function unlock() { try { ac().resume(); } catch {} for (const k in src) load(k)?.catch?.(() => {}); }
+  function unlock() { try { if (navigator.audioSession && navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; } catch {} try { ac().resume(); } catch {} for (const k in src) load(k)?.catch?.(() => {}); }
   async function shot(k, delay = 0) {
     const b = await load(k).catch(() => null); if (!b) return 0;
     const c = ac(), s = c.createBufferSource(), g = c.createGain();
@@ -660,7 +672,7 @@ function autoCard(t){
   return `<div class="auto-next" id="autoNext">${icon('play',22)}<span>${t.series?'Næste låge':'Næste historie'} starter om <b>8</b> sek.<small>${esc(t.title)}</small></span>
     <div class="acts"><button class="primary" data-act="autogo">${icon('play',17)}Start nu</button><button class="secondary" data-act="autostop">Stop</button></div></div>`;
 }
-function startNext(t,manual=false){clearAutoNext();autoChain=manual?0:autoChain+1;autoSkipIntro=document.hidden;openStory(t.id,!t.series);}
+function startNext(t,manual=false){clearAutoNext();autoChain=manual?0:autoChain+1;autoSkipIntro=document.hidden;openStory(t.id,!t.series,view!=='player');}
 function runAutoNext(nx){
   if(document.hidden){startNext(nx);return;}
   let left=8;
@@ -668,8 +680,9 @@ function runAutoNext(nx){
     const el=$('#autoNext');
     if(!current||!el||window.sleepDue?.()){clearAutoNext();return;}
     if(--left<=0||document.hidden){startNext(nx);return;}
-    el.querySelector('b').textContent=left;
+    el.querySelector('b').textContent=left;miniSync();
   },1000);
+  miniSync();
 }
 function endedNaturally(){
   let nx=autoNextTarget();
@@ -677,9 +690,86 @@ function endedNaturally(){
   autoTarget=nx;autoPending=!!nx;finish(!nx);autoPending=false;
   if(nx)runAutoNext(nx);
 }
+// Mini-afspiller (som Spotify): historien spiller videre, når man går tilbage i appen.
+// Afspilleren ligger skjult i #stage, og bjælken nederst viser, hvad der spiller. Et tryk åbner den igen.
+const stage=$('#stage'), mini=$('#mini');
+const backNames={home:'Historier',serie:'Julekalender',galleri:'Billeder',library:'Bibliotek'};
+mini.querySelector('.mini-x').innerHTML=icon('close',22);
+function showView(page){
+  const p=page==='player';
+  stage.hidden=!p;main.hidden=p;
+  miniSync();
+}
+function redrawPage(){if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else if(view==='library')drawLibrary();}
+const storyOver=()=>!!current&&record().ended&&!node().choices.length;
+function showPlayer(){
+  if(!current)return;
+  if(modal.open)modal.close();
+  if(view!=='player')from=view;
+  header('player');
+  const back=stage.querySelector('.navline [data-act=return]');
+  if(back)back.innerHTML=icon('back',17)+(backNames[from]||'Historier');
+  cineSync();syncReading();
+  window.scrollTo(0,0);
+}
+function stopPlayer(){
+  stopPrompt();stopIntro(.3);songView(-1);cinema(false);clearAutoNext();
+  if(current){savePosition();audio.pause();current=null;ambience.stop();audio.removeAttribute('src');audio.load();}
+  stage.innerHTML='';sceneShown=null;
+  try{if(navigator.mediaSession)navigator.mediaSession.metadata=null;}catch{}
+  miniSync();
+}
+function miniArt(){
+  const im=mini.querySelector('img'),src=(current&&(sceneShown||current.art))||'';
+  if(src&&im.getAttribute('src')!==src)im.src=src;
+  im.hidden=!src;
+}
+function miniTick(){
+  if(mini.hidden||!current)return;
+  const h=record(),d=readyForSeek&&isFinite(audio.duration)?audio.duration:node().duration;
+  const t=h.ended?d:(readyForSeek?audio.currentTime:h.time);
+  mini.querySelector('.mini-bar span').style.width=(d?Math.min(100,100*t/d):0)+'%';
+}
+function miniSync(){
+  const on=!!current&&view!=='player';
+  mini.hidden=!on;document.body.classList.toggle('has-mini',on);
+  if(!on)return;
+  const h=record(),n=node(),ask=h.ended&&n.choices.length>0&&!handsFree,over=h.ended&&!n.choices.length;
+  const playing=!audio.paused||introTimer!==0;
+  mini.querySelector('strong').textContent=current.title;
+  mini.querySelector('small').textContent=autoTimer?'Næste starter om '+($('#autoNext b')?.textContent||8)+' sek.'
+    :ask?'Tid til at vælge':over?'Slut. Godnat':current.series?'Julekalender · Låge '+current.day:current.genre+' · Del '+h.path.length+' af '+current.count;
+  mini.classList.toggle('ask',!!ask);
+  const pb=mini.querySelector('.mini-play'),lbl=h.ended?'Åbn afspilleren':playing?'Pause':'Afspil';
+  pb.innerHTML=icon(h.ended?'arrow':playing?'pause':'play',24);
+  pb.setAttribute('aria-label',lbl);pb.title=lbl;
+  miniArt();miniTick();
+}
+audio.addEventListener('timeupdate',miniTick);
+// Netlifys mærke "Powered by Netlify" ligger fast nederst til højre (en del af gratisplanen, må ikke skjules).
+// Når det rammer bjælken, lægger bjælken sig ovenover det, så knapperne altid kan trykkes.
+(function(){let ro=null,seen=null;
+  const fit=()=>{const f=document.getElementById('nl-badge-frame');let lift=0;
+    if(f&&f.isConnected){const r=f.getBoundingClientRect(),cs=getComputedStyle(f);
+      if(cs.display!=='none'&&cs.visibility!=='hidden'&&r.height>0&&r.bottom>innerHeight-24){
+        const w=Math.min(680,innerWidth-20),l=(innerWidth-w)/2;
+        if(r.left<l+w-2&&r.right>l+2)lift=Math.ceil(innerHeight-r.top)+6;}}
+    document.documentElement.style.setProperty('--nlb',lift+'px');};
+  const watch=()=>{const f=document.getElementById('nl-badge-frame');
+    if(f!==seen){seen=f;if(ro)ro.disconnect();ro=null;if(f&&window.ResizeObserver){ro=new ResizeObserver(fit);ro.observe(f);}}fit();};
+  new MutationObserver(watch).observe(document.body,{childList:true});
+  addEventListener('resize',fit);watch();})();
+// Tilbage i appen efter en tur i en anden app: få pejselyden i gang igen, hvis telefonen har sat den på pause.
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden||!current)return;
+  if(!audio.paused&&state.volume)ambience.start(current.sound||current.id,state.volume);
+  miniSync();
+});
 // Fuld skærm: billederne fylder skærmen, teksten kan foldes sammen til en rund knap i hjørnet.
 let wakeLock=null,cineFS=false;
-function cineSync(){const b=document.body;b.classList.toggle('cine-min',b.classList.contains('cinema')&&!!state.cineMin);}
+function cineSync(){const b=document.body;b.classList.toggle('cine-min',b.classList.contains('cinema')&&!!state.cineMin);cineChoices();}
+// Fuld skærm + valg: tekstboksen ruller selv ned, så valgknapperne altid kan ses.
+function cineChoices(){if(!document.body.classList.contains('cinema'))return;requestAnimationFrame(()=>{const r=$('#reader'),bs=r?r.querySelectorAll('.decisions [data-act=choose]'):[];if(!bs.length)return;const over=bs[bs.length-1].getBoundingClientRect().bottom-r.getBoundingClientRect().bottom+18;if(over>0)r.scrollTop+=over;});}
 async function keepAwake(on){
   try{
     if(on&&!wakeLock&&navigator.wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}
@@ -724,7 +814,7 @@ document.addEventListener('pause',e=>{if(e.target===audio&&document.body.classLi
 function mediaMeta(){
   if(!('mediaSession' in navigator)||!current||typeof MediaMetadata==='undefined')return;
   try{
-    const art=(current.series&&sceneShown)||current.art;
+    const art=sceneShown||current.art;
     navigator.mediaSession.metadata=new MediaMetadata({title:current.title,artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:'Lydspor · Godnathistorier',album:'Lydspor',
       artwork:art?[{src:new URL(art,location.href).href,type:'image/webp'}]:[]});
   }catch{}
@@ -748,6 +838,7 @@ function shareCard(){
 // Sangnumre: stemningsbilleder (skifter undervejs) og sangtekst vises, mens koret synger.
 let songShown=null,songIdx=-1;
 function songView(t){
+  if(view!=='player')t=-1;
   const n=current&&node(), s=n?.songs?.find(x=>t>=x.start&&t<x.end)||null;
   let el=document.getElementById('songpic');
   if(!el){el=document.createElement('div');el.id='songpic';el.onclick=()=>el.classList.remove('show');document.body.append(el);}
@@ -771,7 +862,7 @@ function sceneView(t){
   if(!jk||!n?.pics?.length)return;
   let src=current.art;
   for(const p of n.pics){if(p.t<=t+.05)src=p.src;else{const im=new Image();im.src=p.src;break;}}
-  if(src===sceneShown)return; sceneShown=src;mediaMeta();
+  if(src===sceneShown)return; sceneShown=src;mediaMeta();miniArt();
   let ls=jk.querySelectorAll('img.scene');
   if(!ls.length){const base=jk.querySelector('.cover');for(let i=0;i<2;i++){const im=document.createElement('img');im.className='cover scene';im.alt='';im.draggable=false;base.after(im);}ls=jk.querySelectorAll('img.scene');}
   const [a,b]=ls, top=a.classList.contains('on')?b:a, old=top===a?b:a;
@@ -908,6 +999,27 @@ body.cinema .cine-fold{display:grid;place-items:center;position:absolute;top:10p
 @media(max-width:720px){.gal-card{grid-template-columns:104px 1fr auto;gap:12px;padding:10px}.gal-stack{width:104px}.gal-go{width:38px;height:38px}.gal-grid{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:720px){.ep{grid-template-columns:104px 1fr;gap:12px}.ep-blurb{display:none}.ep-acts{grid-column:1/-1;flex-direction:row}.ep-acts>button{flex:1}.ep-off .ep-acts{display:none}}
 @media(max-width:720px){.row-scroll>.tile{flex-basis:80%}}
+#mini{position:fixed;z-index:30;left:50%;transform:translateX(-50%);bottom:max(10px,env(safe-area-inset-bottom),var(--nlb,0px));width:min(680px,calc(100vw - 20px));box-sizing:border-box;display:flex;align-items:center;gap:6px;padding:8px 8px 11px 8px;border-radius:18px;background:#141a36f2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 14px 40px #000a;overflow:hidden}
+#mini[hidden]{display:none}
+#mini .mini-open{flex:1;min-width:0;min-height:0;display:flex;align-items:center;gap:12px;margin:0;padding:0;background:none;border:0;border-radius:12px;color:inherit;text-align:left;font:inherit;cursor:pointer;box-shadow:none}
+#mini .mini-open img{width:52px;height:52px;border-radius:11px;object-fit:cover;flex:none;background:#0a142e}
+#mini .mini-open img[hidden]{display:none}
+.mini-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.mini-txt strong{font-size:16px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mini-txt small{font-size:13px;font-weight:500;color:#c3c4db;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#mini.ask .mini-txt small{color:var(--gold);font-weight:650}
+#mini .mini-play,#mini .mini-x{flex:none;display:grid;place-items:center;width:48px;height:48px;min-height:0;margin:0;border-radius:50%;border:0;padding:0;cursor:pointer;box-shadow:none}
+#mini .mini-play{background:var(--gold);color:#1b1407}
+#mini .mini-x{background:none;color:#c3c4db}
+.mini-bar{position:absolute;left:0;right:0;bottom:0;height:3px;background:#ffffff1a}
+.mini-bar span{display:block;height:100%;width:0;background:var(--gold);transition:width .3s linear}
+body.has-mini #main{padding-bottom:calc(96px + env(safe-area-inset-bottom) + var(--nlb,0px))}
+@media(max-width:360px){#mini{gap:4px;padding:7px 6px 10px 7px}#mini .mini-open{gap:9px}#mini .mini-open img{width:44px;height:44px}#mini .mini-play{width:44px;height:44px}#mini .mini-x{width:36px;height:44px}}
+body.has-mini #toast{bottom:calc(96px + env(safe-area-inset-bottom) + var(--nlb,0px))}
+body.cinema #reader:has(.decisions){max-height:min(80vh,660px)}
+body.cinema.cine-min #reader:has(.decisions [data-act=choose]){display:flex}
+body.cinema #reader:has(.decisions [data-act=choose]) .cine-fold{display:none}
+@media(max-width:600px) and (orientation:portrait){body.cinema #reader:has(.decisions){max-height:64vh}}
 """
 assert html.count('</style>') == 1
 html = html.replace('</style>', HOME_CSS + '</style>', 1)
@@ -927,7 +1039,7 @@ ui_reps = [
   """  main.innerHTML=julRow()+hero(books[featured])+shelfRows();
   paint(main);
   const jr=$('#julRow'),nd=jr?.querySelector('[data-next]');if(jr&&nd)jr.scrollLeft=Math.max(0,nd.offsetLeft-jr.offsetLeft-2);"""),
- ("  image.src=n.pic==null?current.art:current.scenes;", "  image.src=n.pic==null?(current.series&&sceneShown||current.art):current.scenes;"),
+ ("  image.src=n.pic==null?current.art:current.scenes;", "  image.src=n.pic==null?(sceneShown||current.art):current.scenes;"),
  ("const results=books.filter(b=>{", "const results=[...julBooks,...books].filter(b=>{"),
  ("const matches=books.filter(b=>", "const matches=[...julBooks,...books].filter(b=>"),
  ("""<div class="end-badge">${icon('branch')}${h.found.length} af ${current.ends} slutninger fundet</div>
@@ -972,13 +1084,45 @@ ui_reps = [
  ("  window.refreshSleepTimer?.();\n  persist();\n  window.scrollTo(0,0);", "  window.refreshSleepTimer?.();\n  persist();mediaMeta();\n  window.scrollTo(0,0);"),
  # fuld skærm: knapper i afspilleren og i tekstvinduet
  ("${btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}",
-  "${b.series?btn('cinema','Fuld skærm',icon('expand',21),'circle enlarge')+btn('cinemaoff','Luk fuld skærm',icon('close',22),'circle cine-x')+btn('cinetext','Vis teksten',icon('book',24),'cine-bubble'):btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}"),
- ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=(current.series?btn('cinetext','Skjul teksten','<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/></svg>','cine-fold'):'')+head+content;"),
+  "${btn('cinema','Fuld skærm',icon('expand',21),'circle enlarge')+btn('cinemaoff','Luk fuld skærm',icon('close',22),'circle cine-x')+btn('cinetext','Vis teksten',icon('book',24),'cine-bubble')}"),
+ ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=btn('cinetext','Skjul teksten','<svg aria-hidden=\"true\" width=\"20\" height=\"20\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\"><path d=\"M5 12h14\"/></svg>','cine-fold')+head+content;cineChoices();"),
  ("function handle(button){\n  const {act,id,index,rate}=button.dataset;\n", "function handle(button){\n  const {act,id,index,rate}=button.dataset;\n  if(act!=='autogo')autoChain=0;cinePoke();\n"),
  ("${current.series?julEnd():`<div class=\"end-badge\">", "${current.series?julEnd():(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">"),
  ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min','cine-hide');clearTimeout(cineIdle);savePosition();drawReader();"),
  ("    case 'serie':go('serie');break;\n",
   "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();autoChanged();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget},true);break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
+ # mini-afspiller: afspilleren i sit eget felt (#stage) og bjælken nederst
+ ('<main id="main" class="wrap"></main>',
+  '<main id="stage" class="wrap" hidden></main>\n<main id="main" class="wrap"></main>\n<div id="mini" hidden><button type="button" class="mini-open" data-act="miniopen" aria-label="Åbn afspilleren"><img alt="" draggable="false"><span class="mini-txt"><strong></strong><small></small></span></button><button type="button" class="mini-play" data-act="miniplay" aria-label="Afspil"></button><button type="button" class="mini-x" data-act="ministop" aria-label="Stop og luk afspilleren" title="Stop"></button><span class="mini-bar" aria-hidden="true"><span></span></span></div>'),
+ ("function header(page) {\n  view=page;\n", "function header(page) {\n  view=page;showView(page);\n"),
+ ("  stopPrompt();stopIntro(.3);songView(-1);cinema(false);clearAutoNext();\n  if(current){savePosition();audio.pause();current=null;ambience.stop();audio.removeAttribute('src');audio.load();}\n  if(modal.open) modal.close();",
+  "  if(current&&!storyOver()){cinema(false);savePosition();}else stopPlayer();\n  if(modal.open) modal.close();"),
+ ("function openStory(id,auto=false) {\n  if(modal.open)modal.close();\n  if(current?.id===id) return;",
+  "function openStory(id,auto=false,stay=false) {\n  if(modal.open)modal.close();\n  if(current?.id===id){if(view!=='player')showPlayer();return;}"),
+ ("  if(view!=='player')from=view;\n  handsFree=auto;", "  if(view!=='player'&&!stay)from=view;\n  handsFree=auto;"),
+ ("  header('player');\n  if(handsFree&&record().ended", "  if(!stay)header('player');\n  if(handsFree&&record().ended"),
+ ("  main.innerHTML=`<div class=\"navline\">", "  stage.innerHTML=`<div class=\"navline\">"),
+ ("${from==='home'?'Historier':from==='serie'?'Julekalender':'Bibliotek'}", "${backNames[from]||'Historier'}"),
+ ("  paint(main);\n  $('.jacket .cover').alt=n.alt;", "  paint(stage);\n  stage.querySelector('.jacket .cover').alt=n.alt;"),
+ ("  persist();mediaMeta();\n  window.scrollTo(0,0);", "  persist();mediaMeta();\n  if(view==='player')window.scrollTo(0,0);"),
+ ("function updatePlay(){\n", "function updatePlay(){\n  miniSync();\n"),
+ ("  if(!current)return;\n  if(e.key==='Escape'){go(from);return;}", "  if(!current||view!=='player')return;\n  if(e.key==='Escape'){go(from);return;}"),
+ ("      if(current)syncReading();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();",
+  "      if(current)syncReading();redrawPage();"),
+ ("  if(current)syncTimeline();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();",
+  "  if(current)syncTimeline();redrawPage();"),
+ ("""  if(view==='library')drawLibrary();
+  else{
+    const old=document.querySelector('.save[data-id="'+id+'"]');
+    old.outerHTML=bookmark(b,view==='home'&&books[featured].id!==id?18:21);
+  }""",
+  """  document.querySelectorAll('.save[data-id="'+id+'"]').forEach(old=>{old.outerHTML=bookmark(b,Number(old.querySelector('svg')?.getAttribute('width'))||21);});
+  if(view==='library')drawLibrary();"""),
+ ("    case 'fromstart':{const f=", "    case 'fromstart':{if(current?.id===id)stopPlayer();const f="),
+ ("function usePlace(i){\n  const m=state.places[i];", "function usePlace(i){\n  const m=state.places[i];\n  if(current?.id===m.book)stopPlayer();"),
+ ("  function apply(){\n    go('home');", "  function apply(){\n    stopPlayer();go('home');"),
+ ("    case 'cinemaoff':cinema(false);break;\n",
+  "    case 'cinemaoff':cinema(false);break;\n    case 'miniopen':showPlayer();break;\n    case 'miniplay':if(!current)break;if(record().ended)showPlayer();else if(introTimer){stopIntro();updatePlay();}else if(audio.paused)play();else audio.pause();break;\n    case 'ministop':stopPlayer();break;\n"),
 ]
 for a_, b_ in ui_reps:
     assert html.count(a_) == 1, a_[:80]
