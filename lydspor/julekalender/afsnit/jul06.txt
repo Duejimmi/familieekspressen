@@ -6,6 +6,8 @@ Sidst fandt pigerne lille Vilfreds røde rævevante på hovedet af en snemand, o
 
 <short pause>
 
+<billede jul06_b>
+
 Den lørdag skulle mor til julefrokost. Hun stod i entréen i sin fine kjole og tog øreringe på, mens far stod ved siden af og så meget selvsikker ud.
 
 »Klarer du det?« spurgte mor.
@@ -26,7 +28,11 @@ Noller holdt op med det samme. »Ingenting,« sagde han. »En gammel vise. Den e
 
 Han nøs ikke. Men han så heller ikke på dem.
 
+<billede jul06_c>
+
 Så rakte han dem dagens ønske. Det var skrevet på bagsiden af en kassebon fra Brugsen. På forsiden stod der: Mælk. Rugbrød. Leverpostej. Tape, tre slags.
+
+<lyd papir>
 
 Esther vendte den om og læste højt:
 
@@ -52,11 +58,13 @@ Esther tænkte på alle de gange, hun havde rullet med øjnene, når far sagde K
 
 <short pause>
 
+<billede jul06>
+
 Det var ikke så nemt. De prøvede først med sedler. De skrev KNUD på en seddel og MARTIN på en anden og satte dem på buret med tape. Far kom forbi, kiggede på sedlerne og sagde: »Hvor hyggeligt. Har I lavet navneskilte til Knas og Mumle?«
 
 »Uiiik!«
 
-De prøvede med en huskeregel. »Knud har knopper,« sagde Vera. »Altså, pletter. Knud har pletter. K og P.« Far nikkede og sagde: »Pletter. Prikker. Pedersen. Ham der er Pedersen.«
+De prøvede med en huskeregel. »Martin har en hvid mule,« sagde Vera. »M og M. Martin og mule.« Far nikkede og sagde: »Mule. Mus. Mogens. Ham der er Mogens.«
 
 »Uiiik!«
 
@@ -68,11 +76,15 @@ Esther satte sig op med et ryk.
 
 <short pause>
 
+<billede jul06_d>
+
 Så lavede de en sang. De lavede den inde på værelset med døren lukket, og det tog hele eftermiddagen. Pippi lå på sengen og lyttede, og en gang imellem logrede hun, når et rim var særlig godt. Og da far kaldte til aftensmad, gik de ud i køkkenet, stillede sig foran buret, tog en dyb indånding og sang.
 
 <sang jul06_sang>
 
 <short pause>
+
+<billede jul06_e>
 
 Far stod helt stille med grydeskeen i hånden.
 
@@ -80,7 +92,9 @@ Far stod helt stille med grydeskeen i hånden.
 
 Så sang de den igen. Og denne gang sang far med. Han sang falsk, selvfølgelig. Han ramte noget, der lå lige ved siden af tonerne. Men ordene var rigtige. Hvert eneste ord.
 
-Og da han nåede til sidste linje, gik han hen til buret, pegede på det brune marsvin med pletterne og sagde: »Knud.« Og så pegede han på det lyse og sagde: »Martin.«
+Og da han nåede til sidste linje, gik han hen til buret, pegede på det mørke marsvin, der stod og gnaskede gulerod, og sagde: »Knud.« Og så pegede han på det andet, det med den hvide næse, og sagde: »Martin.«
+
+<billede jul06_f>
 
 Inde i buret blev der helt stille. Og så gjorde Knud og Martin noget, som pigerne aldrig havde set før. De hoppede. Lige op i luften, med alle fire ben på én gang, og vendte sig rundt i luften som små, glade popcorn.
 
@@ -91,6 +105,8 @@ Inde i buret blev der helt stille. Og så gjorde Knud og Martin noget, som piger
 Far kiggede på dem. Så kiggede han på pigerne, og hans øjne blev lidt blanke.
 
 »Har I lavet en sang,« sagde han stille, »bare for at jeg kunne huske det?«
+
+<billede jul06_g>
 
 Pigerne nikkede. Og så fik de et kram, der var så stort, at grydeskeen tabte sovs på gulvet. Pippi tog sig af den.
 
@@ -104,6 +120,8 @@ Så slukkede han lyset og gik ud. Pigerne hørte ham gå forbi buret i stuen.
 
 »Uiiik!«
 
+<billede jul06_h>
+
 Vera trak dynen op over hovedet og grinede så meget, at sengen rystede. Esther grinede med.
 
 »Det tæller alligevel,« hviskede Vera. »Han kunne huske det. I en hel sang.«
@@ -112,8 +130,12 @@ Vera trak dynen op over hovedet og grinede så meget, at sengen rystede. Esther 
 
 Og det gjorde det. For da de listede ud til trappeskabet, ringede klokken. Ding. Og et femte lys blussede op på ønsketavlen.
 
+<lyd oenske>
+
 »Et lille, rigtigt ønske,« sagde Noller og nikkede tilfreds. »De er de bedste.«
 
 Men da pigerne gik i seng igen, hørte de ham. Gennem gulvet, gennem trappen, helt svagt. Noller fløjtede den gamle melodi igen, den der gik op og ned som en gynge. Og nede fra stueetagen, fra bedstemor Karens lejlighed, var der nogen, der nynnede med på præcis den samme melodi.
+
+<billede jul_tavle_05>
 
 Under trappen brændte fem lys på Nollers ønsketavle. Der var nitten tilbage.

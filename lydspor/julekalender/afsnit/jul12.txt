@@ -10,11 +10,15 @@ Sidst fik katten Sofus lov til at sidde på Ediths skød på plejehjemmet, og ti
 
 »Vi skal ikke fange nogen,« sagde Noller. »Man fanger ikke en observatør fra Hovedpostkontoret. Man rydder op og lader, som om man altid har haft ryddet op.«
 
+<billede jul12_b>
+
 Så det gjorde de. Pigerne hjalp Noller med at sortere alle brevene i bunker efter gade og husnummer. De fejede gulvet med en tandbørste. De lappede postsækken med rigtig tråd i stedet for tape. Og de stillede Nollers fire stearinlys på række, så de stod helt lige.
 
 Der var bare ét problem. Der var støv. Overalt. Trappeskabet var fyldt med støv, der havde ligget der i trehundrede år.
 
 »Vi kunne støvsuge,« sagde Vera og kiggede på støvsugeren, der stod lige ved siden af den lille røde dør.
+
+<billede jul12_c>
 
 Noller blev hvid som sne i ansigtet. Han tog sig til hjertet og satte sig ned.
 
@@ -25,6 +29,8 @@ Pigerne lovede at lade støvsugeren være.
 <short pause>
 
 Men så kom far.
+
+<billede jul12_d>
 
 Han kom gående ned ad trappen med et stort smil og et forklæde på. »Juleskuret!« sagde han. »Nu skal der gøres rent i hele huset, før gæsterne kommer. Og vi starter med trappeskabet. Der har ikke været støvsuget derinde, siden vi flyttede ind.«
 
@@ -40,6 +46,8 @@ Far stoppede. Ingen havde nogensinde bedt ham om at synge. Aldrig. Ikke én gang
 
 »Virkelig,« sagde Esther og trak ham med ind i stuen. »Hele den. Alle versene. Højt.«
 
+<billede jul12_e>
+
 Så far sang. Han sang »Højt fra træets grønne top« med alle versene, og så sang han »Søren Banjomus«, og så sang han en, han selv havde fundet på, om en snemand, der blev forelsket i en gulerod. Han sang så falsk, at Knud og Martin gemte sig i deres hus. Men han var meget glad. Og da han var færdig, havde han helt glemt støvsugeren.
 
 »Godt med lidt sang,« sagde han tilfreds. »Ikke, Pip og Pop?«
@@ -49,6 +57,8 @@ Så far sang. Han sang »Højt fra træets grønne top« med alle versene, og s�
 <short pause>
 
 Imens var Pippi gået sin egen vej. Hun havde fået færten af noget ude i haven, og nu stod hun foran det lille redskabsskur og knurrede.
+
+<billede jul12>
 
 Pigerne gik ud til hende. Inde i skuret var det mørkt og koldt, og det lugtede af jord og gamle blomsterpotter. Og helt oppe på hylden, bag en dåse med frø, sad der en nisse.
 
@@ -66,17 +76,23 @@ Og så nøs han. Et lillebitte, piv-agtigt nys.
 
 Han hed Pertentlig. Han var observatør, første klasse, fra Hovedpostkontoret langt mod nord. Han havde sovet i skuret i tre nætter i en blomsterpotte. Det havde ikke været rart.
 
+<billede jul12_f>
+
 »På Hovedpostkontoret sover vi i skuffer,« forklarede han, mens pigerne bar ham ind i huset, pakket ind i en vante. »Hver nisse har sin egen skuffe. Med nummer på. Det er meget praktisk.« Han kiggede rundt i den lune stue, på juletræet og lysene og marsvinene, der var kommet frem igen. »Jeg har aldrig været i et rigtigt hjem før.«
 
 Vera og Esther kiggede på hinanden. Og så tænkte de det samme.
 
 <short pause>
 
+<billede jul12_g>
+
 Pigerne havde et dukkehus. Det stod på Veras værelse og var næsten aldrig i brug længere, men det havde en lille seng med blomstret dyne og en lille lænestol og en pejs, der var malet på væggen. De lagde en sok i sengen som sovepose. De stillede en fingerbøl med varm kakao på bordet. Og de tændte et lille batteri-stearinlys.
 
 Pertentlig stod i døren til dukkehuset og sagde ingenting i lang tid.
 
 Så rømmede han sig og tog sin skriveblok frem. Han skrev noget. Det tog lang tid. Så rev han siden af og gav den til Vera.
+
+<lyd papir>
 
 Observation nummer to. Kontoret er ryddet. Næsten. Hjælperne er venlige. Det er acceptabelt.
 
@@ -90,9 +106,13 @@ Men inden han lagde sig til at sove, sagde Pertentlig noget, som fik pigerne til
 
 »I de gamle protokoller på Hovedpostkontoret,« sagde han, »står der, at der engang forsvandt et ønske fra nisseposten under trappen. I 1966. Et ønske med segl af guld. Det blev aldrig afleveret.« Han trak soksoveposen op til hagen. »Et ikke-afleveret ønske er den største skam for en postnisse. Overpostnisse Gnavpot har det med på sin liste. Hvis det ikke bliver afleveret inden juleaften, kan Noller lige så godt pakke sin kuffert.«
 
+<billede jul12_h>
+
 Og så faldt han i søvn. Han snorkede. Det lød som en lille sav.
 
 <short pause>
+
+<lyd oenske>
 
 Den nat ringede klokken under trappen, og det ellevte lys blussede op på ønsketavlen. For i bunden af Pertentligs lomme lå der et lille, krøllet ønske, som han aldrig havde turdet sende. Der stod bare: At sove i et rigtigt hjem. Bare én nat.
 
@@ -101,5 +121,7 @@ Men pigerne kunne ikke sove. De lå i mørket og tænkte på guldbrevet i Noller
 »Esther,« hviskede Vera. »Tror du, det er bedstemor, der har skrevet guldbrevet?«
 
 Esther svarede ikke. Men hun tænkte præcis det samme.
+
+<billede jul_tavle_11>
 
 Under trappen brændte elleve lys på Nollers ønsketavle. Der var tretten tilbage.

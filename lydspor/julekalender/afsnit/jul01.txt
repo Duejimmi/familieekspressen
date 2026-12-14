@@ -2,6 +2,34 @@ Velkommen til Nollers hemmelige julepost. Første låge. Sedlen under trappen.
 
 <short pause>
 
+<billede jul01_b>
+
+Der var engang, og det er slet ikke så længe siden, som man skulle tro, et gammelt hus for enden af en stille vej. Om vinteren lå sneen tykt på taget, og når det blev mørkt, lyste vinduerne gult og varmt ud i aftenen, som om huset selv var glad for at være til.
+
+Midt i huset var der en gammel trætrappe. Den knirkede på det tredje trin, og det havde den gjort i hundrede år.
+
+<billede jul01_c>
+
+I huset boede en familie. Der var en mor og en far. Der var to søstre, der hed Vera og Esther. Der var en hund, der hed Pippi, og to marsvin, der hed Knud og Martin, selv om far aldrig nogensinde kunne huske det. Og nedenunder, i en lille lejlighed, der altid duftede af vaniljekranse, boede bedstemor Karen.
+
+<short pause>
+
+<billede jul01_d>
+
+Men der boede også en til i huset. En, som ingen havde set i mange, mange år.
+
+For når sneen falder om natten, og alle lamper er slukket, og hele huset sover, så kan man høre det, hvis man lytter rigtig godt efter. En lillebitte lyd, helt nede fra skabet under trappen. Skrabe, skrabe, skrabe. Som en lillebitte pen på et lillebitte stykke papir.
+
+<lyd pen>
+
+Og denne jul, netop denne jul, skulle han få brug for hjælp. Mere hjælp end nogensinde før.
+
+Så kryb godt ned under dynen. For nu begynder det.
+
+<short pause>
+
+<billede jul01_e>
+
 Det var den første december, og huset duftede af gran og appelsiner. Mor havde hængt en stjerne op i vinduet i køkkenet, og far havde fundet julemusikken frem. Det var desværre ikke det samme som, at far kunne synge julemusikken.
 
 »Højt fra træets grønne top,« sang far, mens han rørte i gryden. Han ramte ikke en eneste tone. Ikke én. Han ramte noget, der lå lige ved siden af tonerne, sådan cirka som når man prøver at gribe en bold med lukkede øjne.
@@ -24,7 +52,11 @@ Inde i buret stod de to marsvin og så meget fornærmede ud.
 
 Det var Pippi, der opdagede det først.
 
+<billede jul01_f>
+
 Efter aftensmaden gik hun hen til trappen, den gamle trætrappe midt i huset, og satte sig foran det lille skab nedenunder. Hun snusede ved dørsprækken. Så snusede hun igen. Så lagde hun hovedet på skrå og gav et lille piv. Ikke et sultent piv. Et nysgerrigt piv.
+
+<lyd hund>
 
 »Hvad er der, Pippi?« hviskede Vera.
 
@@ -32,11 +64,15 @@ Pippi logrede og kradsede forsigtigt på skabsdøren.
 
 Inde i trappeskabet boede der ikke andet end støvsugeren, et par gummistøvler, en kasse med julepynt og en paraply, der var gået i stykker for tre år siden. Det vidste alle. Men Pippi blev ved med at snuse, og så hørte de det.
 
+<lyd klokke>
+
 Ding.
 
 En lille, lillebitte klokkelyd. Som når en teske rører ved et glas.
 
 Vera og Esther så på hinanden. Så åbnede de skabet.
+
+<billede jul01>
 
 Der lugtede af støv og gummi og noget andet. Noget, der mindede om risengrød. Esther trak støvsugeren til side, og så, helt nede ved gulvet, i hjørnet, hvor trappen var allerlavest, så de den.
 
@@ -51,6 +87,8 @@ Den var ikke større end en bog. Den var malet rød, og den havde et rundt messi
 »Jo, den har,« hviskede Vera. »Vi har bare aldrig kigget ordentligt efter.«
 
 Lige da gled der noget ud under den lille dør. Et stykke papir. Det var foldet to gange, og bogstaverne på det var så små, at de lignede myrer, der var faldet i blæk. Og de hældede allesammen bagud, som om de var bange for at vælte frem.
+
+<lyd papir>
 
 Vera holdt det helt tæt op til lampen og læste langsomt højt:
 
@@ -72,6 +110,10 @@ De ventede.
 
 Bag den røde dør lød der rumsteren. Noget faldt på gulvet. Nogen sagde »av, av, pyt med pjat«, og så gik døren langsomt op på klem.
 
+<lyd doer>
+
+<billede jul01_g>
+
 Først kom der en næse. En rund, rød næse. Så en hue, en grå uldhue, der var blevet stoppet så mange gange, at den mest bestod af lapper. Og så resten af ham. Han var ikke højere end en mælkekarton, og han havde et skæg, der var så langt, at han havde stoppet enden ned i bukselommen. Han havde blæk på fingrene og en kuglepen bag øret.
 
 »God aften,« sagde han og rettede sig op. »Postnisse Noller. Hvad kan jeg hjælpe med?«
@@ -84,6 +126,8 @@ Noller blev rød. Først på næsen, og så bredte det sig ud over kinderne og o
 
 Og så nøs han.
 
+<billede jul01_h>
+
 »Atju!«
 
 Det var et meget stort nys til så lille en nisse. Hans hue fløj næsten af.
@@ -93,6 +137,8 @@ Det var et meget stort nys til så lille en nisse. Hans hue fløj næsten af.
 »Nej,« sagde Noller surt. »Jeg nyser, når jeg lyver. Det har jeg altid gjort. Det er meget upraktisk.«
 
 <short pause>
+
+<billede jul01_i>
 
 Så viste han dem det. Han åbnede den lille dør helt, og pigerne lagde sig på maven og kiggede ind.
 
@@ -116,6 +162,8 @@ Noller tænkte over det. Han tænkte så længe, at Pippi gabte.
 
 <short pause>
 
+<billede jul01_j>
+
 Fra en af sækkene trak han en lille, krøllet seddel. Den var skrevet med blyant og med store, vaklende bogstaver.
 
 »Ønske nummer et,« sagde Noller højtideligt. »Det blæste ud af en drengs jakkelomme i november og landede i min postsæk. Hør her.«
@@ -129,6 +177,8 @@ Noller vendte sedlen om. På bagsiden var der tegnet et lille hus. Et gult hus m
 »Det er alt, hvad vi ved,« sagde han.
 
 Ude i køkkenet begyndte far at synge igen. »Et barn er født i Betlehem,« sang han, og et sted inde i buret sagde Knud og Martin »uiiik«, på en måde, der lød lidt som: Hjælp.
+
+<billede jul01_k>
 
 Pigerne lukkede den lille røde dør så stille, de kunne. Den nat drømte Vera om gule huse. Og Esther drømte om en gammel mand, der sad alene ved et stort bord.
 

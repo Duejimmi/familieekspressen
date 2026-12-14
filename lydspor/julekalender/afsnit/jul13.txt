@@ -6,7 +6,11 @@ Sidst fandt pigerne Gnavpots spion, observatøren Pertentlig, der frøs i redska
 
 <short pause>
 
+<billede jul13_b>
+
 Det var Vera, der opdagede det.
+
+<lyd trin>
 
 Hun kom ned ad trappen om morgenen, og på det tredje trin, det der altid knirkede, lå der en pølse. En halv, kold, ristet pølse. Den lå helt stille midt på trinnet, som om nogen havde lagt den der med vilje.
 
@@ -24,6 +28,8 @@ Hele familien ledte. Mor ledte i haven. Far ledte i kælderen og på loftet og b
 
 Ude i sneen ved havelågen var der poteaftryk. De gik ud på vejen og forsvandt i sporene fra bilerne.
 
+<billede jul13_c>
+
 Vera satte sig på trappen ved siden af pølsen. Hun havde en stor klump i halsen.
 
 »Hun ville aldrig gå fra en pølse,« sagde hun. »Aldrig. Ikke frivilligt.«
@@ -36,6 +42,8 @@ Esther satte sig ved siden af hende. Hun kiggede længe på pølsen. Og så sagd
 
 Om eftermiddagen var det allerede mørkt. Og når det er mørkt, kan en nisse gå udenfor.
 
+<billede jul13_d>
+
 Noller sad i Esthers hætte med sin hue trukket godt ned over ørerne. Pertentlig sad i Veras hætte med sin kikkert og sin skriveblok. Han var kommet med, fordi han skulle observere alt. Men han var også kommet med, sagde han, fordi Pippi havde varmet ham, da han sov i dukkehuset. Hun havde lagt sig foran det hele natten.
 
 »Hvordan finder vi en sporhund,« spurgte Esther, »når det er sporhunden, der er væk?«
@@ -47,6 +55,8 @@ Pigerne kiggede på hinanden. Det var ikke svært.
 »Pølsevognen,« sagde de på samme tid.
 
 <short pause>
+
+<billede jul13>
 
 Pølsevognen stod på sin plads på torvet med de små lamper tændt og røg, der steg op fra risten. Og på bænken ved siden af den sad pølsemanden. Han hed Kurt, det stod på et lille skilt på hans forklæde. Han sad med hænderne foldet og kiggede ned i sneen. Og med hovedet på hans knæ, med sin røde nissehue på skrå, sad Pippi.
 
@@ -74,6 +84,8 @@ Pigerne kiggede på Pippi. Pippi kiggede tilbage med sine kloge, brune øjne. Hu
 
 Pigerne lavede en plan på fem minutter. Vera ringede til mor. Mor ringede til far. Far ringede til Fru Hansen. Fru Hansen ringede til Holger. Og bedstemor Karen fandt den blå dåse frem og fyldte den med vaniljekranse.
 
+<billede jul13_e>
+
 En halv time senere var der fyldt på torvet.
 
 Der var Fru Hansen med en termokande gløgg. Der var Holger med sit barnebarn Malte, der var kommet tidligt på besøg. Der var lille Vilfred i sin rævevante. Der var Sara med dukken Rosa, der vinkede. Der var bageren med en bakke kanelsnegle, der sjovt nok var helt perfekte. Og der var Bent, buschaufføren, som var kørt en ekstra runde forbi, bare for at dytte.
@@ -85,6 +97,8 @@ Og allesammen gik de hen til Kurt, én for én, og sagde det.
 Og de mente det.
 
 <short pause>
+
+<billede jul13_f>
 
 Kurt sad på bænken med en kop gløgg i den ene hånd og en vaniljekrans i den anden, og hans overskæg var vådt af tårer. Holger satte sig ved siden af ham.
 
@@ -98,14 +112,22 @@ Malte nikkede ivrigt. Pippi logrede. Og Pertentlig, der sad i Veras hætte, skre
 
 <short pause>
 
+<lyd oenske>
+
+<billede jul13_g>
+
 Hjemme ringede klokken under trappen. Det tolvte lys blussede op på ønsketavlen, og Pippi fik en hel pølse. Far gav hende den. Han krammede hende i lang tid og sagde, at hun aldrig måtte løbe væk igen. Så krammede han marsvinene. »Godnat, Bøf. Godnat, Bolle.«
 
 »Uiiik!«
+
+<billede jul13_h>
 
 Men da Noller kom ind på sit kontor, stod han stille i døren.
 
 Låsen på den øverste skuffe var ridset. Dybe, skrå ridser, som efter et næb. Skuffen var stadig låst. Guldbrevet lå der stadig. Men på gulvet foran den lå en lang, sort fjer, der skinnede grønt og blåt i lyset.
 
 Glimmer havde været der.
+
+<billede jul_tavle_12>
 
 Under trappen brændte tolv lys på Nollers ønsketavle. Der var tolv tilbage.

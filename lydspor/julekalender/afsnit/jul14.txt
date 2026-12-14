@@ -6,6 +6,8 @@ Sidst løb Pippi hjemmefra for at hjælpe pølsemanden Kurt. Hele byen kom og sa
 
 <short pause>
 
+<billede jul14_b>
+
 Noller havde flyttet guldbrevet. Han ville ikke sige hvorhen. »Et sted, hvor ingen skade kan komme,« sagde han bare, og så klappede han sig på maven. Pigerne tænkte, at den nok lå inden i hans vest. Han gik i hvert fald lidt stift.
 
 Han var stille den dag. Han sorterede post uden at fløjte. Han spiste kun halvdelen af sin risengrød. Og da han rakte dem dagens ønske, rystede hans fingre så meget, at sedlen faldt på gulvet.
@@ -20,6 +22,8 @@ Vera kiggede op. »K,« sagde hun.
 
 <short pause>
 
+<billede jul14_c>
+
 Esther lagde sedlen ved siden af den skrift, de havde set på guldbrevet. Til julemanden. De samme skrå bogstaver. Den samme lille krølle på J'et. Bare med tres år imellem.
 
 »Noller,« sagde hun. »Det er samme skrift.«
@@ -29,6 +33,8 @@ Noller sagde ingenting. Han tog sin hue af og holdt den i hænderne. Den grå hu
 »Gå ned til hende,« sagde han endelig. »Det er jeres ønske at bringe frem. Ikke mit.«
 
 <short pause>
+
+<billede jul14_d>
 
 Bedstemor Karen var ved at bage brunkager, da de kom. Køkkenet var varmt og duftede af sirup og kanel og nelliker, og der var mel på hendes briller.
 
@@ -46,6 +52,8 @@ Bedstemor tørrede hænderne i forklædet. Hun kiggede på dem længe, med det b
 
 <short pause>
 
+<billede jul14>
+
 Hun åbnede den nederste skuffe. Den lille røde hue lå der stadig. Og under den lå fotografiet. Bedstemor tog det op og lagde det på bordet foran dem. Med billedet opad, denne gang.
 
 Det var sort og hvidt, med en hvid, takket kant. Billedet viste en trappe. En gammel trætrappe med en gelænderknop, der var udskåret som et agern. Pigerne kendte den knop. De gik forbi den hver eneste dag. Den sad nederst på deres egen trappe.
@@ -55,6 +63,8 @@ På det tredje trin sad en lille pige. Hun havde lange fletninger og en strikket
 En hue. En lillebitte, grå hue. Med en lap på toppen.
 
 »Det er mig,« sagde bedstemor Karen. »Jul 1966. Jeg boede her i huset, da jeg var lille. Det er derfor, jeg flyttede tilbage, da jeg blev gammel. Jeg ville gerne bo i nærheden af den trappe.«
+
+<billede jul14_e>
 
 Pigerne kiggede på den lille grå hue på billedet. Ingen af dem sagde noget. Bedstemor Karen sagde heller ikke noget. Men hun lagde sin finger på den lille hue på billedet, ganske forsigtigt, ligesom Noller havde gjort med lappen på sin.
 
@@ -76,6 +86,8 @@ Bedstemor Karen åbnede øjnene. »Hvor har I det fra?«
 
 Pigerne svarede ikke. Bedstemor kiggede på dem. Og så nikkede hun langsomt, som om hun forstod mere, end hun ville sige.
 
+<billede jul14_f>
+
 »Han lærte mig det,« sagde hun. »Den lille under trappen. Han sagde, at smørøjet var det bedste sted i hele skålen.« Hun tog brillerne af og pudsede dem i forklædet, selv om de ikke var beskidte. »Har han det godt?«
 
 Pigerne nikkede.
@@ -88,9 +100,11 @@ Men bedstemor Karen havde rejst sig og var gået hen til ovnen. »Brunkagerne,«
 
 <short pause>
 
-Oppe i stuen sang far for marsvinene. »Knud har brune pletter …« Han stoppede. »Godnat, Tip. Godnat, Tap.«
+Oppe i stuen sang far for marsvinene. »Knud, han gnasker gulerod …« Han stoppede. »Godnat, Tip. Godnat, Tap.«
 
 »Uiiik!«
+
+<billede jul14_g>
 
 Men pigerne gik ikke ind i stuen. For på det tredje trin, det der altid knirkede, sad Noller. Han sad helt stille med sin grå hue i hænderne, præcis der, hvor den lille hue sad på fotografiet. Han måtte have siddet der hele tiden og lyttet til sangen gennem gulvet.
 
@@ -98,8 +112,14 @@ Han kiggede ikke op, da de kom. Men han sagde noget. Så stille, at det næsten 
 
 »Hun hed Karen. Hun var otte år. Og hun var min allerbedste hjælper.«
 
+<billede jul14_h>
+
 Så rejste han sig og gik ind gennem den lille røde dør. Og et øjeblik efter ringede klokken. Ding. Det trettende lys blussede op.
 
+<lyd oenske>
+
 Han nøs ikke. Ikke én eneste gang.
+
+<billede jul_tavle_13>
 
 Under trappen brændte tretten lys på Nollers ønsketavle. Der var elleve tilbage.

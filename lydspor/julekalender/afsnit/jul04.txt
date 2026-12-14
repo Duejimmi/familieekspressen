@@ -16,7 +16,13 @@ Esther listede ind til Vera og ruskede hende i skulderen.
 
 Så var Vera vågen.
 
+<billede jul04_b>
+
 De tog flyverdragterne på oven på nattøjet og gummistøvler uden strømper, og de listede ned ad trappen så stille, at ikke engang det tredje trin knirkede. Det tredje trin knirkede ellers altid. Pippi løftede hovedet fra sin kurv, kiggede på dem og fulgte efter, som om det var den mest naturlige ting i verden at gå tur klokken tre om natten.
+
+<lyd sne>
+
+<billede jul04>
 
 Ude i haven var der helt stille. Månen hang over hustagene, og sneen glitrede, som om nogen havde drysset sukker ud over det hele. Og overalt, på plænen, i hækken, oppe i rosenbuskene, lå der breve. Små, hvide, foldede breve med bittesmå bogstaver, der hældede bagud.
 
@@ -26,6 +32,8 @@ Ude i haven var der helt stille. Månen hang over hustagene, og sneen glitrede, 
 
 De samlede, alt hvad de kunne. Esther holdt lommelygten, og Vera puttede brevene ned i hætten på sin flyverdragt, indtil den var så fuld, at hun lignede en pukkelhval. Pippi fandt dem, der var gemt dybt i sneen. Hun stak næsen ned, nøs, og så kom der et brev op.
 
+<billede jul04_c>
+
 »Se,« sagde Esther og lyste ned i sneen.
 
 Der var spor. Ikke menneskespor, og ikke hundespor. Store fuglespor med tre lange tæer foran og én bagved. De gik i ring rundt om æbletræet, som om nogen havde danset der. Og ved siden af sporene lå en fjer. Den var sort, men når lyset ramte den, skinnede den grøn og blå, som olie på en vandpyt.
@@ -33,6 +41,8 @@ Der var spor. Ikke menneskespor, og ikke hundespor. Store fuglespor med tre lang
 Vera tog fjeren op. »Fuglen fra i går,« sagde hun. »Den, der sad i æbletræet og kiggede ind.«
 
 <short pause>
+
+<billede jul04_d>
 
 Inde i trappeskabet stod den røde dør på vid gab. Noller sad på gulvet midt i sit kontor og så ud, som om han ikke havde sovet i hundrede år. Huen sad skævt. Skægget var viklet ind i sig selv.
 
@@ -46,6 +56,8 @@ Noller kiggede på bunken. Så kiggede han på pigerne. Så gjorde han noget, ha
 
 <short pause>
 
+<lyd papir>
+
 Så talte han brevene. Han talte dem to gange og så en tredje gang, og for hver gang blev hans pande mere rynket.
 
 »Der mangler nogen,« sagde han. »De fine. Dem med glanspapir og guldkant og glimmerstjerner. Dem, der skinner.«
@@ -55,6 +67,8 @@ Vera rakte ham fjeren. Noller holdt den op mod lyset og blev helt bleg under sk�
 »En skade,« hviskede han. »Selvfølgelig. Skader samler på alt, der skinner. Og der er kun én skade i den her by, der er fræk nok til at stjæle fra en nissepost.« Han lagde fjeren fra sig, som om den var giftig. »Frøken Glimmer.«
 
 <short pause>
+
+<billede jul04_e>
 
 Næste morgen var far den første i køkkenet. Han stod og så ud ad vinduet med en kop kaffe.
 
@@ -84,6 +98,8 @@ Det er ikke nemt at ringe på hos en, man ikke kender. Selv når dørmåtten sig
 
 <short pause>
 
+<billede jul04_f>
+
 De stod på trappen længe. Vera løftede fingeren mod dørklokken og tog den ned igen. Esther løftede sin og tog den ned igen. Pippi satte sig ned og sukkede.
 
 »Hvad nu, hvis hun synes, vi er mærkelige?« hviskede Vera.
@@ -104,9 +120,13 @@ Det var ikke helt sandt. Men det var ikke helt løgn heller.
 
 Julestjernen var stor og rød og lavet af papir med små huller, så lyset kunne skinne igennem. Den lå i en gammel skotøjsæske med silkepapir omkring.
 
+<billede jul04_g>
+
 Pigerne kunne ikke selv nå op. Så de løb hjem efter far. Far elskede at hjælpe. Han kom med en stige, en skruetrækker og tre forskellige slags tape, og han gik selvfølgelig op ad stigen og sang »Højt fra træets grønne top«, helt forkert, mens Vera holdt stigen og Esther dirigerede.
 
 »Lidt til venstre. Nej, den anden venstre. Nu! Stop!«
+
+<billede jul04_h>
 
 Og så tændte Fru Hansen for kontakten.
 
@@ -120,6 +140,8 @@ Så gav hun dem hver en æbleskive med flormelis. Og far fik tre.
 
 Den aften ringede klokken under trappen. Ding. Og et tredje lys blussede op på ønsketavlen.
 
+<lyd oenske>
+
 Men Noller jublede ikke. Han sad ved sit lille skrivebord og stirrede på skadefjeren.
 
 »Hvad tænker du på?« spurgte Vera.
@@ -130,8 +152,14 @@ Men Noller jublede ikke. Han sad ved sit lille skrivebord og stirrede på skadef
 
 Den nat kunne Esther ikke sove. Hun gik hen til vinduet og kiggede ud på haven, hvor sporene stadig gik i ring rundt om æbletræet.
 
+<billede jul04_i>
+
 Og så så hun det.
 
 Helt inde ved stammen, halvt begravet i sneen, lå der noget, som de ikke havde set i mørket. Et brev. Men ikke et af Nollers små hvide breve. Det var gammelt og gult som et efterårsblad. Og midt på det sad et segl. Et rundt segl af guld, der glimtede i måneskinnet.
+
+<lyd glimmer>
+
+<billede jul_tavle_03>
 
 Under trappen brændte tre lys på Nollers ønsketavle. Der var enogtyve tilbage.

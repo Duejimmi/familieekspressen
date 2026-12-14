@@ -8,9 +8,15 @@
    "og sneen falder stille, og alting falder til ro."
   ],
   "file": "jul02_sang.mp3",
-  "start": 0.0,
+  "start": 3.0,
   "end": null,
-  "fadein": 0.05
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul02_sang",
+   "jul02_sang_b",
+   "jul02_sang_c"
+  ]
  },
  "jul03_sang": {
   "title": "Pippi i nissetjeneste",
@@ -21,22 +27,34 @@
    "Pippi, Pippi, sporhund, hun finder altid vej!"
   ],
   "file": "jul03_sang.mp3",
-  "start": 32.0,
+  "start": 4.5,
   "end": null,
-  "fadein": 1.2
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul03_sang",
+   "jul03_sang_b",
+   "jul03_sang_c"
+  ]
  },
  "jul06_sang": {
   "title": "Knud og Martin-sangen",
   "lyrics": [
-   "Knud har brune pletter, og han spiser hele dagen,",
-   "Martin er den lyse med en lille, rund mave.",
+   "Knud, han gnasker gulerod, han gnasker hele dagen,",
+   "Martin elsker agurk og har en lille, rund mave.",
    "Uiiik, siger Knud, og uiiik, siger Martin,",
    "Knud og Martin, Knud og Martin – det glemmer far aldrig!"
   ],
   "file": "jul06_sang.mp3",
-  "start": 0.0,
-  "end": 34.5,
-  "fadein": 0.05
+  "start": 3.5,
+  "end": 39.3,
+  "fadein": 1.0,
+  "fadeout": 1.8,
+  "pics": [
+   "jul06_sang",
+   "jul06_sang_b",
+   "jul06_sang_c"
+  ]
  },
  "jul08_sang": {
   "title": "Alt, der skinner",
@@ -49,9 +67,15 @@
    "den fineste skade herfra til Afrika!"
   ],
   "file": "jul08_sang.mp3",
-  "start": 27.0,
-  "end": null,
-  "fadein": 1.5
+  "start": 9.0,
+  "end": 43.0,
+  "fadein": 1.0,
+  "fadeout": 1.2,
+  "pics": [
+   "jul08_sang",
+   "jul08_sang_b",
+   "jul08_sang_c"
+  ]
  },
  "jul14_sang": {
   "title": "Lille nisse under trappen",
@@ -64,8 +88,14 @@
    "jeg glemmer dig aldrig, aldrig nu."
   ],
   "file": "jul14_sang.mp3",
-  "start": 0.0,
+  "start": 5.5,
   "end": null,
-  "fadein": 0.05
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul14_sang",
+   "jul14_sang_b",
+   "jul14_sang_c"
+  ]
  }
 }

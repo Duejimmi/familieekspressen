@@ -195,43 +195,89 @@ JULWAV = Path(os.environ.get('LYDSPOR_JULWAV', HERE / 'julwav'))
 
 SANGE = json.loads((JULDIR / 'sange.json').read_text(encoding='utf-8')) if (JULDIR / 'sange.json').exists() else {}
 GAP, SONG_GAP = 1.0, 1.2
+LYDTID = json.loads((JULDIR / 'lyd-tider.json').read_text(encoding='utf-8')) if (JULDIR / 'lyd-tider.json').exists() else {}
+
+
+def pcm_len(f):
+    """Præcis afspillet længde (ffprobe på mp3 medregner encoder-polstring)."""
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(f), '-ac', '1', '-ar', '44100', '-f', 's16le', '-'],
+                         capture_output=True, check=True).stdout
+    return len(raw) / 2 / 44100
 
 
 def jul_episode(ep, title):
     """Sæt afsnittet sammen efter plan.json: oplæsningsbidder + evt. sangnumre i fuld kvalitet.
+    <lyd navn> i manuskriptet lægger en lydeffekt ind i pausen før det næste tekstafsnit.
     Returnerer node med tekst, afsnitsstarter og sang-tidspunkter (til stemningsbilleder)."""
-    d = JULWAV / ep
-    plan = json.loads((d / 'plan.json').read_text(encoding='utf-8'))
+    d = JULDIR.parent / 'musik' / 'effekter'
+    man = JULDIR / 'afsnit' / f'{ep}.txt'
+    mparas = [x.strip() for x in man.read_text(encoding='utf-8').split('\n\n')] if man.exists() else []
+    lyde, pend = [], []  # [(tekstafsnit, [effekter])] i rækkefølge
+    for p in mparas:
+        m = re.fullmatch(r'<lyd ([\w-]+)>', p)
+        if m: pend.append(m.group(1)); continue
+        if re.fullmatch(r'<billede [\w-]+>', p) or p == '<short pause>' or p.startswith('<sang'): continue
+        if pend: lyde.append((p, pend)); pend = []
+    if os.environ.get('LYDSPOR_UDEN_EFFEKTER'): lyde = []  # nødbremse: byg uden lydeffekter
+    li = 0
+    sfx_dur = {}
+    d_ep = JULWAV / ep
+    plan = json.loads((d_ep / 'plan.json').read_text(encoding='utf-8'))
     has_song = any('sang' in x for x in plan)
-    sr, ch = (44100, 2) if has_song else (24000, 1)
+    sr, ch = (44100, 2) if has_song else (44100, 1)
     pieces, shown, starts, songs, t = [], [], [], [], 0.0
     weight = lambda p: 18 if p == '<short pause>' else len(p) + 12
+    PRE, POST = 0.25, 0.35
     for k, item in enumerate(plan):
         last = k == len(plan) - 1
         if 'wav' in item:
-            w = d / item['wav']; L = duration(w); sil = silences(w)
-            paras = paragraphs((d / item['wav']).with_suffix('.txt').read_text(encoding='utf-8'))
+            w = d_ep / item['wav']; L = duration(w); sil = silences(w)
+            paras = paragraphs(w.with_suffix('.txt').read_text(encoding='utf-8'))
             bw = sum(weight(p) for p in paras); acc = 0
+            cuts, shift, sha = [], 0.0, None  # (klip-tidspunkt i bidden, effekter)
             for p in paras:
                 if p != '<short pause>':
                     g = L * acc / bw
                     tt = 0.0 if acc == 0 else (snap(g, sil, 2.5) or g)
-                    st = t + tt
+                    j = next((j for j in range(li, len(lyde)) if lyde[j][0] == p), None)
+                    if j is not None:  # effekter uden match (ny tekst, ikke indtalt endnu) springes over
+                        for x in lyde[li:j]: print('  ! lyd ikke placeret', ep, x[1], x[0][:40])
+                        names = lyde[j][1]; li = j + 1
+                        # kun klip, som align_lyd.py har bekræftet med ordgenkendelse (aldrig gæt)
+                        sha = sha or hashlib.sha1(w.read_bytes()).hexdigest()[:16]
+                        at = LYDTID.get(ep, {}).get(f'{sha}|{p[:60]}') or {}
+                        if not at.get('ok'): print('  ! lyd ikke bekræftet, springes over', ep, names, p[:40])
+                        else:
+                            cut = at['cut']; tt = at['speech'] if acc else 0.0
+                            for nm in names:
+                                if nm not in sfx_dur: sfx_dur[nm] = pcm_len(d / f'{nm}.mp3')
+                            cuts.append((cut, names)); shift += sum(PRE + sfx_dur[nm] + POST for nm in names)
+                    st = t + tt + shift
                     if starts and st <= starts[-1] + 0.3: st = starts[-1] + 0.3
                     shown.append(p); starts.append(round(st, 3))
                 acc += weight(p)
             nxt_song = not last and 'sang' in plan[k + 1]
             gap = 0 if last else (SONG_GAP if nxt_song else GAP)
-            pieces.append((['-i', str(w)], f'apad=pad_dur={gap}' if gap else 'anull')); t += L + gap
+            a, ins = 0.0, 0.0
+            for cut, names in cuts:
+                D = sum(PRE + sfx_dur[nm] + POST for nm in names)
+                print(f'  lyd {ep} {"+".join(names)} {t + cut + ins:.3f} {D:.3f}'); ins += D
+                if cut - a > 0.01: pieces.append((['-ss', f'{a:.3f}', '-t', f'{cut - a:.3f}', '-i', str(w)], 'anull'))
+                for nm in names:
+                    pieces.append((['-i', str(d / f'{nm}.mp3')], f'adelay={int(PRE * 1000)}:all=1,apad=pad_dur={POST}'))
+                a = cut
+            pieces.append((['-ss', f'{a:.3f}', '-i', str(w)], f'apad=pad_dur={gap}' if gap else 'anull'))
+            t += L + gap + shift
         else:
             sg = SANGE[item['sang']]; src = JULDIR.parent / 'musik' / 'sange' / sg['file']
             a0 = sg.get('start') or 0.0; a1 = sg.get('end') or duration(src); L = a1 - a0
-            fi = sg.get('fadein', 0.05)
+            fi = sg.get('fadein', 0.05); fo = sg.get('fadeout', 0.6)
             pieces.append((['-ss', f'{a0:.2f}', '-t', f'{L:.2f}', '-i', str(src)],
-                           f'afade=t=in:d={fi},afade=t=out:st={L - 0.6:.2f}:d=0.6' + (f',apad=pad_dur={SONG_GAP}' if not last else '')))
-            pic = JULDIR / 'billeder' / f"{item['sang']}.webp"
+                           f'afade=t=in:d={fi},afade=t=out:st={L - fo:.2f}:d={fo}' + (f',apad=pad_dur={SONG_GAP}' if not last else '')))
+            files = [JULDIR / 'billeder' / f'{x}.webp' for x in sg.get('pics') or [item['sang']]]
+            pics = [uri(f.read_bytes(), 'image/webp') for f in files if f.exists()]
             songs.append({'start': round(t, 3), 'end': round(t + L, 3), 'title': sg['title'],
-                          'pic': uri(pic.read_bytes(), 'image/webp') if pic.exists() else ''})
+                          'pic': pics[0] if pics else '', 'pics': pics})
             shown.append('♪ ' + sg['title'] + ' ♪\n' + '\n'.join(sg['lyrics'])); starts.append(round(t, 3))
             t += L + (0 if last else SONG_GAP)
     args, chain = [], ''
@@ -241,11 +287,28 @@ def jul_episode(ep, title):
     chain += ''.join(f'[p{k}]' for k in range(len(pieces))) + f'concat=n={len(pieces)}:v=0:a=1[o]'
     out = TMP / 'jul.mp3'
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *args, '-filter_complex', chain, '-map', '[o]',
-                    '-ar', str(sr), '-ac', str(ch), '-b:a', '112k' if has_song else '48k', str(out)], check=True)
+                    '-ar', str(sr), '-ac', str(ch), '-b:a', '112k' if has_song else '80k', str(out)], check=True)
+    for x in lyde[li:]: print('  ! lyd ikke placeret', ep, x[1], x[0][:40])
     data = out.read_bytes(); dur = duration(out)
+    pics = []
+    if mparas:  # <billede navn> foran et tekstafsnit: billedet vises, når det afsnit læses
+        pend, k0 = [], 0
+        for p in mparas:
+            m = re.fullmatch(r'<billede ([\w-]+)>', p)
+            if m: pend.append(m.group(1)); continue
+            if re.fullmatch(r'<lyd [\w-]+>', p): continue
+            if not pend or p == '<short pause>' or p.startswith('<sang'): continue
+            hit = next((i for i in range(k0, len(shown)) if shown[i] == p), None)
+            if hit is not None:
+                for name in pend:
+                    f = JULDIR / 'billeder' / f'{name}.webp'
+                    if f.exists(): pics.append({'t': round(starts[hit], 2), 'src': uri(f.read_bytes(), 'image/webp')})
+                k0 = hit
+            pend = []
     n = {'title': title, 'text': shown, 'choices': [], 'audio': uri(data, 'audio/mpeg'), 'alt': title,
          'duration': round(dur, 3), 'starts': [min(x, dur - 0.1) for x in starts]}
     if songs: n['songs'] = songs
+    if pics: n['pics'] = pics
     return n
 
 
@@ -452,14 +515,43 @@ function door(d,next){
   return `<article class="tile door ${open?'soon':'locked'}">${img}<div class="tile-copy"><span class="tag">Låge ${d.day}</span>
     <span class="tile-title">${open?esc(d.title):'Åbner '+d.day+'. december'}</span><span class="meta"><span>${open?'Kommer snart':icon('clock',15)+'Låst'}</span></span></div></article>`;
 }
+// "I gang" først når der faktisk er lyttet lidt (bare at åbne en låge tæller ikke).
+const started=b=>{const h=b&&state.history[b.id];return !!h&&(h.ended||h.time>5);};
+// Seriesiden: alle låger, hvor langt man er nået, og start/fortsæt/forfra for hver.
+function drawSeries(){
+  header('serie');
+  const nextDoor=julDoors.find(d=>d.id&&julOpen(d.day)&&!complete(getBook(d.id)));
+  const nb=nextDoor&&getBook(nextDoor.id);
+  const rows=julDoors.map(d=>{
+    const b=d.id&&getBook(d.id), open=julOpen(d.day), done=b&&complete(b), go=b&&started(b)&&!done;
+    const h=b&&state.history[b.id], w=go?wholeTime(b,h):null;
+    const st=!open?`${icon('clock',15)}Åbner ${d.day}. december`:!b?'Kommer snart':done?`${icon('check',15)}Hørt`:go?`${icon('wave',15)}${seconds(w.left)} tilbage`:`${icon('clock',15)}Ca. ${b.min} min`;
+    const img=open&&d.art?`<img class="cover" src="${d.art}" alt="" draggable="false">`:`<span class="cover jul-ph" data-day="${d.day}"></span>`;
+    const acts=open&&b?`<button class="ep-play" data-act="${done?'fromstart':'open'}" data-id="${b.id}">${icon(done?'reset':'play',17)}${done?'Hør igen':go?'Fortsæt':'Start'}</button>`
+      +(go?`<button class="ep-restart" data-act="fromstart" data-id="${b.id}">${icon('reset',15)}Forfra</button>`:''):'';
+    return `<article class="ep${open&&b?'':' ep-off'}${d===nextDoor?' ep-next':''}">
+      <div class="ep-art">${img}<span class="ep-day">${d.day}</span></div>
+      <div class="ep-copy"><span class="ep-title">${open?esc(d.title):'Låge '+d.day}</span>${open?`<span class="ep-blurb">${esc(d.blurb)}</span>`:''}
+        <span class="ep-stat">${st}</span>${go?`<span class="ep-bar"><span style="width:${w.percent}%"></span></span>`:''}</div>
+      <div class="ep-acts">${acts}</div></article>`;
+  }).join('');
+  main.innerHTML=`<button class="subtle serie-back" data-act="home">${icon('back',17)}Historier</button>
+    <section class="jul-hero serie-hero">${julBanner?`<img class="cover" src="${julBanner}" alt="" draggable="false">`:''}<div class="jul-copy">
+      <div class="eyebrow">${icon('stars',18)}Julekalender · 24 låger</div><h1>Nollers hemmelige julepost</h1>
+      <p>${julLit()} af 24 lys tændt på Nollers ønsketavle</p>
+      ${nb?`<div class="jul-btns"><button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${started(nb)?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button></div>`:''}</div></section>
+    <section class="ep-list">${rows}</section>`;
+  paint(main);
+}
 function julRow(){
   if(!julDoors.length)return '';
   const nextDoor=julDoors.find(d=>d.id&&julOpen(d.day)&&!complete(getBook(d.id)));
   const nb=nextDoor&&getBook(nextDoor.id);
-  const head=julBanner?`<div class="jul-hero"><img class="cover" src="${julBanner}" alt="" draggable="false"><div class="jul-copy">
+  const head=julBanner?`<div class="jul-hero" data-act="serie" role="link" aria-label="Alle låger i julekalenderen"><img class="cover" src="${julBanner}" alt="" draggable="false"><div class="jul-copy">
       <div class="eyebrow">${icon('stars',18)}Julekalender</div><h2>Nollers hemmelige julepost</h2>
       <p>${julLit()} af 24 lys tændt på Nollers ønsketavle</p>
-      ${nb?`<button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${state.history[nb.id]?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button>`:''}</div></div>`
+      <div class="jul-btns">${nb?`<button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${started(nb)?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button>`:''}
+      <button class="jul-all" data-act="serie">${icon('book',18)}Alle låger</button></div></div></div>`
     :`<div class="section-head"><h2>${icon('stars',24)}Nollers hemmelige julepost</h2><span class="jul-sub">Julekalender · ${julLit()} af 24 lys tændt</span></div>`;
   return `<section class="shelf jul">${head}
     <div class="tiles row-scroll" id="julRow">${julDoors.map(d=>door(d,d===nextDoor)).join('')}</div></section>`;
@@ -475,17 +567,41 @@ function julEnd(){
   if(nx.id&&julOpen(nx.day))return badge+`<button class="answer" data-act="open" data-id="${nx.id}">${icon('play')}Næste låge: ${esc(nx.title)}${icon('arrow')}</button>`;
   return badge+`<div class="end-badge">${icon('clock')}Låge ${nx.day} ${julOpen(nx.day)?'kommer snart':'åbner '+nx.day+'. december'}</div>`;
 }
-// Sangnumre: stemningsbillede og sangtekst vises, mens koret synger.
-let songShown=null;
+// Sangnumre: stemningsbilleder (skifter undervejs) og sangtekst vises, mens koret synger.
+let songShown=null,songIdx=-1;
 function songView(t){
   const n=current&&node(), s=n?.songs?.find(x=>t>=x.start&&t<x.end)||null;
-  if(s===songShown)return; songShown=s;
   let el=document.getElementById('songpic');
   if(!el){el=document.createElement('div');el.id='songpic';el.onclick=()=>el.classList.remove('show');document.body.append(el);}
-  if(!s){el.classList.remove('show');return;}
-  const lyr=n.text[n.starts.findIndex(x=>Math.abs(x-s.start)<.01)]||'';
-  el.innerHTML=(s.pic?`<img src="${s.pic}" alt="">`:`<div class="note-ph">♪</div>`)+`<div class="lyr">${esc(lyr)}</div>`;
-  requestAnimationFrame(()=>el.classList.add('show'));
+  if(!s){if(songShown){songShown=null;songIdx=-1;el.classList.remove('show');}return;}
+  const pics=s.pics?.length?s.pics:(s.pic?[s.pic]:[]);
+  const idx=pics.length?Math.min(pics.length-1,Math.floor((t-s.start)/(s.end-s.start)*pics.length)):-1;
+  if(s===songShown&&idx===songIdx)return;
+  if(s!==songShown){
+    songShown=s;
+    const lyr=n.text[n.starts.findIndex(x=>Math.abs(x-s.start)<.01)]||'';
+    el.innerHTML=(pics.length?`<div class="sp-frame">${pics.map((p,i)=>`<img src="${p}" alt="" data-i="${i}">`).join('')}</div>`:`<div class="note-ph">♪</div>`)+`<div class="lyr">${esc(lyr)}</div>`;
+    requestAnimationFrame(()=>el.classList.add('show'));
+  }
+  songIdx=idx;
+  el.querySelectorAll('.sp-frame img').forEach(im=>im.classList.toggle('on',+im.dataset.i===idx));
+}
+// Scenebilleder: skifter undervejs i julekalenderens afsnit (glider over i hinanden).
+let sceneShown=null;
+function sceneView(t){
+  const n=current&&node(), jk=document.querySelector('.player .jacket');
+  if(!jk||!n?.pics?.length)return;
+  let src=current.art;
+  for(const p of n.pics){if(p.t<=t+.05)src=p.src;else{const im=new Image();im.src=p.src;break;}}
+  if(src===sceneShown)return; sceneShown=src;
+  let ls=jk.querySelectorAll('img.scene');
+  if(!ls.length){const base=jk.querySelector('.cover');for(let i=0;i<2;i++){const im=document.createElement('img');im.className='cover scene';im.alt='';im.draggable=false;base.after(im);}ls=jk.querySelectorAll('img.scene');}
+  const [a,b]=ls, top=a.classList.contains('on')?b:a, old=top===a?b:a;
+  if(src===current.art){a.classList.remove('on');b.classList.remove('on');return;}
+  top.classList.remove('on');
+  if(top.getAttribute('src')===src&&top.complete){top.classList.add('on');old.classList.remove('on');return;}
+  top.onload=()=>{top.classList.add('on');old.classList.remove('on');};
+  top.src=src;
 }
 """
 HOME_CSS = """
@@ -502,7 +618,11 @@ HOME_CSS = """
 .transcript p{white-space:pre-line}
 #songpic{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;background:#060a16f2;opacity:0;pointer-events:none;transition:opacity 1.2s}
 #songpic.show{opacity:1;pointer-events:auto}
-#songpic img{max-width:min(92vw,1100px);max-height:68vh;border-radius:20px;box-shadow:0 20px 60px #000a;animation:kb 40s ease-out both}
+#songpic .sp-frame{position:relative;width:min(92vw,1100px,calc(68vh * 16 / 9));aspect-ratio:16/9;border-radius:20px;overflow:hidden;box-shadow:0 20px 60px #000a;background:#0b1424}
+#songpic .sp-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.6s ease}
+#songpic .sp-frame img.on{opacity:1;animation:kb 30s ease-out both}
+.jacket img.scene{opacity:0;transition:opacity 1.4s ease;object-position:42% 50%}
+.jacket img.scene.on{opacity:1;animation:kb 45s ease-out both}
 #songpic .note-ph{font-size:120px;color:var(--gold)}
 #songpic .lyr{white-space:pre-line;text-align:center;color:#fff3dc;font:400 clamp(17px,2.1vw,24px)/1.45 var(--serif);max-width:34em}
 .jul-hero{position:relative;isolation:isolate;overflow:hidden;border-radius:22px;min-height:clamp(250px,27vw,360px);display:flex;align-items:flex-end;padding:clamp(20px,3vw,40px);margin:20px 0 16px;box-shadow:0 12px 33px #06061638,inset 0 0 0 1px #fff2}
@@ -513,6 +633,30 @@ HOME_CSS = """
 .jul-copy .eyebrow{color:var(--gold);gap:8px;font-size:12px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .jul-copy .primary{display:inline-flex;align-items:center;gap:8px}
 @keyframes kb{from{transform:scale(1)}to{transform:scale(1.08)}}
+.jul-hero[data-act]{cursor:pointer}
+.jul-btns{display:flex;flex-wrap:wrap;gap:10px}
+.jul-all{gap:8px;padding:12px 18px;border-radius:999px;background:#ffffff1f;color:#fff;font-weight:600;font-size:15px;backdrop-filter:blur(6px)}
+.serie-back{margin:4px 0 10px}
+.serie-hero{min-height:clamp(230px,34vw,400px);margin-bottom:20px}
+.serie-hero h1{font:400 clamp(32px,4vw,58px)/1.04 var(--serif);margin:6px 0 4px;letter-spacing:-.02em}
+.ep-list{display:grid;gap:12px;padding-bottom:48px}
+.ep{display:grid;grid-template-columns:clamp(120px,21vw,230px) 1fr auto;gap:18px;align-items:center;padding:10px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff12}
+.ep-next{border-color:var(--gold);background:#ffffff14}
+.ep-off{opacity:.5}
+.ep-art{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0a142e}
+.ep-art .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ep-day{position:absolute;left:6px;top:6px;min-width:26px;text-align:center;padding:2px 7px;border-radius:8px;background:#0a142ed9;color:var(--gold);font-weight:700;font-size:14px}
+.ep-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
+.ep-title{font:400 clamp(19px,1.8vw,25px)/1.15 var(--serif)}
+.ep-blurb{color:var(--dim);font-size:14px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ep-stat{display:flex;align-items:center;gap:6px;font-size:13px;color:#e9e3d8}
+.ep-bar{display:block;height:4px;max-width:280px;border-radius:4px;background:#ffffff26;overflow:hidden}
+.ep-bar>span{display:block;height:100%;background:var(--gold)}
+.ep-acts{display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.ep-play,.ep-restart{gap:7px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
+.ep-play{background:var(--gold);color:#1b1407}
+.ep-restart{background:#ffffff17;color:#fff;font-weight:600}
+@media(max-width:720px){.ep{grid-template-columns:104px 1fr;gap:12px}.ep-blurb{display:none}.ep-acts{grid-column:1/-1;flex-direction:row}.ep-acts>button{flex:1}.ep-off .ep-acts{display:none}}
 @media(max-width:720px){.row-scroll>.tile{flex-basis:80%}}
 """
 assert html.count('</style>') == 1
@@ -529,15 +673,22 @@ ui_reps = [
   """  main.innerHTML=julRow()+hero(books[featured])+shelfRows();
   paint(main);
   const jr=$('#julRow'),nd=jr?.querySelector('[data-next]');if(jr&&nd)jr.scrollLeft=Math.max(0,nd.offsetLeft-jr.offsetLeft-2);"""),
+ ("  image.src=n.pic==null?current.art:current.scenes;", "  image.src=n.pic==null?(current.series&&sceneShown||current.art):current.scenes;"),
  ("const results=books.filter(b=>{", "const results=[...julBooks,...books].filter(b=>{"),
  ("const matches=books.filter(b=>", "const matches=[...julBooks,...books].filter(b=>"),
  ("""<div class="end-badge">${icon('branch')}${h.found.length} af ${current.ends} slutninger fundet</div>
       <button class="answer" data-act="undo">${icon('branch')}Prøv et andet valg${icon('arrow')}</button>""",
   """${current.series?julEnd():`<div class="end-badge">${icon('branch')}${h.found.length} af ${current.ends} slutninger fundet</div>
       <button class="answer" data-act="undo">${icon('branch')}Prøv et andet valg${icon('arrow')}</button>`}"""),
- ("function updatePosition(t) {\n", "function updatePosition(t) {\n  songView(t);\n"),
- ("function renderScene(){\n  stopPrompt();stopIntro(.3);\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);\n"),
+ ("function updatePosition(t) {\n", "function updatePosition(t) {\n  songView(t);sceneView(t);\n"),
+ ("function renderScene(){\n  stopPrompt();stopIntro(.3);\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;\n"),
  ("function go(page) {\n  stopPrompt();stopIntro(.3);\n", "function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);\n"),
+ # seriesiden for julekalenderen
+ ("  page==='home'?drawHome():drawLibrary();", "  page==='home'?drawHome():page==='serie'?drawSeries():drawLibrary();"),
+ ("${from==='home'?'Historier':'Bibliotek'}", "${from==='home'?'Historier':from==='serie'?'Julekalender':'Bibliotek'}"),
+ ("  if(current)syncTimeline();else if(view==='home')drawHome();else drawLibrary();", "  if(current)syncTimeline();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else drawLibrary();"),
+ ("      if(current)syncReading();else if(view==='home')drawHome();else drawLibrary();", "      if(current)syncReading();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else drawLibrary();"),
+ ("    case 'home':go('home');break;\n", "    case 'home':go('home');break;\n    case 'serie':go('serie');break;\n    case 'fromstart':{const f=state.history[id]?.found||[];state.history[id]={path:['start'],time:0,ended:false,date:Date.now(),found:f};persist();openStory(id);break;}\n"),
  # pejs-lyd til julekalenderen: blød glød og små knitren
  ("const train = id === 'tog', woods = id === 'skov', space = id === 'drage';",
   "const train = id === 'tog', woods = id === 'skov', space = id === 'drage', fire = id === 'pejs';"),

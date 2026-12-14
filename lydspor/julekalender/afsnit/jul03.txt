@@ -6,6 +6,8 @@ Sidst fulgte Pippi duften af Maltes ønske hele vejen hen til morfar Holgers gul
 
 <short pause>
 
+<billede jul03_b>
+
 »En sporhund i nissetjeneste,« sagde Noller, »skal have uniform.«
 
 Han stod på en tændstikæske inde i trappeskabet, så han kunne se pigerne i øjnene. Han havde vasket blækket af fingrene og redt skægget til lejligheden, og han så meget officiel ud.
@@ -20,11 +22,15 @@ Noller blev rød om næsen. »Det kan jeg ikke.«
 
 »Kan nisser ikke strikke?«
 
+<billede jul03_c>
+
 »Jo. Andre nisser.« Han kiggede ned på sine små, buttede fingre. »Sidst jeg prøvede, strikkede jeg mig selv fast i en lænestol. Det tog tre dage at komme løs.«
 
 <short pause>
 
 Pigerne vidste godt, hvem der kunne strikke. Hun boede lige nedenunder.
+
+<billede jul03>
 
 Bedstemor Karen havde sin egen lejlighed i stueetagen, med sin egen hoveddør og sit eget dørtrin, hvor der altid stod en lille gran i en potte. Når man åbnede døren ind til hende, kom duften en i møde som en varm dyne: vanilje og smør og kardemomme. Bedstemor Karen bagte vaniljekranse fra den første december til den sidste, og hun sagde altid, at det var for at have noget at give væk. Men hun spiste også ret mange selv.
 
@@ -47,6 +53,8 @@ Pigerne stirrede på hende.
 »Nåh,« sagde bedstemor Karen og begyndte at strikke igen. »Hunde har jo så meget at se til i december.« Og så blinkede hun. Det var ikke et almindeligt blink. Det var sådan et blink, der varede et halvt sekund for længe.
 
 <short pause>
+
+<billede jul03_d>
 
 Pippi var meget stolt af sin hue. Hun gik rundt i stuen med hovedet højt, som om hun var dronning. Far kom ind fra køkkenet og fik øje på hende.
 
@@ -80,6 +88,8 @@ Pigerne så på hinanden. Så løb de ud i entréen efter deres flyverdragter.
 
 De kunne ikke gå alene i mørket, og det vidste de godt. Så de spurgte far, om han ikke ville med ud og lufte Pippi. Far syntes, det var en dejlig idé. Far syntes altid, det var en dejlig idé at komme ud.
 
+<lyd hund>
+
 Pippi snusede til den lyserøde konvolut, rettede på sin hue, og så gik det løs. Hun trak dem ned ad Granvej, forbi postkassen og over parkeringspladsen ved Brugsen. Hun stoppede kun ét sted, og det var, nå ja, ved pølsevognen.
 
 »Pippi,« sagde Vera.
@@ -96,6 +106,8 @@ Bag Brugsen lå der en gammel trækasse til flasker og pap, og der stoppede Pipp
 
 <short pause>
 
+<billede jul03_e>
+
 Far fandt sin lommelygte frem. Og dér, helt inde under kassen, sad en lille brun hund med lange ører og så på dem med store, bange øjne.
 
 »Bamse,« sagde Vera blidt.
@@ -108,6 +120,8 @@ Så hun satte sig på hug. Helt stille. Hun kiggede ikke direkte på Bamse, for 
 
 Og så gjorde Pippi noget meget klogt. Hun lagde sig ned ved siden af Esther. Hun logrede langsomt med halen, sådan en hale, der siger: Det er okay. Det er nogle gode mennesker.
 
+<billede jul03_f>
+
 Bamse snusede. Han kravlede et lille stykke frem. Og så et lille stykke mere. Og så stak han sin kolde næse ind i Esthers hånd.
 
 Vera tog sit tørklæde af og lagde det om ham. Han rystede stadig, men han logrede også. Bare en lille smule.
@@ -115,6 +129,8 @@ Vera tog sit tørklæde af og lagde det om ham. Han rystede stadig, men han logr
 »Jamen dog,« sagde far. »Hvor er I dygtige.«
 
 <short pause>
+
+<billede jul03_g>
 
 Ida boede i nummer syv. Hun åbnede døren i nattøj, og da hun så, hvem far havde på armen, skreg hun så højt, at lyset tændtes i to af naboernes vinduer.
 
@@ -124,7 +140,11 @@ Det blev en lang aften med kakao og tårer og en meget glad lille hund, der logr
 
 <short pause>
 
+<billede jul03_h>
+
 Da de kom hjem, var der kun lige tid til at liste ud til trappeskabet. Ding, sagde klokken, og endnu et lys blussede op på Nollers ønsketavle. To små flammer, side om side.
+
+<lyd oenske>
 
 Noller klappede Pippi på næsen. »Godt arbejde, sporhund,« sagde han. Så kiggede han på den lille røde hue. Han kiggede længe.
 
@@ -138,8 +158,14 @@ Noller sagde ingenting. Men hans ører blev helt røde, og han så pludselig ud,
 
 Den nat vågnede Esther ved en lyd. En skrattende, kaglende lyd, ude fra haven. Hun listede hen til vinduet.
 
+<lyd skade>
+
+<billede jul04>
+
 Månen skinnede på sneen. Og ude på plænen lå der noget. Mange små, hvide firkanter, spredt ud over hele haven, som snefnug, der var blevet for store.
 
 Det var breve.
+
+<billede jul_tavle_02>
 
 Under trappen brændte to lys på Nollers ønsketavle. Der var toogtyve tilbage.

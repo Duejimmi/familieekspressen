@@ -6,6 +6,8 @@ Sidst fandt Vera og Esther nissen Noller under trappen. Han skal bringe fireogty
 
 <short pause>
 
+<billede jul02_b>
+
 Næste morgen var verden blevet hvid. Det havde sneet i løbet af natten, ikke meget, men nok til at hækken havde fået en kage-glasur, og bilerne lignede store, sovende isbjørne.
 
 Vera og Esther stod ved vinduet i pyjamas.
@@ -36,6 +38,8 @@ Inde i trappeskabet havde Noller ventet på dem. Han havde Maltes seddel i hånd
 
 »Et ønske har en duft,« forklarede han meget alvorligt. »Det dufter af den, der har skrevet det, og af den, det handler om. En god sporhund kan følge sådan en duft gennem en hel by.« Han så på Pippi. »Jeg håber, det er en god sporhund.«
 
+<billede jul02_c>
+
 Pippi slikkede ham midt i hovedet.
 
 »Pyt med pjat,« sagde Noller og tørrede sig. »Hun er ansat.«
@@ -44,11 +48,17 @@ Pippi slikkede ham midt i hovedet.
 
 Pippi snusede til sedlen. Hun snusede længe. Så løftede hun næsen, drejede den mod vinduet og gav et lille bjæf. Hun havde fanget noget.
 
+<lyd hund>
+
+<billede jul02_d>
+
 Ude på vejen trak hun af sted, så snøren blev helt stram. Hun trak ned ad deres egen vej, forbi børnehaven, forbi kirken med det store, oplyste juletræ. Hun stoppede kun én gang, og det var ved pølsevognen ved torvet, hvor hun stod helt stille og stirrede på en ristet hotdog, som om det var det smukkeste, hun nogensinde havde set.
 
 »Pippi,« sagde Vera. »Ønsket. Ikke pølsen.«
 
 Pippi sukkede, som kun en hund kan sukke, og trak videre.
+
+<billede jul02_e>
 
 Hun førte dem ad en lille sti og over en bro, hvor åen var frosset til i kanterne. Og på den anden side lå der en række gamle huse med store haver. Et af dem var blåt. Et var hvidt. Og et, det sidste for enden, var gult.
 
@@ -57,6 +67,8 @@ Postkassen hældede så meget, at den næsten sad ned. Og i æbletræet i haven 
 »Dét er det,« hviskede Esther.
 
 <short pause>
+
+<billede jul02>
 
 I haven stod en gammel mand og skovlede sne. Han havde en grøn hue med kvast og en stor, grå frakke, og han skovlede langsomt, ligesom man gør, når man ikke har travlt med noget som helst, fordi der ikke er nogen, der venter på en.
 
@@ -88,6 +100,8 @@ Men så tænkte hun på Noller og den lange række af slukkede lys. Og så tog h
 
 »Holger,« sagde hun. »Vi har fundet den her. Den lå på jorden. Vi tror, den er til dig.«
 
+<billede jul02_f>
+
 Holger tog sine briller frem fra frakkelommen og tog sedlen. Han læste den. Han læste den igen. Kære julemand. Jeg ønsker mig, at min morfar ikke skal være alene i julen. Hilsen Malte.
 
 Han sagde ikke noget i lang tid. Så tog han brillerne af og tørrede øjnene med frakkeærmet.
@@ -95,6 +109,8 @@ Han sagde ikke noget i lang tid. Så tog han brillerne af og tørrede øjnene me
 »Den dreng,« sagde han med en stemme, der var blevet helt tyk. »Den dreng.«
 
 »Du kunne ringe til ham,« sagde Esther. »Bare for at sige, at du har fået hans ønske.«
+
+<billede jul02_g>
 
 Holger nikkede. Han gik ind i huset, og gennem vinduet kunne pigerne se ham tage telefonen. De kunne ikke høre, hvad han sagde. Men de kunne se, at han først rystede på hovedet, og så nikkede, og så grinede. Rigtigt grinede, så han måtte sætte sig ned.
 
@@ -116,6 +132,8 @@ Om aftenen, da alle andre sad i sofaen, listede de ud til trappeskabet. Den lill
 
 Og så hørte de det. Ding. Den lille klokke. Og derinde, på Nollers ønsketavle, blussede et lille lys op. Det første. Det kastede et varmt, gyldent skær ud over alle sækkene og hylderne.
 
+<lyd oenske>
+
 Noller stod foran tavlen med hænderne foldet. Han havde tårer i skægget.
 
 »Det er støv,« sagde han, da han så dem. »Der er meget støv herinde.«
@@ -128,10 +146,16 @@ Pigerne grinede. Og Noller grinede med.
 
 <short pause>
 
+<billede jul02_h>
+
 Men lige før de skulle i seng, opdagede Pippi noget. Hun stod ved vinduet i stuen og knurrede. Ikke højt. Bare sådan en lav, mistænksom knurren.
 
 Ude i det mørke æbletræ i haven sad en fugl. En stor, sort og hvid fugl med en lang hale. Den sad helt stille og kiggede ind gennem vinduet. Og i næbbet havde den noget, der glimtede i lyset fra stjernen i køkkenvinduet.
 
+<lyd skade>
+
 Så baskede den med vingerne og var væk.
+
+<billede jul_tavle_01>
 
 Under trappen brændte ét lys på Nollers ønsketavle. Der var treogtyve tilbage.

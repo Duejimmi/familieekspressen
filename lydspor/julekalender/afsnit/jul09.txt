@@ -6,6 +6,8 @@ Sidst byttede pigerne sig til Nollers stjålne breve hos skaden Frøken Glimmer.
 
 <short pause>
 
+<billede jul09_b>
+
 Guldbrevet lå stadig i Nollers øverste skuffe, låst med den lillebitte nøgle. Noller havde sat en stol for skuffen. Og en spand. Og en stak bøger. Og øverst på bunken stod en musefælde uden ost.
 
 »Bare for en sikkerheds skyld,« sagde han. »Skader er snu.«
@@ -26,7 +28,11 @@ Kære julemand. Min dukke Rosa har mistet sin arm, og nu kan hun ikke vinke mere
 
 <short pause>
 
+<billede jul09>
+
 Bedstemor Karen sad i gyngestolen og strikkede, som hun altid gjorde. Hendes stue var lun og fuld af ting. Der var gamle billeder på væggen, en kakkelovn, der knitrede, og en lille gran i et hjørne med hjemmelavet pynt af papir. Der duftede af kaffe og vaniljekranse og noget, der mindede om appelsin.
+
+<billede jul09_c>
 
 Pigerne havde hentet Rosa hos Sara. Det havde Saras mor været lidt forvirret over, men Sara havde givet dem dukken med det samme. Rosa var en kludedukke med garnhår og knapøjne, og hvor hendes venstre arm skulle have været, var der kun et lille hul og noget fyld, der stak ud.
 
@@ -52,13 +58,19 @@ Mens bedstemor gik ud i køkkenet efter mere kaffe, sad pigerne alene med syskri
 
 Esther trak den forsigtigt ud.
 
+<billede jul09_d>
+
 Inde i skuffen lå en hue. En lillebitte, rød strikket hue. Den var så lille, at den kunne sidde på en tekop. Den havde en hvid kvast, og garnet var blevet falmet og blødt med årene. Og i kanten var der syet et navneskilt med røde bogstaver. Der stod kun ét bogstav.
+
+<lyd glimmer>
 
 N.
 
 Vera og Esther kiggede på hinanden. Ingen af dem sagde det. De behøvede ikke.
 
 <short pause>
+
+<billede jul09_e>
 
 »Den har jeg strikket,« sagde bedstemor Karen bag dem.
 
@@ -74,11 +86,15 @@ Hun lukkede skuffen. Men lige inden den gled i, så Esther, at der lå noget und
 
 <short pause>
 
+<billede jul09_f>
+
 Sara stod i vinduet, da de kom med Rosa. Hun var ude af døren, før de nåede at ringe på, i strømpesokker i sneen, og hun tog dukken og trykkede den ind til sig. Og så tog hun Rosas nye arm og fik hende til at vinke til pigerne.
 
 Pigerne vinkede tilbage. Og Rosa vinkede igen. Det blev ved i lang tid.
 
 <short pause>
+
+<billede jul09_g>
 
 Hjemme sad far og skrællede kartofler.
 
@@ -88,7 +104,7 @@ Hjemme sad far og skrællede kartofler.
 
 »Far,« sagde Vera. »Sangen.«
 
-Far tænkte sig om. Så sang han lavt: »Knud har brune pletter …« Han kiggede på buret. »Knud. Og Martin.« Han smilede bredt. »Jeg er blevet god til det her.«
+Far tænkte sig om. Så sang han lavt: »Knud, han gnasker gulerod …« Han kiggede på buret. »Knud. Og Martin.« Han smilede bredt. »Jeg er blevet god til det her.«
 
 To minutter senere kaldte han dem Kalle og Kurt.
 
@@ -96,12 +112,18 @@ To minutter senere kaldte han dem Kalle og Kurt.
 
 Om aftenen ringede klokken under trappen. Det ottende lys blussede op på ønsketavlen.
 
+<lyd oenske>
+
 Pigerne fortalte ikke Noller om huen. De vidste ikke hvorfor. Det føltes bare som en hemmelighed, der ikke var deres at fortælle. Men da de skulle til at lukke den lille røde dør, så Vera, at Noller sad og kiggede på sin gamle, grå hue. Han strøg over den første lap, den lille blå firkant, igen og igen.
+
+<billede jul07_h>
 
 »Noller,« sagde Vera. »Har du nogensinde fået en ny hue?«
 
 »Nej,« sagde Noller. »Nisser beholder deres hue. Medmindre de får en i gave.« Han satte den på. »Og det har jeg aldrig fået.«
 
 Han nøs ikke. Det var sandt.
+
+<billede jul_tavle_08>
 
 Under trappen brændte otte lys på Nollers ønsketavle. Der var seksten tilbage.

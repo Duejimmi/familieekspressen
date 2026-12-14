@@ -6,6 +6,8 @@ Sidst fik pigerne en hel bus til at sige godmorgen til buschaufføren Bent, og s
 
 <short pause>
 
+<billede jul08_b>
+
 »I dag,« sagde Noller og stillede sig op på sin tændstikæske, »skal vi have mine breve tilbage.«
 
 Han havde taget sin fineste vest på. Den var rød med messingknapper, og den var kun lidt for stram over maven.
@@ -24,6 +26,8 @@ Pigerne kiggede på Pippi. Pippi kiggede tilbage og gabte.
 
 <short pause>
 
+<billede jul08_c>
+
 Pippi snusede til den sorte, glinsende fjer, og så gik det af sted. Ud ad havelågen, ned ad vejen, forbi pølsevognen, hvor hun kun stoppede i to sekunder denne gang, hvilket var ny rekord, og videre ud til den gamle station.
 
 Der kørte ingen tog mere. Skinnerne var groet til med græs, og stationsbygningen var lukket med brædder for vinduerne. Men på muren hang der stadig en gammel postkasse. En rød, rusten postkasse med en krone på og et skilt, hvor der stod: Tømmes kl. 16.
@@ -32,7 +36,11 @@ Den var ikke blevet tømt i tredive år.
 
 Pippi satte sig foran den og gav et lille bjæf.
 
+<billede jul08>
+
 Og ud af postkassens sprække stak der et hoved. Et sort hoved med et langt næb og to små, kloge øjne, der glimtede som våde knapper.
+
+<lyd skade>
 
 »Ja?« sagde Frøken Glimmer. »Hvad vil I? Jeg køber ikke julekort. Jeg samler på dem.«
 
@@ -56,6 +64,8 @@ Og så sang hun.
 
 <short pause>
 
+<billede jul08_d>
+
 Inde i postkassen var der skatte overalt. Pigerne kunne se det gennem sprækken. Der var sølvpapir og flaskekapsler og en enkelt ørering. Der var tre nøgler, en teske, en cykelklokke og en lille plasticring med en rød sten. Og øverst på bunken lå fem breve med guldkant og glimmerstjerner.
 
 »De er smukke, ikke?« sagde Glimmer. »De skinner så fint.«
@@ -67,6 +77,8 @@ Glimmer kiggede på brevene. Hun kiggede længe.
 »Jeg giver aldrig noget tilbage,« sagde hun. »Det er skadeloven. Men jeg bytter. Én blank ting for hvert brev. Og det skal være ordentlig blankt. Ikke noget skrammel.«
 
 <short pause>
+
+<billede jul08_e>
 
 Pigerne tømte deres lommer. Esther havde et hårspænde med glimmer. Det var hendes yndlingshårspænde, men hun gav det alligevel. Glimmer vendte det i næbbet og nikkede. Ét brev.
 
@@ -90,6 +102,8 @@ Glimmer blev helt stille. Hun åbnede næbbet og lukkede det igen.
 
 »Det er også lidt rigtigt,« sagde Vera. »Men du er stadig flot.«
 
+<billede jul08_f>
+
 Glimmer rystede på fjerene. Så tog hun det sidste brev i næbbet og lagde det i Esthers hånd. Helt forsigtigt.
 
 »Det tæller som en blank ting,« sagde hun. »Et kompliment. Det skinner indeni.«
@@ -98,18 +112,26 @@ Glimmer rystede på fjerene. Så tog hun det sidste brev i næbbet og lagde det 
 
 Et af de fem breve var fra en lille pige, der hed Lærke. Hun ønskede sig, at fuglene ikke skulle fryse i vinter.
 
+<billede jul08_g>
+
 Så den eftermiddag lavede pigerne fuglekugler med bedstemor Karen. De smeltede fedt i en gryde og rørte frø i, og de hængte kuglerne op i æbletræet og i Lærkes have to gader væk. Den første, der kom og smagte, var en sort og hvid fugl med en perlekæde om halsen.
 
 »Hmpf,« sagde hun med næbbet fuldt. »Ikke blankt. Men lækkert.«
 
 <short pause>
 
+<lyd oenske>
+
 Om aftenen ringede klokken, og det syvende lys blussede op på ønsketavlen. Noller satte de fire andre breve i sin postsæk. Han fløjtede.
+
+<billede jul08_h>
 
 Men lige inden pigerne skulle i seng, bankede det på vinduet. Det var Glimmer.
 
 »Én ting mere,« sagde hun gennem glasset. »Min oldemor fandt engang det fineste brev i hele verden. Med et segl af ægte guld. Hun passede på det i halvtreds år. Og så tabte jeg det i jeres have forleden nat.« Hun kneb øjnene sammen. »Hvis I har det, så er det mit.«
 
 Og så baskede hun med vingerne og var væk.
+
+<billede jul_tavle_07>
 
 Under trappen brændte syv lys på Nollers ønsketavle. Der var sytten tilbage.

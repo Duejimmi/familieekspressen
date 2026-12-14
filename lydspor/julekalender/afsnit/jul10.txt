@@ -22,13 +22,19 @@ Noller rettede sig op. »Jo. Men det skal I lære selv. En rigtig nissehjælper 
 
 <short pause>
 
+<billede jul10>
+
 Så den eftermiddag holdt Noller skole. Pigerne lå på maven på gulvet i trappeskabet med hver sin blyant og en blok papir, og Noller stod foran dem med en strikkepind som pegepind.
 
 »Regel nummer et,« sagde han. »Nisser skriver bagud-hældende, fordi vinden altid kommer forfra, når man går ud med posten. Så bogstaverne læner sig tilbage og hviler sig.«
 
+<lyd pen>
+
 Pigerne prøvede. Veras bogstaver væltede. Esthers lignede små, trætte gamle mænd.
 
 »Fint,« sagde Noller. »Meget fint. Regel nummer to: Nisser har deres egne ord.«
+
+<billede jul10_b>
 
 Han skrev dem op på en lille tavle med kridt.
 
@@ -46,7 +52,11 @@ Han lagde kridtet og blev stående og kiggede på ordet lidt for længe.
 
 <short pause>
 
+<billede jul10_c>
+
 Nu kunne pigerne næsten læse brevet. Det tog lang tid, og de måtte bruge lup, og Vera kom til at nyse, så det næsten blæste væk. Men til sidst havde de det.
+
+<billede jul10_d>
 
 »Kære julemand,« læste Esther langsomt. »Jeg er bagernissen Smuldermand. Jeg har boet på loftet over bageriet på Torvet i hundrede og halvtreds år. Hver juleaften har bageren sat en skål risengrød op til mig. Men nu er der kommet en ny bager. Han ved ikke, at jeg er her. Jeg er så sulten, og jeg savner at høre til. Klipklap. Smuldermand.«
 
@@ -60,6 +70,8 @@ Nu kunne pigerne næsten læse brevet. Det tog lang tid, og de måtte bruge lup,
 
 Pigerne kunne ikke fortælle bageren om Smuldermand. Det ville han aldrig tro på. Voksne tror ikke på nisser, når man siger det lige ud. Men de kunne skrive et brev.
 
+<billede jul10_e>
+
 Så de skrev. På rigtigt dansk denne gang, med fremad-hældende bogstaver.
 
 Kære bager. Vidste du, at der i gamle dage altid boede en nisse i alle bagerier? Og at man skulle sætte risengrød op til ham juleaften, ellers blev han ked af det og lavede ballade? Han kan finde på at gemme kagerullen eller få dejen til at falde sammen. Men hvis han får risengrød, så hjælper han, og så bliver kagerne de bedste i hele byen. Vi synes, du skal prøve. Med smør. Mange hilsner fra Vera og Esther. P.S. Pippi siger tak for kringlerne.
@@ -67,6 +79,8 @@ Kære bager. Vidste du, at der i gamle dage altid boede en nisse i alle bagerier
 De tegnede en nisse nederst. Den lignede lidt Noller. Noller sagde, den var meget flot, men at næsen var for stor. Den var præcis lige så stor som Nollers.
 
 <short pause>
+
+<billede jul10_f>
 
 Næste morgen gik de forbi bageriet med mor. Bageren stod bag disken med sit store skæg og læste brevet. Han kiggede op, og så kiggede han på pigerne. Pigerne kiggede meget interesseret på wienerbrødet.
 
@@ -84,6 +98,10 @@ Og lige da faldt der en lille sky af mel ned fra en sprække i loftet. Bare en l
 
 <short pause>
 
+<lyd oenske>
+
+<billede jul10_g>
+
 Om aftenen ringede klokken under trappen, og det niende lys blussede op. Og samme aften kom der en lille pakke med nisseposten. Den var pakket ind i bagepapir, og indeni lå to kanelsnegle, de mest perfekte kanelsnegle i verden. Og en seddel med bittesmå, bagud-hældende bogstaver.
 
 Klipklap, grødhoveder. Han har allerede lovet grøden. Smuldermand.
@@ -93,6 +111,8 @@ Pigerne kunne læse det selv. Hvert eneste ord.
 <short pause>
 
 Men i bunden af postsækken lå der også noget andet. Et brev med et stort, rødt stempel. Det samme stempel som det allerførste brev, dengang den første december.
+
+<billede jul10_h>
 
 Noller åbnede det med rystende fingre.
 
@@ -105,5 +125,7 @@ Noller tabte brevet.
 Inde i stuen sagde far godnat til buret. »Godnat, Ping. Godnat, Pelle.«
 
 »Uiiik!«
+
+<billede jul_tavle_09>
 
 Under trappen brændte ni lys på Nollers ønsketavle. Der var femten tilbage.

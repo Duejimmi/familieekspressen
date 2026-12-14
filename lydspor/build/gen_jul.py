@@ -5,7 +5,8 @@ import subprocess, sys, os, time, re, json
 from pathlib import Path
 SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_ok=True)
 only = sys.argv[3:]
-TTS = Path.home()/'.agents/skills/gemini-tts/scripts/tts.py'
+TTS = Path(os.environ.get('TTS_SCRIPT', Path.home()/'.agents/skills/gemini-tts/scripts/tts.py'))
+MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')  # samme model hele vejen (ikke lite)
 VOICE = 'Aoede'
 STYLE = ("Du er en dansk skuespiller, der læser et afsnit af en hyggelig julekalender højt som godnathistorie for to små piger. "
  "Læs på naturligt, klart rigsdansk med korrekt dansk udtale og dansk tryk. Aldrig engelsk udtale af danske ord. "
@@ -14,6 +15,7 @@ STYLE = ("Du er en dansk skuespiller, der læser et afsnit af en hyggelig juleka
  "Marsvinenes 'Uiiik!' siges som et lille fornærmet hvin. Byg spændingen op med små pauser før det vigtige, "
  "og hold tydelige pauser ved afsnitsskift og ved <short pause>. Afslut roligt og stille, som når man putter et barn. "
  "Afsnittet begynder med en lun velkomst og en kort opsummering af sidste afsnit ('Sidst …'); læs den i et lidt hurtigere, fortrolig tempo, og hold så en tydelig pause, før historien begynder. "
+ "Begynder teksten med 'Der var engang', er det seriens eventyr-indledning: læs den langsomt, lunt og lidt højtideligt som et klassisk juleeventyr ved kaminen, med små, hemmelighedsfulde pauser. "
  "Navne: Vera udtales VE-ra, Esther udtales ES-ter, Noller udtales NOL-ler, Pippi udtales PIP-pi.")
 env = dict(os.environ, GEMINI_API_KEY='dummy')
 
@@ -37,20 +39,25 @@ def tts(text, wav):
             print('venter …', r.stderr.strip()[-200:], flush=True); time.sleep(45); continue
         break
     if r.returncode: sys.exit(f'FEJL {wav}: {r.stderr.strip()[:400]}')
+    wav.with_suffix('.model').write_text(MODEL)
 
 for f in sorted(SRC.glob('jul*.txt')):
     ep = f.stem
     if only and ep not in only: continue
     d = OUT/ep; d.mkdir(exist_ok=True)
     # <sang navn> deler afsnittet; sangen sættes ind i appen-bygningen (build.py), ikke her
-    sections = re.split(r'\n\s*<sang ([\w-]+)>\s*\n', f.read_text(encoding='utf-8'))
+    # <billede navn> og <lyd navn> markerer billedskift og lydeffekter; de læses ikke op og påvirker ikke bidderne
+    text = re.sub(r'\n\n<(?:billede|lyd) [\w-]+>[ \t]*(?=\n)', '', f.read_text(encoding='utf-8'))
+    sections = re.split(r'\n\s*<sang ([\w-]+)>\s*\n', text)
     plan, i = [], 0
     for k, sec in enumerate(sections):
         if k % 2:
             plan.append({'sang': sec}); continue
         for c in chunks(sec):
             w = d/f'{i:02d}.wav'; t = d/f'{i:02d}.txt'
-            if not (w.exists() and t.exists() and t.read_text(encoding='utf-8') == c):
+            m = w.with_suffix('.model'); have = m.read_text().strip() if m.exists() else 'gemini-3.8-flash-tts'
+            stale = os.environ.get('FORCE_MODEL_MATCH') and have != MODEL  # erstat midlertidige lite-bidder
+            if stale or not (w.exists() and t.exists() and t.read_text(encoding='utf-8') == c):
                 w.unlink(missing_ok=True); tts(c, w); time.sleep(1)
                 print(f'ok {ep} del {i+1} ({len(c.split())} ord)', flush=True)
             plan.append({'wav': w.name}); i += 1

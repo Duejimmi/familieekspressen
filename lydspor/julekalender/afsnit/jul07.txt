@@ -6,6 +6,8 @@ Sidst lavede pigerne en sang, så far endelig kunne huske, at marsvinene hedder 
 
 <short pause>
 
+<billede jul07_b>
+
 Om søndagen var det frost. Rigtig frost, den slags, hvor vinduerne får isblomster, og hvor ens ånde står ud af munden som små skyer. Mor var kommet hjem fra julefrokosten og var lidt træt, og far havde lavet pandekager til morgenmad. De var runde, næsten.
 
 »Godmorgen, Knud,« sagde far til buret. »Godmorgen … Martin.«
@@ -42,11 +44,15 @@ Det var sandt. Det havde pigerne set mange gange. De havde bare aldrig tænkt ov
 
 Planen gik sådan her: Først skulle de lave et julekort. Et stort et, med glimmer og en tegning af en bus med julelys på taget. Så skulle de have noget med, der smagte af jul. Og så skulle de tage linje syv og sige godmorgen. Højt. Det var den sværeste del.
 
+<billede jul07_c>
+
 Julekortet lavede de selv. Bussen blev lidt skæv, og glimmeret kom over hele bordet og ind i Pippis pels, så hun glimtede resten af dagen. Men det blev flot.
 
 Det med smagen af jul klarede bedstemor Karen. Pigerne gik ned til hende, og hun åbnede døren, før de havde nået at banke på. Det gjorde hun tit. Det var lidt mærkeligt.
 
 »Vaniljekranse til en buschauffør?« sagde hun, da pigerne havde forklaret. »Naturligvis.«
+
+<billede jul07_d>
 
 Hun fandt en dåse frem fra det øverste skab. Den var gammel og blå, og der var malet en lille nisse på låget. En nisse med en grå hue, der var lappet mange gange.
 
@@ -58,15 +64,23 @@ Pigerne stirrede på dåsen.
 
 <short pause>
 
+<billede jul07_e>
+
 Mandag morgen stod de ved busstoppestedet med mor. Det var mørkt endnu, og gadelygterne lyste gult. Vera holdt kortet. Esther holdt dåsen. Begge to havde sommerfugle i maven.
 
 Linje syv kom drejende om hjørnet med sine store lygter. Den stoppede med et sus, dørene gled op, og der sad han. Bent. Med sin kasket og sin julesweater og en lille plasticnissemand dinglende fra spejlet.
 
+<lyd bus>
+
 »Godmorgen,« sagde han som altid.
+
+<billede jul07_f>
 
 Og bag pigerne stod en mand med en mappe, en dame med en barnevogn og en teenager med store høretelefoner. De kiggede ned. Ingen sagde noget.
 
 Vera tog en dyb indånding. Hun tænkte på alle de gange, Bent havde sagt godmorgen uden at få noget tilbage. Og så sagde hun det. Højt. Så højt, at det rungede i hele bussen.
+
+<billede jul07>
 
 »GODMORGEN, BENT!«
 
@@ -75,6 +89,8 @@ Vera tog en dyb indånding. Hun tænkte på alle de gange, Bent havde sagt godmo
 Bent blev helt stille bag rattet. Esther rakte ham dåsen, og Vera rakte ham kortet. Bent åbnede kortet og læste det. Der stod: Godmorgen, Bent. Tak, fordi du altid siger godmorgen. Glædelig jul fra Vera og Esther og Pippi.
 
 »Jamen,« sagde Bent. Han havde fået noget i øjet. »Jamen dog.«
+
+<billede jul07_g>
 
 Og så skete det. Manden med mappen kiggede op. Han så lidt flov ud. Så rømmede han sig og sagde: »Godmorgen.« Damen med barnevognen smilede. »Godmorgen,« sagde hun. Teenageren tog den ene høretelefon af og mumlede: »Morn.« Og nede bag i bussen begyndte en gammel mand at synge »Glade jul«, og to skolebørn sang med, og så sang halvdelen af bussen med, mens Bent kørte ud i den mørke morgen med vaniljekranse på instrumentbrættet og tårer, der løb ned i et kæmpe smil.
 
@@ -86,7 +102,11 @@ Den aften var der to ting, der skete under trappen.
 
 Den første var, at klokken ringede. Ding. Og et sjette lys blussede op på ønsketavlen.
 
+<lyd oenske>
+
 Den anden var, at Vera fortalte Noller om dåsen. Den blå dåse med nissen på låget. Nissen med den grå, lappede hue.
+
+<billede jul07_h>
 
 Noller sagde ingenting i lang tid. Han tog sin egen hue af og kiggede på den. Den var grå. Den var lappet mange gange.
 
@@ -97,5 +117,7 @@ Noller sagde ingenting i lang tid. Han tog sin egen hue af og kiggede på den. D
 Noller satte huen på igen. »Det er sengetid,« sagde han. »Pyt med pjat.«
 
 Han nøs ikke. Men han svarede heller ikke.
+
+<billede jul_tavle_06>
 
 Under trappen brændte seks lys på Nollers ønsketavle. Der var atten tilbage.
