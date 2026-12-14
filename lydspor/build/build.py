@@ -36,6 +36,30 @@ def mp3(f, start=None, end=None):
     return out.read_bytes(), duration(out)
 
 
+MUSIC = HERE / 'music'
+INTRO, OUTRO = MUSIC / 'intro.wav', MUSIC / 'outro.wav'
+
+
+def concat_mp3(files, gaps):
+    """Sæt lydfiler efter hinanden med en pause (sek.) efter hver undtagen den sidste."""
+    out = TMP / 'c.mp3'
+    inputs, parts = [], []
+    for k, f in enumerate(files):
+        inputs += ['-i', str(f)]
+        parts.append(f'[{k}:a]aresample=24000,aformat=channel_layouts=mono[a{k}];')
+    chain = ''.join(parts)
+    seq = ''
+    for k in range(len(files)):
+        if k < len(gaps) and gaps[k] > 0:
+            chain += f'[a{k}]apad=pad_dur={gaps[k]}[p{k}];'; seq += f'[p{k}]'
+        else:
+            seq += f'[a{k}]'
+    chain += f'{seq}concat=n={len(files)}:v=0:a=1[o]'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *inputs, '-filter_complex', chain, '-map', '[o]',
+                    '-ac', '1', '-ar', '22050', '-b:a', '40k', str(out)], check=True)
+    return out.read_bytes(), duration(out)
+
+
 def uri(data, mime):
     return f'data:{mime};base64,' + base64.b64encode(data).decode()
 
@@ -87,16 +111,23 @@ def node(sid, meta, seg):
         cues = (cues + [cues[-1]] * 3)[:3]
         prompt = (pdata, pdur, cues)
     data, dur = mp3(wav, 0, body_end)
+    lead = 0.0
+    if seg == 'start' and INTRO.exists():
+        body = TMP / 'body.wav'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0', '-to', f'{body_end:.3f}', '-i', str(wav),
+                        '-ar', '24000', '-ac', '1', str(body)], check=True)
+        data, dur = concat_mp3([INTRO, body], [0.0])
+        lead = duration(INTRO)
     # afsnitsstarter
     shown, starts, acc = [], [], 0
     bw = sum(weight(p) for p in spoken)
     for p in spoken:
         if p != '<short pause>':
-            g = dur * acc / bw
+            g = (dur - lead) * acc / bw
             t = 0.0 if not starts else (snap(g, sil, 2.5) or g)
             if starts and t <= starts[-1] + 0.3: t = max(g, starts[-1] + 0.3)
             shown.append(p.replace('<short pause>', '').strip())
-            starts.append(round(min(t, dur - 0.1), 3))
+            starts.append(round(min(t + (lead if starts else 0), dur - 0.1), 3))
         acc += weight(p)
     title = meta['titles'].get(seg) or ENDINGS[sid][seg]
     n = {'title': title, 'text': shown,
@@ -125,10 +156,53 @@ for m in META:
     books.append(b)
     print('ok', m['id'], {s: (nodes[s]['duration'], len(nodes[s]['text'])) for s in SEGS})
 
+godnat = []
+GN = HERE / 'godnat'
+for i in range(10):
+    pair = [GN / f'godnat_{i}_{o}.wav' for o in (0, 1)]
+    if not all(f.exists() for f in pair): break
+    godnat.append([uri(concat_mp3([f, OUTRO], [0.6])[0], 'audio/mpeg') if OUTRO.exists() else uri(mp3(f)[0], 'audio/mpeg') for f in pair])
+outro_only = uri(mp3(OUTRO)[0], 'audio/mpeg') if OUTRO.exists() else ''
+print('godnat-hilsner:', len(godnat))
+BED = MUSIC / 'bed.wav'
+bed_src = ''
+if BED.exists():
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(BED), '-ac', '1', '-b:a', '48k', str(TMP / 'bed.mp3')], check=True)
+    bed_src = uri((TMP / 'bed.mp3').read_bytes(), 'audio/mpeg')
+
 html = ORIG.read_text(encoding='utf-8')
 i = html.index('const books = '); j = html.index('];\n', i) + 1
 html = html[:i] + 'const books = ' + json.dumps(books, ensure_ascii=False) + html[j:]
 html = html.replace('ambience.start(current.id,', 'ambience.start(current.sound||current.id,')
+GOODNIGHT_JS = '''
+// Godnat til Vera og Esther: rækkefølgen skifter hver gang, og hilsnerne skiftes.
+const goodnights = %s, outroOnly = %s;
+function sayGoodnight(){
+  let n = 0;
+  try { n = Number(localStorage.getItem('lydspor.godnat.v1')) || 0; localStorage.setItem('lydspor.godnat.v1', String(n + 1)); } catch {}
+  const src = goodnights.length ? goodnights[Math.floor(n / 2) %% goodnights.length][n %% 2] : outroOnly;
+  if (!src) return;
+  promptAudio.src = src; promptAudio.playbackRate = 1;
+  promptAudio.play().catch(() => {});
+}
+''' % (json.dumps(godnat), json.dumps(outro_only))
+html = html.replace("function finish(readAloud=true){", GOODNIGHT_JS + "function finish(readAloud=true){", 1)
+html = html.replace("if(readAloud&&state.readChoices&&node().choices.length)speakChoices();",
+                    "if(readAloud&&state.readChoices&&node().choices.length)speakChoices();\n  else if(readAloud&&!node().choices.length)sayGoodnight();", 1)
+assert 'sayGoodnight();' in html
+BED_JS = '''// Svag vuggevise under oplæsningen; følger lydstyrken for baggrundslyde.
+const musicBed = new Audio(%s); musicBed.loop = true;
+{
+  const start = ambience.start, stop = ambience.stop, vol = ambience.setVolume;
+  const level = v => Math.max(0, Math.min(1, (Number(v) || 0) * .45));
+  ambience.start = (id, v = 1) => { start(id, v * .35); musicBed.volume = level(v); if (musicBed.src) musicBed.play().catch(() => {}); };
+  ambience.stop = () => { stop(); musicBed.pause(); };
+  ambience.setVolume = v => { vol(v * .35); musicBed.volume = level(v); };
+}
+''' % json.dumps(bed_src)
+marker = '// Mean length of the remaining paths'
+assert marker in html
+html = html.replace(marker, BED_JS + marker, 1)
 html = html.replace('Dansk syntetisk oplæsning med Piper.', 'Dansk oplæsning med Googles Gemini-stemmer.')
 OUT.write_text(html, encoding='utf-8')
 print('skrev', OUT, len(html) // 1024 // 1024, 'MB', len(books), 'historier')
