@@ -11,6 +11,7 @@ TMP = HERE / 'tmp'; TMP.mkdir(exist_ok=True)
 SEGS = ['start', 'A', 'B', 'A1', 'A2', 'B1', 'B2']
 NEXT = {'start': ['A', 'B'], 'A': ['A1', 'A2'], 'B': ['B1', 'B2']}
 PIC = {'A': 0, 'B': 1, 'A1': 2, 'A2': 2, 'B1': 3, 'B2': 3}
+CUTS = json.loads((HERE / 'cuts.json').read_text()) if (HERE / 'cuts.json').exists() else {}
 
 
 def duration(f):
@@ -124,6 +125,7 @@ def node(sid, meta, seg):
             cut = (s + e) / 2
         else:
             cut = guess
+        cut = CUTS.get(f"{meta['dir']}/{seg}", cut)  # præcist klip fundet med find_cuts.py
         body_end = cut
         pdata, pdur = mp3(wav, cut - 0.05, None)
         psil = silences(TMP / 'x.mp3', d=0.18)
