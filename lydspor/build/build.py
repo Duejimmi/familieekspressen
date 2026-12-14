@@ -83,7 +83,7 @@ def node(sid, meta, seg):
         for snt in sentences[:-1]:
             pos += len(snt)
             g = pdur * pos / len(q)
-            cues.append(round(snap(g, psil, 1.5) or g, 3))
+            cues.append(round(snap(g, [x for x in psil if x[1] > 1.0], 1.5) or g, 3))
         cues = (cues + [cues[-1]] * 3)[:3]
         prompt = (pdata, pdur, cues)
     data, dur = mp3(wav, 0, body_end)
