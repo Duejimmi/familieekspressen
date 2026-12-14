@@ -27,6 +27,7 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 | Klassisk eventyr-indledning i låge 1 ("Der var engang …") | 🟡 skrevet · indtales i morgen med fuld model |
 | Lydeffekter, der passer til historien | ✅ 27 effekter online i låge 1–14 · 5 sorteret fra (kunne ikke bekræftes) · 2 venter på ny indtaling |
 | Seriesiden: tryk på julebanneret, se alle låger, hvor langt I er, og start forfra (også låge 1) | ✅ |
+| Mappen »Billeder fra Nollers julepost« nederst på seriesiden (kun åbnede låger, tryk for stort billede, swipe) | ✅ |
 | Afsnit 15–22 (ca. 9 min) | ⏳ |
 | Afsnit 23 mini-special (ca. 15 min, 2 valg) | ⏳ |
 | Afsnit 24 julespecial (ca. 18 min, 4 valg) | ⏳ |
