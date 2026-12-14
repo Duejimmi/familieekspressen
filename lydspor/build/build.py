@@ -539,7 +539,8 @@ function drawSeries(){
     <section class="jul-hero serie-hero">${julBanner?`<img class="cover" src="${julBanner}" alt="" draggable="false">`:''}<div class="jul-copy">
       <div class="eyebrow">${icon('stars',18)}Julekalender · 24 låger</div><h1>Nollers hemmelige julepost</h1>
       <p>${julLit()} af 24 lys tændt på Nollers ønsketavle</p>
-      ${nb?`<div class="jul-btns"><button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${started(nb)?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button></div>`:''}</div></section>
+      <div class="jul-btns">${nb?`<button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${started(nb)?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button>`:''}
+      <button class="jul-auto" data-act="autonext" role="switch" aria-checked="${!!state.autoNext}">${icon('play',16)}Autoplay: ${state.autoNext?'til':'fra'}</button></div></div></section>
     <section class="ep-list">${rows}</section>${galFolder()}`;
   paint(main);
 }
@@ -613,8 +614,87 @@ function julEnd(){
   const nx=julDoors.find(d=>d.day===current.day+1);
   const badge=`<div class="end-badge">${icon('stars')}${julLit()} af 24 lys tændt på Nollers ønsketavle</div>`;
   if(!nx)return badge+'<div class="end-badge">Glædelig jul!</div>';
+  if(nx.id&&julOpen(nx.day)&&autoPending&&autoTarget)return badge+autoCard(autoTarget);
   if(nx.id&&julOpen(nx.day))return badge+`<button class="answer" data-act="open" data-id="${nx.id}">${icon('play')}Næste låge: ${esc(nx.title)}${icon('arrow')}</button>`;
   return badge+`<div class="end-badge">${icon('clock')}Låge ${nx.day} ${julOpen(nx.day)?'kommer snart':'åbner '+nx.day+'. december'}</div>`;
+}
+// Autoplay: når en historie slutter, starter den næste selv.
+// Julekalender: næste låge (kun låger, der er åbnet). Godnathistorier: kun godnathistorier,
+// først dem, I ikke har hørt til ende; er alle hørt, en tilfældig. De kører i "Bare lyt".
+// Stop = godnat og outro som normalt. Med skærmen slukket startes den næste med det samme.
+let autoTimer=0,autoPending=false,autoSkipIntro=false,autoTarget=null;
+function clearAutoNext(){if(autoTimer){clearInterval(autoTimer);autoTimer=0;}}
+function autoNextTarget(){
+  if(!state.autoNext||!current||node().choices.length||window.sleepDue?.())return null;
+  if(current.series){
+    const nx=julDoors.find(d=>d.day===current.day+1);
+    return nx&&nx.id&&julOpen(nx.day)&&getBook(nx.id)?{id:nx.id,title:nx.title,series:true}:null;
+  }
+  const others=books.filter(b=>b.id!==current.id&&!b.series);
+  if(!others.length)return null;
+  const fresh=others.filter(b=>!state.history[b.id]?.ended), pool=fresh.length?fresh:others;
+  const b=pool[Math.floor(Math.random()*pool.length)];
+  return {id:b.id,title:b.title,series:false};
+}
+function autoCard(t){
+  return `<div class="auto-next" id="autoNext">${icon('play',22)}<span>${t.series?'Næste låge':'Næste historie'} starter om <b>8</b> sek.<small>${esc(t.title)}</small></span>
+    <div class="acts"><button class="primary" data-act="autogo">${icon('play',17)}Start nu</button><button class="secondary" data-act="autostop">Stop</button></div></div>`;
+}
+function startNext(t){clearAutoNext();autoSkipIntro=document.hidden;openStory(t.id,!t.series);}
+function runAutoNext(nx){
+  if(document.hidden){startNext(nx);return;}
+  let left=8;
+  autoTimer=setInterval(()=>{
+    const el=$('#autoNext');
+    if(!current||!el||window.sleepDue?.()){clearAutoNext();return;}
+    if(--left<=0||document.hidden){startNext(nx);return;}
+    el.querySelector('b').textContent=left;
+  },1000);
+}
+function endedNaturally(){
+  const nx=autoNextTarget();
+  autoTarget=nx;autoPending=!!nx;finish(!nx);autoPending=false;
+  if(nx)runAutoNext(nx);
+}
+// Fuld skærm: billederne fylder skærmen, teksten kan foldes sammen til en rund knap i hjørnet.
+let wakeLock=null,cineFS=false;
+function cineSync(){const b=document.body;b.classList.toggle('cine-min',b.classList.contains('cinema')&&!!state.cineMin);}
+async function keepAwake(on){
+  try{
+    if(on&&!wakeLock&&navigator.wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener('release',()=>{wakeLock=null;});}
+    else if(!on&&wakeLock){const w=wakeLock;wakeLock=null;await w.release();}
+  }catch{}
+}
+function cinema(on){
+  const b=document.body;
+  if(on===b.classList.contains('cinema'))return;
+  b.classList.toggle('cinema',on);b.classList.remove('cine-hide');cineSync();keepAwake(on);
+  const fsEl=document.fullscreenElement||document.webkitFullscreenElement;
+  if(on){
+    const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone;
+    const el=document.documentElement,rq=el.requestFullscreen||el.webkitRequestFullscreen;
+    if(!standalone&&rq){try{cineFS=true;const p=rq.call(el);p?.catch?.(()=>{cineFS=false;});}catch{cineFS=false;}}
+  }else{
+    cineFS=false;
+    if(fsEl){try{(document.exitFullscreen||document.webkitExitFullscreen).call(document)?.catch?.(()=>{});}catch{}}
+  }
+}
+for(const ev of ['fullscreenchange','webkitfullscreenchange'])document.addEventListener(ev,()=>{if(cineFS&&!(document.fullscreenElement||document.webkitFullscreenElement)){cineFS=false;cinema(false);}});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('cinema'))keepAwake(true);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('cinema')&&!modal.open){e.stopImmediatePropagation();cinema(false);}},true);
+document.addEventListener('click',e=>{
+  const b=document.body;
+  if(!b.classList.contains('cinema')||e.target.closest('button,input,a,#reader,#songpic,dialog'))return;
+  if(e.target.closest('.jacket'))b.classList.toggle('cine-hide');
+});
+// Del Lydspor: QR-kode og link (forsiden og Indstillinger).
+const appUrl='https://lydspor-godnat.netlify.app/', qrSrc='__QR__';
+function qrBox(sz){return `<div class="qr-box"><img src="${qrSrc}" alt="QR-kode til Lydspor" width="${sz}" height="${sz}" draggable="false"></div>`;}
+function shareCard(){
+  return `<section class="share-card">${qrBox(132)}<div class="share-copy"><h2>Del Lydspor</h2>
+    <p>Scan koden med kameraet på en anden telefon eller iPad, så åbner Lydspor med det samme.</p>
+    <span class="share-url">lydspor-godnat.netlify.app</span>
+    ${navigator.share?`<button class="secondary share-btn" data-act="share">${icon('arrow',16)}Del link</button>`:''}</div></section>`;
 }
 // Sangnumre: stemningsbilleder (skifter undervejs) og sangtekst vises, mens koret synger.
 let songShown=null,songIdx=-1;
@@ -726,13 +806,54 @@ HOME_CSS = """
 .gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0a142ecc;color:#fff;border:1px solid #ffffff30}
 .gal-prev{left:10px}.gal-next{right:10px}
 .gal-count{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:#0a142ecc;color:#fff;font-size:14px;font-weight:600}
+.jul-auto{gap:8px;padding:10px 16px;border-radius:999px;background:#0a142e99;color:#fff;font-weight:650;font-size:15px;border:1px solid #ffffff33}
+.jul-auto[aria-checked=true]{background:#ffda9033;border-color:var(--gold);color:var(--gold)}
+.auto-next{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;padding:14px 16px;border-radius:16px;background:#ffda901c;border:1px solid #ffda9055;margin-bottom:6px}
+.auto-next>svg{color:var(--gold)}
+.auto-next span{font-weight:650;font-size:16px}.auto-next small{display:block;color:#c3c4db;font-weight:500;font-size:14px;margin-top:2px}
+.auto-next .acts{grid-column:1/-1;display:flex;gap:10px}.auto-next .acts button{flex:1;margin:0;min-height:46px;gap:8px}
+.share-card{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:center;margin:16px 0 44px;padding:18px;border-radius:20px;background:#ffffff0b;border:1px solid #ffffff14;max-width:660px}
+.qr-box{background:#fff;border-radius:14px;padding:8px;line-height:0;flex:none}
+.qr-box img{display:block;width:132px;height:132px}
+.share-copy h2{font:400 clamp(22px,2.4vw,28px)/1.15 var(--serif);margin:0 0 6px}
+.share-copy p{margin:0 0 8px;color:#c3c4db;font-size:15px}
+.share-url{color:var(--gold);font-weight:650;font-size:15px}
+.share-btn{margin-top:12px;min-height:42px}
+.share-mini{display:flex;gap:16px;align-items:center}.share-mini .qr-box img{width:110px;height:110px}.share-mini p{margin:0;font-size:14px;color:#c3c4db;line-height:1.5}.share-mini b{color:var(--gold)}
+@media(max-width:520px){.share-card{grid-template-columns:1fr;justify-items:center;text-align:center}}
+.cine-x,.cine-bubble,.cine-fold{display:none}
+body.cinema{overflow:hidden}
+body.cinema header,body.cinema .navline{display:none!important}
+body.cinema .player{position:fixed;inset:0;z-index:40;display:block;min-height:0;border:0;border-radius:0;background:#04060d}
+body.cinema .jacket{position:absolute;inset:0;height:auto;max-height:none;min-height:0;border-radius:0;background:#04060d;justify-content:flex-end;padding:0 max(18px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left))}
+body.cinema .jacket .cover,body.cinema .jacket img.scene{object-fit:contain;object-position:50% 50%}
+body.cinema .jacket:after{background:linear-gradient(0deg,#04060de6 0,#04060d99 13%,transparent 30%)}
+body.cinema .jacket .eyebrow,body.cinema .jacket h1,body.cinema .jacket .save,body.cinema .jacket .enlarge{display:none}
+body.cinema .jacket .speaker{width:min(720px,100%);margin:0 auto;transition:opacity .35s}
+body.cinema .cine-x{display:grid;place-items:center;position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));transition:opacity .35s}
+body.cinema.cine-hide .jacket .speaker,body.cinema.cine-hide .cine-x{opacity:0;pointer-events:none}
+body.cinema.cine-min .cine-bubble{display:grid;place-items:center;position:absolute;z-index:3;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:58px;height:58px;border-radius:50%;background:var(--gold);color:#1b1407;box-shadow:0 8px 24px #0008;border:0}
+body.cinema #reader{position:fixed;z-index:45;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));width:min(430px,calc(100vw - 28px));max-height:min(62vh,580px);min-height:0;overflow:auto;padding:16px 18px;gap:10px;border-radius:20px;background:#0a0f22e6;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border:1px solid #ffffff22;box-shadow:0 18px 50px #0009}
+body.cinema.cine-min #reader{display:none}
+body.cinema #reader .overall,body.cinema #reader .footline{display:none}
+body.cinema #reader .question h2,body.cinema #reader .decisions h2{font-size:20px;padding-right:44px}
+body.cinema #reader .text-wrap{flex:none;height:min(40vh,400px);min-height:0}
+body.cinema #reader .transcript p{font-size:17px;line-height:1.5}
+body.cinema .cine-fold{display:grid;place-items:center;position:absolute;top:10px;right:10px;width:38px;height:38px;border-radius:50%;background:#ffffff1f;color:#fff;border:0;z-index:2}
+@media(max-width:600px) and (orientation:portrait){body.cinema #reader{top:calc(max(14px,env(safe-area-inset-top)) + 58px);left:max(14px,env(safe-area-inset-left));right:auto;width:calc(100vw - 28px);max-height:34vh}
+ body.cinema #reader .text-wrap{height:18vh}
+ body.cinema:not(.cine-min) .jacket .cover,body.cinema:not(.cine-min) .jacket img.scene{object-position:50% 66%}}
 @media(max-width:720px){.gal-card{grid-template-columns:104px 1fr auto;gap:12px;padding:10px}.gal-stack{width:104px}.gal-go{width:38px;height:38px}.gal-grid{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:720px){.ep{grid-template-columns:104px 1fr;gap:12px}.ep-blurb{display:none}.ep-acts{grid-column:1/-1;flex-direction:row}.ep-acts>button{flex:1}.ep-off .ep-acts{display:none}}
 @media(max-width:720px){.row-scroll>.tile{flex-basis:80%}}
 """
 assert html.count('</style>') == 1
 html = html.replace('</style>', HOME_CSS + '</style>', 1)
-html = html.replace('function drawHome(){', HOME_JS + 'function drawHome(){', 1)
+import base64 as _b64
+_qr = next((q for q in (JULDIR.parent / 'qr' / 'lydspor-qr.svg', HERE.parent / 'qr' / 'lydspor-qr.svg') if q.exists()), None)
+assert _qr, 'QR-kode mangler: lydspor/qr/lydspor-qr.svg'
+QR_URI = 'data:image/svg+xml;base64,' + _b64.b64encode(_qr.read_bytes()).decode()
+html = html.replace('function drawHome(){', HOME_JS.replace('__QR__', QR_URI) + 'function drawHome(){', 1)
 ui_reps = [
  ("function cover(b) {return `<img class=\"cover\" data-art=\"${b.id}\" alt=\"\" draggable=\"false\">`;}",
   "function cover(b) {return b.art?`<img class=\"cover\" data-art=\"${b.id}\" alt=\"\" draggable=\"false\">`:`<span class=\"cover jul-ph\" data-day=\"${b.day||''}\"></span>`;}"),
@@ -765,6 +886,27 @@ ui_reps = [
   "const train = id === 'tog', woods = id === 'skov', space = id === 'drage', fire = id === 'pejs';"),
  ("      if (space) {\n", "      if (fire) {\n        samples[i] = .55 * rumble + .07 * wind;\n      } else if (space) {\n"),
  ("    if (woods) {\n", "    if (fire) {\n      for (let t = .2; t < span - .3; t += .04 + Math.random() * Math.random() * .9) {\n        const s0 = Math.round(t * hz), amp = .04 + .5 * Math.random() ** 4;\n        for (let j = 0; j < hz * .01; j++) samples[s0 + j] += amp * (Math.random() * 2 - 1) * Math.exp(-j / (hz * .0018));\n      }\n    }\n    if (woods) {\n"),
+ # forsiden: Del Lydspor med QR-kode nederst
+ ("main.innerHTML=julRow()+hero(books[featured])+shelfRows();", "main.innerHTML=julRow()+hero(books[featured])+shelfRows()+shareCard();"),
+ # Indstillinger: autoplay og Del Lydspor
+ ("${toggleSetting('readChoices','Læs valgene højt','Hør begge muligheder, før du vælger.')}",
+  "${toggleSetting('readChoices','Læs valgene højt','Hør begge muligheder, før du vælger.')}\n    ${toggleSetting('autoNext','Autoplay: afspil næste automatisk','Julekalenderen fortsætter med næste låge. Godnathistorierne fortsætter med en, I ikke har hørt, og ellers en tilfældig.')}"),
+ ('<details class="about">', '<section class="settings-block"><h3>${icon(\'heart\',18)}Del Lydspor</h3><div class="share-mini">${qrBox(110)}<p>Scan koden med kameraet på en anden telefon eller iPad.<br><b>lydspor-godnat.netlify.app</b></p></div></section>\n    <details class="about">'),
+ # autoplay: naturlig slutning -> næste låge (søvntimeren kan stadig stoppe)
+ ("  window.refreshSleepTimer = refresh;\n", "  window.refreshSleepTimer = refresh;\n  window.sleepDue = due;\n"),
+ ("  }else finish();\n};", "  }else endedNaturally();\n};"),
+ ("  if(introPending&&!record().ended&&record().path.length===1&&record().time<.5){introPending=false;playIntro();return;}",
+  "  if(autoSkipIntro){autoSkipIntro=false;introPending=false;}\n  if(introPending&&!record().ended&&record().path.length===1&&record().time<.5){introPending=false;playIntro();return;}"),
+ ("function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);\n", "function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);cinema(false);clearAutoNext();\n"),
+ ("function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;clearAutoNext();cineSync();\n"),
+ # fuld skærm: knapper i afspilleren og i tekstvinduet
+ ("${btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}",
+  "${b.series?btn('cinema','Fuld skærm',icon('expand',21),'circle enlarge')+btn('cinemaoff','Luk fuld skærm',icon('close',22),'circle cine-x')+btn('cinetext','Vis teksten',icon('book',24),'cine-bubble'):btn('enlarge','Vis hele billedet',icon('expand',21),'circle enlarge')}"),
+ ("  $('#reader').innerHTML=head+content;", "  $('#reader').innerHTML=(current.series?btn('cinetext','Skjul teksten',icon('close',18),'cine-fold'):'')+head+content;"),
+ ("${current.series?julEnd():`<div class=\"end-badge\">", "${current.series?julEnd():(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">"),
+ ("  showingResult=true;savePosition();drawReader();", "  showingResult=true;document.body.classList.remove('cine-min');savePosition();drawReader();"),
+ ("    case 'serie':go('serie');break;\n",
+  "    case 'serie':go('serie');break;\n    case 'cinema':cinema(true);break;\n    case 'cinemaoff':cinema(false);break;\n    case 'cinetext':state.cineMin=!document.body.classList.contains('cine-min');persist();cineSync();break;\n    case 'autonext':state.autoNext=!state.autoNext;persist();if(view==='serie')drawSeries();notify(state.autoNext?'Autoplay er slået til.':'Autoplay er slået fra.');break;\n    case 'autostop':clearAutoNext();drawReader();sayGoodnight();break;\n    case 'autogo':if(autoTarget)startNext({...autoTarget});break;\n    case 'share':navigator.share?.({title:'Lydspor · Godnathistorier',url:appUrl}).catch(()=>{});break;\n"),
 ]
 for a_, b_ in ui_reps:
     assert html.count(a_) == 1, a_[:80]
