@@ -540,8 +540,57 @@ function drawSeries(){
       <div class="eyebrow">${icon('stars',18)}Julekalender · 24 låger</div><h1>Nollers hemmelige julepost</h1>
       <p>${julLit()} af 24 lys tændt på Nollers ønsketavle</p>
       ${nb?`<div class="jul-btns"><button class="primary" data-act="open" data-id="${nb.id}">${icon('play',18)}${started(nb)?'Fortsæt låge '+nb.day:'Åbn låge '+nb.day}</button></div>`:''}</div></section>
-    <section class="ep-list">${rows}</section>`;
+    <section class="ep-list">${rows}</section>${galFolder()}`;
   paint(main);
+}
+// Billeder fra Nollers julepost: alle billeder fra de låger, der er åbnet (intet smugkig i kommende låger).
+function julPics(b){
+  const out=[],seen=new Set(),add=src=>{if(src&&!seen.has(src)){seen.add(src);out.push(src);}};
+  add(b.art);
+  for(const n of Object.values(b.nodes||{})){
+    const all=(n.pics||[]).map(p=>({t:p.t,src:p.src}));
+    for(const sg of n.songs||[]){const ps=sg.pics?.length?sg.pics:(sg.pic?[sg.pic]:[]);ps.forEach((src,i)=>all.push({t:sg.start+i*(sg.end-sg.start)/ps.length,src}));}
+    all.sort((x,y)=>x.t-y.t).forEach(p=>add(p.src));
+  }
+  return out;
+}
+function galDoors(){return julDoors.filter(d=>d.id&&julOpen(d.day)&&getBook(d.id)).map(d=>({d,pics:julPics(getBook(d.id))}));}
+let galList=[],galIdx=0,galX=null,galTouch=false;
+function galFolder(){
+  const g=galDoors(),all=g.flatMap(x=>x.pics);if(!all.length)return '';
+  const pick=[0,1,2,3].map(i=>all[Math.floor((i+.5)*all.length/4)]);
+  return `<section class="gal-folder"><button class="gal-card" data-act="galleri" aria-label="Billeder fra Nollers julepost">
+    <span class="gal-stack">${pick.map(src=>`<img src="${src}" alt="" draggable="false" loading="lazy">`).join('')}</span>
+    <span class="gal-copy"><span class="gal-title">Billeder fra Nollers julepost</span><span class="gal-sub">${all.length} billeder fra låge 1–${g.at(-1).d.day}</span></span>
+    <span class="gal-go">${icon('next',22)}</span></button></section>`;
+}
+function drawGallery(){
+  header('galleri');
+  const g=galDoors();galList=g.flatMap(x=>x.pics);let k=0;
+  main.innerHTML=`<button class="subtle serie-back" data-act="serie">${icon('back',17)}Julekalender</button>
+    <div class="gal-head"><div class="eyebrow">${icon('stars',18)}Julekalender</div><h1>Billeder fra Nollers julepost</h1>
+    <p>${galList.length} billeder fra de låger, der er åbnet. Tryk på et billede for at se det stort.</p></div>
+    ${g.map(({d,pics})=>`<section class="gal-door"><h2><span>Låge ${d.day}</span>${esc(d.title)}</h2>
+      <div class="gal-grid">${pics.map(src=>`<button class="gal-pic" data-act="galpic" data-index="${k++}" aria-label="Vis billedet stort"><img src="${src}" alt="" loading="lazy" draggable="false"></button>`).join('')}</div></section>`).join('')}`;
+  paint(main);
+}
+function showGal(i){
+  if(!galList.length)return;
+  galIdx=(i+galList.length)%galList.length;
+  if(!modal.open||!modal.classList.contains('gal')){
+    modal.className='picture gal';
+    modal.innerHTML=`<div class="art-view"><img id="modalHeading" alt="">
+      <button class="gal-nav gal-prev" data-act="galprev" aria-label="Forrige billede">${icon('prev',26)}</button>
+      <button class="gal-nav gal-next" data-act="galnext" aria-label="Næste billede">${icon('next',26)}</button>
+      <span class="gal-count"></span></div>
+      <button class="back-to-story" data-act="close">${icon('close',20)}Tilbage til billederne</button>`;
+  }
+  if(!galTouch){galTouch=true;
+    modal.addEventListener('touchstart',e=>{galX=modal.classList.contains('gal')?e.touches[0].clientX:null;},{passive:true});
+    modal.addEventListener('touchend',e=>{if(galX==null)return;const dx=e.changedTouches[0].clientX-galX;galX=null;if(Math.abs(dx)>45)showGal(galIdx+(dx<0?1:-1));},{passive:true});}
+  $('#modalHeading').src=galList[galIdx];
+  modal.querySelector('.gal-count').textContent=(galIdx+1)+' / '+galList.length;
+  if(!modal.open)modal.showModal();
 }
 function julRow(){
   if(!julDoors.length)return '';
@@ -643,7 +692,8 @@ HOME_CSS = """
 .ep{display:grid;grid-template-columns:clamp(120px,21vw,230px) 1fr auto;gap:18px;align-items:center;padding:10px;border-radius:16px;background:#ffffff0b;border:1px solid #ffffff12}
 .ep-next{border-color:var(--gold);background:#ffffff14}
 .ep-off{opacity:.5}
-.ep-art{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0a142e}
+.ep-art{position:relative;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:#0a142e;isolation:isolate}
+.ep-art .jul-ph:before{display:none}
 .ep-art .cover{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ep-day{position:absolute;left:6px;top:6px;min-width:26px;text-align:center;padding:2px 7px;border-radius:8px;background:#0a142ed9;color:var(--gold);font-weight:700;font-size:14px}
 .ep-copy{display:flex;flex-direction:column;gap:5px;min-width:0}
@@ -656,6 +706,27 @@ HOME_CSS = """
 .ep-play,.ep-restart{gap:7px;padding:11px 18px;border-radius:999px;font-weight:700;font-size:15px;white-space:nowrap}
 .ep-play{background:var(--gold);color:#1b1407}
 .ep-restart{background:#ffffff17;color:#fff;font-weight:600}
+.gal-folder{padding:6px 0 56px}
+.gal-card{display:grid;grid-template-columns:auto 1fr auto;gap:20px;align-items:center;width:100%;padding:14px 18px 14px 14px;border-radius:18px;background:linear-gradient(135deg,#ffda9021,#ffffff0b);border:1px solid #ffda9047;color:var(--ink);text-align:left}
+.gal-stack{display:grid;grid-template-columns:1fr 1fr;gap:4px;width:clamp(120px,21vw,230px);aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#0a142e}
+.gal-stack img{width:100%;height:100%;object-fit:cover;display:block}
+.gal-copy{display:grid;gap:6px}
+.gal-title{font:400 clamp(20px,2.4vw,28px)/1.15 var(--serif)}
+.gal-sub{color:#c3c4db;font-size:15px}
+.gal-go{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1b1407}
+.gal-head{margin:8px 0 22px}.gal-head h1{font:400 clamp(30px,4.4vw,52px)/1.08 var(--serif);margin:8px 0 10px}.gal-head p{color:#c3c4db;margin:0}
+.gal-door{margin:0 0 30px}
+.gal-door h2{display:flex;gap:12px;align-items:baseline;font:400 clamp(20px,2.4vw,26px)/1.2 var(--serif);margin:0 0 12px}
+.gal-door h2 span{font:750 13px/1 DM,system-ui,sans-serif;color:var(--gold);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.gal-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(clamp(140px,22vw,240px),1fr));gap:10px}
+.gal-pic{padding:0;border:0;border-radius:12px;overflow:hidden;aspect-ratio:16/9;background:#0a142e;cursor:zoom-in}
+.gal-pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .25s}
+.gal-pic:hover img{transform:scale(1.04)}
+.gal .art-view{position:relative}
+.gal-nav{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:#0a142ecc;color:#fff;border:1px solid #ffffff30}
+.gal-prev{left:10px}.gal-next{right:10px}
+.gal-count{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:4px 12px;border-radius:999px;background:#0a142ecc;color:#fff;font-size:14px;font-weight:600}
+@media(max-width:720px){.gal-card{grid-template-columns:104px 1fr auto;gap:12px;padding:10px}.gal-stack{width:104px}.gal-go{width:38px;height:38px}.gal-grid{grid-template-columns:1fr 1fr;gap:8px}}
 @media(max-width:720px){.ep{grid-template-columns:104px 1fr;gap:12px}.ep-blurb{display:none}.ep-acts{grid-column:1/-1;flex-direction:row}.ep-acts>button{flex:1}.ep-off .ep-acts{display:none}}
 @media(max-width:720px){.row-scroll>.tile{flex-basis:80%}}
 """
@@ -684,11 +755,11 @@ ui_reps = [
  ("function renderScene(){\n  stopPrompt();stopIntro(.3);\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);songView(-1);sceneShown=null;\n"),
  ("function go(page) {\n  stopPrompt();stopIntro(.3);\n", "function go(page) {\n  stopPrompt();stopIntro(.3);songView(-1);\n"),
  # seriesiden for julekalenderen
- ("  page==='home'?drawHome():drawLibrary();", "  page==='home'?drawHome():page==='serie'?drawSeries():drawLibrary();"),
+ ("  page==='home'?drawHome():drawLibrary();", "  page==='home'?drawHome():page==='serie'?drawSeries():page==='galleri'?drawGallery():drawLibrary();"),
  ("${from==='home'?'Historier':'Bibliotek'}", "${from==='home'?'Historier':from==='serie'?'Julekalender':'Bibliotek'}"),
- ("  if(current)syncTimeline();else if(view==='home')drawHome();else drawLibrary();", "  if(current)syncTimeline();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else drawLibrary();"),
- ("      if(current)syncReading();else if(view==='home')drawHome();else drawLibrary();", "      if(current)syncReading();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else drawLibrary();"),
- ("    case 'home':go('home');break;\n", "    case 'home':go('home');break;\n    case 'serie':go('serie');break;\n    case 'fromstart':{const f=state.history[id]?.found||[];state.history[id]={path:['start'],time:0,ended:false,date:Date.now(),found:f};persist();openStory(id);break;}\n"),
+ ("  if(current)syncTimeline();else if(view==='home')drawHome();else drawLibrary();", "  if(current)syncTimeline();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();"),
+ ("      if(current)syncReading();else if(view==='home')drawHome();else drawLibrary();", "      if(current)syncReading();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();"),
+ ("    case 'home':go('home');break;\n", "    case 'home':go('home');break;\n    case 'serie':go('serie');break;\n    case 'galleri':go('galleri');break;\n    case 'galpic':showGal(Number(index));break;\n    case 'galprev':showGal(galIdx-1);break;\n    case 'galnext':showGal(galIdx+1);break;\n    case 'fromstart':{const f=state.history[id]?.found||[];state.history[id]={path:['start'],time:0,ended:false,date:Date.now(),found:f};persist();openStory(id);break;}\n"),
  # pejs-lyd til julekalenderen: blød glød og små knitren
  ("const train = id === 'tog', woods = id === 'skov', space = id === 'drage';",
   "const train = id === 'tog', woods = id === 'skov', space = id === 'drage', fire = id === 'pejs';"),
