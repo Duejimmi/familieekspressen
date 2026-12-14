@@ -4,7 +4,7 @@ I alt 102 billeder: 90 scenebilleder til låge 15–24 og 12 stemningsbilleder t
 Forsiderne til 15–24 og alle 24 ønsketavler er allerede modtaget og bruges, som de er.
 
 ## Sådan gør du
-1. **Fortsæt i den samme ChatGPT-samtale som pakke 1 og 2.** Så ligner figurerne sig selv. Bruger du en ny samtale, så indsæt først "Trin 1" fra den første billedpakke og beskeden fra pakke 2 igen, og upload jul_figurer.png og 2–3 af de tidligere billeder som reference.
+1. **Fortsæt i den samme ChatGPT-samtale som pakke 1 og 2.** Så ligner figurerne sig selv. Upload gerne figurarket (jul_figurer) og forsiderne til låge 20 og 24 igen sammen med beskeden, så ChatGPT har dem lige foran sig. Bruger du en ny samtale, så indsæt først "Trin 1" fra den første billedpakke og beskeden fra pakke 2 igen, og upload jul_figurer.png og 2–3 af de tidligere billeder som reference.
 2. Indsæt beskeden nedenfor én gang.
 3. Send derefter én linje ad gangen, eller 3–4 linjer ad gangen, hvis ChatGPT kan klare det.
 4. Bed om en zip-fil efter hver blok (fx "Pak blok B i en zip med præcis de filnavne") og send den til Claude. Det behøver ikke være på én gang.
@@ -14,9 +14,25 @@ Forsiderne til 15–24 og alle 24 ønsketavler er allerede modtaget og bruges, s
 
 ## Besked til ChatGPT (indsæt én gang)
 
-Nu laver vi de sidste billeder til "Nollers hemmelige julepost", låge 15–24, i PRÆCIS samme stil, med de samme figurer og i samme 16:9-format som før. Billederne vises i appen, mens historien læses op. Nederste fjerdedel og venstre kant skal være rolige, fordi appen lægger titlen der. Ingen tekst, bogstaver eller tal i billederne, medmindre jeg skriver det. Sedler og breve har kun små krøllede streger. Vera har altid sin røde hue med kvast, Esther sin grønne strikhue. Noller er lillebitte (ikke højere end en mælkekarton) med hvidt skæg og en grå hue med mange farvede lapper, også en lille blå firkantet lap øverst. Voksne kan ikke se ham, så når voksne er tæt på, gemmer han sig eller står i skyggen. Pertentlig: lillebitte, tynd nisse i blå uniform med guldknapper, blå hue der står lige op, kikkert og skriveblok. Overpostnisse Gnavpot: lang og tynd nisse (tre gange så høj som Noller), blå uniform med mange blanke knapper, briller på næsetippen og en meget lang skriveblok rullet sammen som tapet. Frøken Glimmer: en skade med blågrønne glimt i fjerene og en lille hvid plet over det ene øje. Knud er det mørke marsvin (sort med lidt brunt og en lille hvid plet i panden), Martin det trefarvede (sort, rødbrun og hvid) med helt hvid næse.
+Nu laver vi de sidste billeder til "Nollers hemmelige julepost", låge 15–24, i PRÆCIS samme stil og i samme 16:9-format som før. Figurerne skal se ud PRÆCIS som på figurarket (jul_figurer) og i de billeder, du allerede har lavet: samme ansigter, frisurer, tøj og størrelser. Billederne vises i appen, mens historien læses op. Nederste fjerdedel og venstre kant skal være rolige, fordi appen lægger titlen der. Ingen tekst, bogstaver eller tal i billederne, medmindre jeg skriver det. Sedler og breve har kun små krøllede streger.
 
-Nye bifigurer: Asta (7 år, lyserød flyverdragt, lyse fletninger), Yusuf (6 år, mørkt krøllet hår, blå hue med kvast, rød kælk), Emil (9 år, hvid skjorte og et alt for stort slips, fregner), Lilly (5 år, Emils lillesøster, to musetotter, holder en dukke), Noa (6 år, nattøj med dinosaurer, mælkeskæg) og hans mormor (grå krøller, pænt forklæde, tynd guldring med en lille blå sten), Karen som barn i 1966 (8 år, lange lyse fletninger, ternet kjole, strikkede strømper), Inger som barn i 1966 (røde fletninger, mangler to fortænder), Fru Hansen i dag (lille gammel dame, hvidt hår sat op med en kam) og den unge Noller i 1966 (samme Noller, men kortere skæg og en grå hue helt uden lapper).
+Faste figurer, som du har tegnet dem hidtil:
+- Vera: som på figurarket, rød strikhue med stor kvast og rød sweater med hvide stjerner. Udenfor rød flyverdragt.
+- Esther: som på figurarket, grøn strikhue og stribet sweater i lilla, gul og creme. Udenfor mørkegrøn flyverdragt.
+- Noller: lillebitte, ikke højere end en mælkekarton. Langt hvidt skæg, rund rød næse, spidse ører, grå hue med mange farvede lapper (blå, røde, gule og orange), grå strikket trøje, brune knickers og træsko. Voksne kan ikke se ham, så når voksne er tæt på, gemmer han sig eller står i skyggen.
+- Pippi: den lille, langhårede hvide hund med sorte og grå pletter og rød nissehue med hvid kvast.
+- Knud er det mørke marsvin (sort med lidt brunt og en lille hvid plet i panden), Martin det trefarvede (sort, rødbrun og hvid) med helt hvid næse.
+- Far: kort brunt hår, rød juletrøje med hvide rensdyr og stjerner og et stribet forklæde.
+- Mor: brunt, krøllet hår, mørkegrøn cardigan, brun nederdel og et lille, vidende smil.
+- Bedstemor Karen: kort, krøllet sølvgråt hår, briller, rustrød strikcardigan, perlekæde og grøn nederdel.
+- Fru Hansen: lille gammel dame med hvidt hår sat op med en kam, briller og lilla cardigan.
+- Observatør Pertentlig: lillebitte og tynd, ikke større end Noller. Blå uniform med guldknapper, høj, spids blå hue, briller, kikkert om halsen og skriveblok.
+- Overpostnisse Gnavpot: lang og tynd, cirka så høj som pigerne, altså meget større end Noller og Pertentlig, som på figurarket og forsiden til låge 24. Høj, spids blå hue, briller helt ude på næsetippen, lang spids næse, blå uniform med mange blanke guldknapper, brun skuldertaske og en meget lang skriveblok, der er rullet sammen som en rulle tapet.
+- Frøken Glimmer: skaden, sort og hvid med blågrønne glimt i vinger og hale og altid sin lillebitte perlekæde om halsen.
+
+Nye bifigurer: Asta (7 år, lyserød flyverdragt, lyse fletninger), Yusuf (6 år, mørkt krøllet hår, blå hue med kvast, rød kælk), Emil (9 år, hvid skjorte og et alt for stort slips, fregner), Lilly (5 år, Emils lillesøster, to musetotter, holder en dukke), Noa (6 år, nattøj med dinosaurer, mælkeskæg) og hans mormor (grå krøller, pænt forklæde, tynd guldring med en lille blå sten), Inger som barn i 1966 (røde fletninger, mangler to fortænder).
+
+Jul 1966 tegnes i varme, lidt falmede farver, og figurerne ser ud som på de 1966-billeder, du allerede har lavet (forsiden til låge 20 og sangbillederne til låge 14): Karen som barn er 8 år med lange lyse fletninger med små sløjfer, hvid bluse med blondekrave, rødternet kjole og hvide strikstrømper. Den unge Noller er den samme Noller i samme tøj og samme grå, lappede hue, bare med lidt kortere skæg.
 
 Når jeg skriver et filnavn, laver du ét billede med præcis det navn (.png). Bekræft, at du har forstået.
 
@@ -29,7 +45,7 @@ Her må motivet gerne fylde hele billedet, for der ligger ingen titel ovenpå.
 - **jul16_sang.png:** Inde i en lille, stearinlysoplyst landsbykirke: drengen Emil (9 år, hvid skjorte, alt for stort slips) synger med lukkede øjne foran alteret. På første række holder hans lillesøster Lilly og Vera og Esther hver et tændt lys højt op. Varmt, gyldent og rørende.
 - **jul16_sang_b.png:** Close-up af tre små hænder, der holder tre tændte stearinlys op i halvmørket. Lysene spejler sig i børnenes øjne. Stille og smukt.
 - **jul16_sang_c.png:** Hele kirken synger med: menighed med åbne munde, børnekoret i hvide kjoler med røde sløjfer, og far i juletrøje synger højest og tydeligt falsk, mens mor puffer ham. Glad og lidt sjov.
-- **jul20_sang.png:** Jul 1966 i varme, falmede farver: den lille Karen med fletninger og den unge Noller (kort skæg, grå hue uden lapper) sidder i vindueskarmen og synger, mens sneen vælter ned udenfor og når helt op til ruden. Nostalgisk og hyggeligt.
+- **jul20_sang.png:** Jul 1966 i varme, falmede farver: den lille Karen med fletninger og den unge Noller (som på de tidligere 1966-billeder) sidder i vindueskarmen og synger, mens sneen vælter ned udenfor og når helt op til ruden. Nostalgisk og hyggeligt.
 - **jul20_sang_b.png:** 1966: Karen og den unge Noller deler en skål risengrød med en stor klat smør i midten (smørøjet) under trappen, med hver sin lille ske. Gammeldags julepynt af papir. Varmt og rørende.
 - **jul20_sang_c.png:** 1966: Karen og Noller går gennem en lang tunnel gravet i den dybe sne med en lille lanterne. Noller bærer sin postsæk, og der hænger istapper fra loftet af sne. Eventyrligt.
 - **jul22_sang.png:** Vera og Esther sidder på gulvet foran den lille røde dør i trappeskabet og synger sagte med et stearinlys mellem sig. Inde bag døren ses ønsketavlen med 23 tændte lys og ét slukket. Drømmende og stille.
@@ -105,7 +121,7 @@ Til sidst: "Pak blok C i en zip-fil med præcis de filnavne."
 **Låge 20 – Dengang i 1966**
 - **jul20_b.png:** Morgen efter en kæmpe snestorm: sneen når helt op til vinduerne. Far i hue og vanter skovler en smal gang fra hoveddøren og synger. Pigerne kigger ud. Sjovt og vinterligt.
 - **jul20_c.png:** Strømmen er gået: huset oplyst af stearinlys. Bedstemor Karen sidder på det tredje trin, og pigerne sidder under hende med Pippi. Trappeskabet står på klem, og den lille røde dør ved gulvet står også på klem. Hyggeligt og lunt.
-- **jul20_d.png:** 1966 i falmede farver: den lille Karen syr en lillebitte blå firkantet lap på den unge Nollers grå hue, mens han drikker varm saft af et fingerbøl. Sødt og nostalgisk.
+- **jul20_d.png:** 1966 i falmede farver: den lille Karen syr en lillebitte blå firkantet lap over et hul i den unge Nollers grå hue, mens han drikker varm saft af et fingerbøl. Sødt og nostalgisk.
 - **jul20_e.png:** 1966, juleaften: den lille Karen forsegler et brev med et lille guldsegl og rødt lak ved et stearinlys. Gennem vinduet ses sne og måne. Højtideligt.
 - **jul20_f.png:** 1966: en flyttebil i sneen, og ved havelågen står en lille pige med røde fletninger (Inger) og græder og vinker til den lille Karen, der vinker fra bagruden. Vemodigt men blidt.
 - **jul20_g.png:** I dag: på trappen til det røde hus med de hvide vinduer krammer bedstemor Karen og Fru Hansen hinanden med et stearinlys mellem sig. De griner og græder. Pigerne og Pippi står i sneen ved siden af. Meget rørende.
@@ -165,15 +181,15 @@ Til sidst: "Pak blok F i en zip-fil med præcis de filnavne."
 
 - **jul24_b.png:** Nat i nisseposten: Gnavpot sover i dukkehuset med benene stikkende ud, fordi han er for lang. Glimmer sover på dukkehusets tag, og Noller ligger vågen på gulvet ved ønsketavlen med en vante som dyne. Sjovt og hyggeligt.
 - **jul24_c.png:** Gnavpot inspicerer: han kører en hvid handske hen over hylderne og skriver på sin enormt lange skriveblok, der ruller ud over gulvet. Noller står ret med vesten knappet forkert, og Pertentlig ser bange ud. Komisk.
-- **jul24_d.png:** Vera og Esther i julekjoler sidder på det tredje trin og tænker hårdt. Den lille røde dør i baggrunden. Juleaftensmorgen, gran og pynt.
+- **jul24_d.png:** Vera og Esther sidder på det tredje trin og tænker hårdt. Den lille røde dør i baggrunden. Juleaftensmorgen, gran og pynt.
 - **jul24_groed_a.png:** Vera fylder et fingerbøl med risengrød, og Esther sætter en stor klat smør i midten, så der kommer et smørøje. I baggrunden et stort fad risengrød i køkkenet. Hyggeligt.
 - **jul24_groed_b.png:** Gnavpot sidder med det tomme fingerbøl i hænderne og kigger rørt ned i det. Han har grød i skægget. Pigerne og Noller kigger forbløffede. Rørende og sjovt.
 - **jul24_dyr_a.png:** Pippi med rød nissehue ruller om på ryggen foran Gnavpot, som tager et skridt tilbage med sin lange skriveblok. Pigerne griner. Sjovt.
 - **jul24_dyr_b.png:** Gnavpot sidder ved marsvineburet og klør Martin på hans helt hvide næse med en lang finger. Martin lukker øjnene, og Gnavpot fniser. Knud kigger med. Sødt.
-- **jul24_e.png:** Juleaftenseftermiddag: Gnavpot er kravlet helt op i toppen af juletræet og retter stjernen, så den sidder lige. Pigerne i julekjoler kigger forbløffede op. Far ses i baggrunden med alt for meget tape. Sjovt og varmt.
+- **jul24_e.png:** Juleaftenseftermiddag: Gnavpot er kravlet helt op i toppen af juletræet og retter stjernen, så den sidder lige. Pigerne kigger forbløffede op. Far ses i baggrunden med alt for meget tape. Sjovt og varmt.
 - **jul24_f.png:** Gnavpot står ved vinduet med et lommeur og kigger ud på kirketårnet i skumringen. Pigerne kigger på guldbrevet på skrivebordet. Spændt.
-- **jul24_ned_a.png:** Pigerne går ned ad trappen med guldbrevet. Noller kigger ud af Esthers hætte, og Gnavpot sidder fornærmet i Veras hætte med sin lange skriveblok slæbende efter dem ned ad trinene. Komisk.
-- **jul24_ned_b.png:** Bedstemor Karen i mørkeblå kjole og perlekæde sidder i sin lænestol med en lille pakke med rødt gavebånd i skødet og holder guldbrevet. Hun stryger med tommelfingeren over seglet. Rørende.
+- **jul24_ned_a.png:** Pigerne går ned ad trappen med guldbrevet, og Noller kigger ud af Esthers hætte. Bag dem går den lange Gnavpot fornærmet ned ad trinene med stive skridt, og hans lange skriveblok slæber efter ham hele vejen ned. Komisk.
+- **jul24_ned_b.png:** Bedstemor Karen i sin rustrøde cardigan og perlekæde (som på forsiden til låge 24) sidder i sin lænestol med en lille pakke med rødt gavebånd i skødet og holder guldbrevet. Hun stryger med tommelfingeren over seglet. Rørende.
 - **jul24_luft_a.png:** Glimmer med en lille stump guirlande om halsen tager guldbrevet i næbbet fra Esthers hånd i trappevinduet. Varmt og eventyrligt.
 - **jul24_luft_b.png:** Glimmer flyver rundt om det tændte juletræ i stuen med guldbrevet, og far peger begejstret, mens mor taber en grydelap. Bedstemor Karen sidder i lænestolen og rækker hænderne frem. Glad og festlig.
 - **jul24_g.png:** Gnavpot står ved juletræet og tørrer øjnene i ærmet med brillerne i hånden. Pigerne og Noller kigger på ham. Rørende og stille.
