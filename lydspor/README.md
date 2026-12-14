@@ -28,3 +28,15 @@ python3 build/placeholder.py img
 python3 build/prep_img.py billeder img
 python3 build/build.py Lydspor-Boern.html tekster wav img Lydspor.html
 ```
+
+## Online (Netlify)
+Appen ligger som et separat Netlify-projekt: https://lydspor-godnat.netlify.app (site-id `cae4927a-a875-45ae-9922-8351355cc7f8`). Det ændrer intet ved andre projekter på kontoen.
+
+Web-udgaven bygges med lyd og billeder som separate filer og gøres klar til "Føj til hjemmeskærm":
+```
+LYDSPOR_ASSETS=netlify python3 build/build.py Lydspor-Boern.html tekster wav img netlify/index.html
+python3 build/pwa.py netlify
+(cd netlify && zip -r ../lydspor-netlify.zip .)
+curl -X POST -H "Content-Type: application/zip" --data-binary @lydspor-netlify.zip https://api.netlify.com/api/v1/sites/cae4927a-a875-45ae-9922-8351355cc7f8/deploys
+```
+Netlify-nøglen ligger som netværkshemmelighed for `api.netlify.com` i miljøet "Lawrence".

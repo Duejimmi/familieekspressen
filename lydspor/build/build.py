@@ -86,7 +86,17 @@ def concat_mp3(files, gaps):
     return out.read_bytes(), duration(out)
 
 
+import hashlib, os
+ASSETS = os.environ.get('LYDSPOR_ASSETS')  # sæt til en mappe for at lægge lyd/billeder som separate filer (til hosting)
+
+
 def uri(data, mime):
+    if ASSETS:
+        ext = {'audio/mpeg': 'mp3', 'image/webp': 'webp'}[mime]
+        name = hashlib.sha1(data).hexdigest()[:16] + '.' + ext
+        d = Path(ASSETS) / 'filer'; d.mkdir(parents=True, exist_ok=True)
+        (d / name).write_bytes(data)
+        return 'filer/' + name
     return f'data:{mime};base64,' + base64.b64encode(data).decode()
 
 
