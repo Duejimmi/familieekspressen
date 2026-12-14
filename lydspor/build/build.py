@@ -137,11 +137,6 @@ def node(sid, meta, seg):
         prompt = (pdata, pdur, cues)
     data, dur = mp3(wav, 0, body_end)
     lead = 0.0
-    if seg == 'start' and INTRO.exists():
-        body = TMP / 'body.wav'
-        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0', '-to', f'{body_end:.3f}', '-i', str(wav),
-                        '-ar', '24000', '-ac', '1', str(body)], check=True)
-        data, dur, lead = intro_mix(body)
     # afsnitsstarter
     shown, starts, acc = [], [], 0
     bw = sum(weight(p) for p in spoken)
@@ -180,55 +175,149 @@ for m in META:
     books.append(b)
     print('ok', m['id'], {s: (nodes[s]['duration'], len(nodes[s]['text'])) for s in SEGS})
 
+RAW = HERE / 'lyria'
+
+
+def music_file(name, args, kbps):
+    out = TMP / f'{name}.mp3'
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', *args, '-ar', '44100', '-ac', '2', '-b:a', f'{kbps}k', str(out)], check=True)
+    return uri(out.read_bytes(), 'audio/mpeg')
+
+
+def loop_bed(src):
+    """Gør musik-bunden sømløs: de sidste 4 sek. tones over i starten."""
+    import numpy as np, wave
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(src), '-ac', '2', '-ar', '44100', '-f', 's16le', '-'],
+                         capture_output=True, check=True).stdout
+    y = np.frombuffer(raw, np.int16).reshape(-1, 2).astype(float)
+    x = int(44100 * 4); head, tail = y[:x], y[-x:]
+    ramp = np.linspace(0, 1, x)[:, None]
+    body = y[x:-x].copy() if False else y[:-x].copy()
+    body[:x] = head * np.sqrt(ramp) + tail * np.sqrt(1 - ramp)
+    f = TMP / 'bedloop.wav'
+    with wave.open(str(f), 'wb') as w:
+        w.setnchannels(2); w.setsampwidth(2); w.setframerate(44100)
+        w.writeframes(np.clip(body, -32768, 32767).astype('<i2').tobytes())
+    return f
+
+
+INTRO_LEN, OUTRO_LEN = 12.0, 12.0
+mus = {'intro': '', 'outro': '', 'bed': ''}
+if (RAW / 'intro_raw.mp3').exists():
+    mus['intro'] = music_file('intro', ['-i', str(RAW / 'intro_raw.mp3'), '-t', str(INTRO_LEN),
+                                        '-af', f'afade=t=in:d=0.4,afade=t=out:st={INTRO_LEN - 3.5}:d=3.5'], 128)
+if (RAW / 'outro_raw.mp3').exists():
+    D = duration(RAW / 'outro_raw.mp3'); st = max(0, D - OUTRO_LEN)
+    mus['outro'] = music_file('outro', ['-ss', f'{st:.2f}', '-i', str(RAW / 'outro_raw.mp3'),
+                                        '-af', f'afade=t=in:d=1.5,afade=t=out:st={OUTRO_LEN - 2.5}:d=2.5'], 128)
+# Ingen musik under oplæsningen: musik-bunden lægges bevidst ikke i appen.
+
 godnat = []
 GN = HERE / 'godnat'
 for i in range(10):
     pair = [GN / f'godnat_{i}_{o}.wav' for o in (0, 1)]
     if not all(f.exists() for f in pair): break
-    godnat.append([uri(goodnight_mix(f) if OUTRO.exists() else mp3(f)[0], 'audio/mpeg') for f in pair])
-outro_only = uri(mp3(OUTRO)[0], 'audio/mpeg') if OUTRO.exists() else ''
-print('godnat-hilsner:', len(godnat))
-BED = MUSIC / 'bed.wav'
-bed_src = ''
-if BED.exists():
-    D = duration(BED)
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(BED), '-af', f'afade=t=in:d=3,afade=t=out:st={D-3:.2f}:d=3',
-                    '-ac', '1', '-b:a', '48k', str(TMP / 'bed.mp3')], check=True)
-    bed_src = uri((TMP / 'bed.mp3').read_bytes(), 'audio/mpeg')
+    row = []
+    for f in pair:
+        out = TMP / 'gn.mp3'
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(f), '-af', 'adelay=900,apad=pad_dur=0.3',
+                        '-ac', '1', '-ar', '24000', '-b:a', '64k', str(out)], check=True)
+        row.append({'src': uri(out.read_bytes(), 'audio/mpeg'), 'dur': round(duration(out), 2)})
+    godnat.append(row)
+print('godnat-hilsner:', len(godnat), 'musik:', [k for k, v in mus.items() if v])
 
 html = ORIG.read_text(encoding='utf-8')
 i = html.index('const books = '); j = html.index('];\n', i) + 1
 html = html[:i] + 'const books = ' + json.dumps(books, ensure_ascii=False) + html[j:]
 html = html.replace('ambience.start(current.id,', 'ambience.start(current.sound||current.id,')
-GOODNIGHT_JS = '''
-// Godnat til Vera og Esther: rækkefølgen skifter hver gang, og hilsnerne skiftes.
-const goodnights = %s, outroOnly = %s;
-function sayGoodnight(){
-  let n = 0;
-  try { n = Number(localStorage.getItem('lydspor.godnat.v1')) || 0; localStorage.setItem('lydspor.godnat.v1', String(n + 1)); } catch {}
-  const src = goodnights.length ? goodnights[Math.floor(n / 2) %% goodnights.length][n %% 2] : outroOnly;
-  if (!src) return;
-  promptAudio.src = src; promptAudio.playbackRate = 1;
-  promptAudio.play().catch(() => {});
-}
-''' % (json.dumps(godnat), json.dumps(outro_only))
-html = html.replace("function finish(readAloud=true){", GOODNIGHT_JS + "function finish(readAloud=true){", 1)
-html = html.replace("if(readAloud&&state.readChoices&&node().choices.length)speakChoices();",
-                    "if(readAloud&&state.readChoices&&node().choices.length)speakChoices();\n  else if(readAloud&&!node().choices.length)sayGoodnight();", 1)
-assert 'sayGoodnight();' in html
-BED_JS = '''// Svag vuggevise under oplæsningen; følger lydstyrken for baggrundslyde.
-const musicBed = new Audio(%s); musicBed.loop = true;
-{
-  const start = ambience.start, stop = ambience.stop, vol = ambience.setVolume;
-  const level = v => Math.max(0, Math.min(1, (Number(v) || 0) * .45));
-  ambience.start = (id, v = 1) => { start(id, v * .35); musicBed.volume = level(v); if (musicBed.src) musicBed.play().catch(() => {}); };
-  ambience.stop = () => { stop(); musicBed.pause(); };
-  ambience.setVolume = v => { vol(v * .35); musicBed.volume = level(v); };
-}
-''' % json.dumps(bed_src)
+
+MUSIC_JS = """
+// Musik i fuld kvalitet via Web Audio: intro, outro og en svag bund under oplæsningen, med bløde fades.
+const music = (() => {
+  const src = %s;
+  const buf = {}, shots = new Set();
+  let ctx, bed = null, wantBed = false, bedPos = 0, bedT0 = 0;
+  const ac = () => ctx ??= new (window.AudioContext || window.webkitAudioContext)();
+  async function load(k) {
+    if (!src[k]) return null;
+    buf[k] ??= fetch(src[k]).then(r => r.arrayBuffer()).then(a => ac().decodeAudioData(a));
+    return buf[k];
+  }
+  function unlock() { try { ac().resume(); } catch {} for (const k in src) load(k)?.catch?.(() => {}); }
+  async function shot(k, delay = 0) {
+    const b = await load(k).catch(() => null); if (!b) return 0;
+    const c = ac(), s = c.createBufferSource(), g = c.createGain();
+    s.buffer = b; s.connect(g).connect(c.destination); s.start(c.currentTime + delay);
+    const item = {s, g}; shots.add(item); s.onended = () => shots.delete(item);
+    return b.duration;
+  }
+  function stopShots(fade = .5) {
+    if (!ctx) return;
+    for (const {s, g} of shots) { g.gain.setTargetAtTime(0, ctx.currentTime, fade / 3); try { s.stop(ctx.currentTime + fade + .1); } catch {} }
+    shots.clear();
+  }
+  const level = v => Math.max(0, Math.min(1, Number(v) || 0)) * .3;
+  async function bedStart(v) {
+    wantBed = true;
+    if (bed) { bed.g.gain.setTargetAtTime(level(v), ctx.currentTime, .4); return; }
+    const b = await load('bed').catch(() => null);
+    if (!b || !wantBed || bed) return;
+    const c = ac(), s = c.createBufferSource(), g = c.createGain(), off = bedPos %% b.duration;
+    s.buffer = b; s.loop = true; g.gain.value = 0; s.connect(g).connect(c.destination);
+    s.start(0, off); bedT0 = c.currentTime - off; g.gain.setTargetAtTime(level(v), c.currentTime, 1.2);
+    bed = {s, g};
+  }
+  function bedStop() {
+    wantBed = false; if (!bed) return;
+    const {s, g} = bed; bed = null; bedPos = ctx.currentTime - bedT0;
+    g.gain.setTargetAtTime(0, ctx.currentTime, .3); s.stop(ctx.currentTime + 1.5);
+  }
+  function bedVolume(v) { if (bed) bed.g.gain.setTargetAtTime(level(v), ctx.currentTime, .2); }
+  return {unlock, shot, stopShots, bedStart, bedStop, bedVolume};
+})();
+""" % json.dumps(mus)
 marker = '// Mean length of the remaining paths'
 assert marker in html
-html = html.replace(marker, BED_JS + marker, 1)
+html = html.replace(marker, MUSIC_JS + marker, 1)
+
+FLOW_JS = """
+// Intro før historien begynder forfra; fortælleren starter først, når introen er helt slut.
+let introPending = false, introTimer = 0;
+async function playIntro() {
+  music.unlock();
+  audio.muted = true; audio.play().catch(() => {}); audio.pause(); audio.muted = false; // låser lyd op på iPhone
+  introTimer = -1;
+  const d = await music.shot('intro');
+  if (introTimer !== -1) { music.stopShots(.2); return; }
+  if (!d) { introTimer = 0; play(); return; }
+  introTimer = setTimeout(() => { introTimer = 0; if (current) play(); }, (d + 0.6) * 1000);
+}
+function stopIntro(fade = .6) { if (introTimer) { clearTimeout(introTimer); introTimer = 0; } music.stopShots(fade); }
+// Godnat til Vera og Esther: rækkefølgen skifter hver gang, og hilsnerne skiftes. Outroen begynder først, når hilsnen er helt slut.
+const goodnights = %s;
+function sayGoodnight() {
+  music.unlock();
+  let n = 0;
+  try { n = Number(localStorage.getItem('lydspor.godnat.v1')) || 0; localStorage.setItem('lydspor.godnat.v1', String(n + 1)); } catch {}
+  const g = goodnights.length ? goodnights[Math.floor(n / 2) %% goodnights.length][n %% 2] : null;
+  if (g) { promptAudio.src = g.src; promptAudio.playbackRate = 1; promptAudio.play().catch(() => {}); }
+  music.shot('outro', g ? g.dur + 0.5 : 0.8);
+}
+""" % json.dumps(godnat)
+html = html.replace("function finish(readAloud=true){", FLOW_JS + "function finish(readAloud=true){", 1)
+reps = [
+ ("if(readAloud&&state.readChoices&&node().choices.length)speakChoices();",
+  "if(readAloud&&state.readChoices&&node().choices.length)speakChoices();\n  else if(readAloud&&!node().choices.length)sayGoodnight();"),
+ ("function play(){\n", "function play(){\n  if(introPending&&!record().ended&&record().path.length===1&&record().time<.5){introPending=false;playIntro();return;}\n  if(introTimer)stopIntro();\n  music.unlock();\n"),
+ ("case 'play':audio.paused?play():audio.pause();break;", "case 'play':introTimer?(stopIntro(),play()):audio.paused?play():audio.pause();break;"),
+ ("function resetRecord(){\n", "function resetRecord(){\n  introPending=true;\n"),
+ ("  if(!record()||complete(current))resetRecord();\n", "  if(!record()||complete(current))resetRecord();\n  introPending=record().path.length===1&&record().time<.5&&!record().ended;\n"),
+ ("function renderScene(){\n  stopPrompt();\n", "function renderScene(){\n  stopPrompt();stopIntro(.3);\n"),
+ ("function go(page) {\n  stopPrompt();\n", "function go(page) {\n  stopPrompt();stopIntro(.3);\n"),
+]
+for a, b2 in reps:
+    assert html.count(a) == 1, a
+    html = html.replace(a, b2)
 html = html.replace('Dansk syntetisk oplæsning med Piper.', 'Dansk oplæsning med Googles Gemini-stemmer.')
 OUT.write_text(html, encoding='utf-8')
 print('skrev', OUT, len(html) // 1024 // 1024, 'MB', len(books), 'historier')
