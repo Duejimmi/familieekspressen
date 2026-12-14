@@ -9,7 +9,12 @@ Selvstændig app (én HTML-fil) med 8 interaktive godnathistorier. Hver historie
 - `build/build.py` – samler appen: klipper spørgsmålet ud som separat "valg-lyd", finder afsnitstider ud fra pauser og lægger lyd og billeder ind i HTML-filen.
 - `build/placeholder.py` – midlertidige billeder, indtil de rigtige illustrationer er lavet.
 
-App-skabelonen (`Lydspor-Boern.html`, ca. 40 MB med de gamle historier) og de genererede lydfiler ligger ikke i repoet, fordi de er for store.
+- `lyd/` – den færdige oplæsning (mp3, 48 kbit/s) af alle 56 stykker. Oplæsere: Månen Aoede, Huset Puck, Viggo Leda, Ulven Algieba, Skyen Sulafat, Skibet Charon, Drømmemaskinen Kore, Karla Umbriel.
+- `musik/` – intro, outro og musik-bund fra Googles Lyria 3 (`build/gen_music.py`).
+- `godnat/` – 4 godnat-hilsner til Vera og Esther, hver i begge rækkefølger (`build/gen_godnat.py`). Appen skifter rækkefølge og hilsen hver gang (localStorage-nøglen `lydspor.godnat.v1`).
+- `billeder/` – illustrationer fra ChatGPT (`<id>_cover` og `<id>_1`–`_4`). Huset, Viggo, Ulven og Månens scener mangler.
+
+App-skabelonen (`Lydspor-Boern.html`, ca. 40 MB med de gamle historier) og den færdige app (ca. 63 MB) ligger ikke i repoet, fordi de er for store. Lydfilerne her laves om til WAV (`ffmpeg -i x.mp3 x.wav`) i `wav/<mappe>/`, før `build.py` køres.
 
 ## Opsætning (cloud-miljøet "Lawrence")
 - Skill'en `okooo5km/gemini-tts` installeres af miljøets opsætningsscript i `/root/.agents/skills/gemini-tts`.
@@ -20,5 +25,6 @@ App-skabelonen (`Lydspor-Boern.html`, ca. 40 MB med de gamle historier) og de ge
 ```
 GEMINI_API_KEY=dummy python3 build/gen_audio.py tekster wav
 python3 build/placeholder.py img
+python3 build/prep_img.py billeder img
 python3 build/build.py Lydspor-Boern.html tekster wav img Lydspor.html
 ```

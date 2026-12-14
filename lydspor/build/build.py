@@ -36,7 +36,32 @@ def mp3(f, start=None, end=None):
     return out.read_bytes(), duration(out)
 
 
-MUSIC = HERE / 'music'
+MUSIC = HERE / 'lyria' if (HERE / 'lyria' / 'intro.wav').exists() else HERE / 'music'
+OVERLAP = 6.0  # sek. hvor fortælleren begynder, mens introen toner ud
+
+
+def intro_mix(body):
+    """Intro der toner ud, mens stemmen begynder. Returnerer (mp3-bytes, varighed, stemmens start)."""
+    L = duration(INTRO); lead = max(0.0, L - OVERLAP)
+    out = TMP / 'i.mp3'
+    fc = (f'[0:a]aresample=24000,aformat=channel_layouts=mono,afade=t=out:st={lead:.2f}:d={OVERLAP},volume=0.8[m];'
+          f'[1:a]aresample=24000,aformat=channel_layouts=mono,adelay={int(lead*1000)}[v];'
+          '[m][v]amix=inputs=2:duration=longest:normalize=0[o]')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(INTRO), '-i', str(body), '-filter_complex', fc,
+                    '-map', '[o]', '-ac', '1', '-ar', '22050', '-b:a', '40k', str(out)], check=True)
+    return out.read_bytes(), duration(out), lead
+
+
+def goodnight_mix(speech):
+    """Hilsnen siges oven på outroen; musikken er dæmpet under talen og stiger bagefter."""
+    S = duration(speech); st = 3.0; up = st + S + 0.5
+    out = TMP / 'g.mp3'
+    fc = (f"[0:a]aresample=24000,aformat=channel_layouts=mono,volume='if(lt(t,{st}),1-0.65*t/{st},if(lt(t,{up}),0.35,min(1,0.35+(t-{up})*0.15)))':eval=frame[m];"
+          f'[1:a]aresample=24000,aformat=channel_layouts=mono,adelay={int(st*1000)}[v];'
+          '[m][v]amix=inputs=2:duration=longest:normalize=0[o]')
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(OUTRO), '-i', str(speech), '-filter_complex', fc,
+                    '-map', '[o]', '-ac', '1', '-ar', '22050', '-b:a', '40k', str(out)], check=True)
+    return out.read_bytes()
 INTRO, OUTRO = MUSIC / 'intro.wav', MUSIC / 'outro.wav'
 
 
@@ -116,8 +141,7 @@ def node(sid, meta, seg):
         body = TMP / 'body.wav'
         subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-ss', '0', '-to', f'{body_end:.3f}', '-i', str(wav),
                         '-ar', '24000', '-ac', '1', str(body)], check=True)
-        data, dur = concat_mp3([INTRO, body], [0.0])
-        lead = duration(INTRO)
+        data, dur, lead = intro_mix(body)
     # afsnitsstarter
     shown, starts, acc = [], [], 0
     bw = sum(weight(p) for p in spoken)
@@ -161,13 +185,15 @@ GN = HERE / 'godnat'
 for i in range(10):
     pair = [GN / f'godnat_{i}_{o}.wav' for o in (0, 1)]
     if not all(f.exists() for f in pair): break
-    godnat.append([uri(concat_mp3([f, OUTRO], [0.6])[0], 'audio/mpeg') if OUTRO.exists() else uri(mp3(f)[0], 'audio/mpeg') for f in pair])
+    godnat.append([uri(goodnight_mix(f) if OUTRO.exists() else mp3(f)[0], 'audio/mpeg') for f in pair])
 outro_only = uri(mp3(OUTRO)[0], 'audio/mpeg') if OUTRO.exists() else ''
 print('godnat-hilsner:', len(godnat))
 BED = MUSIC / 'bed.wav'
 bed_src = ''
 if BED.exists():
-    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(BED), '-ac', '1', '-b:a', '48k', str(TMP / 'bed.mp3')], check=True)
+    D = duration(BED)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(BED), '-af', f'afade=t=in:d=3,afade=t=out:st={D-3:.2f}:d=3',
+                    '-ac', '1', '-b:a', '48k', str(TMP / 'bed.mp3')], check=True)
     bed_src = uri((TMP / 'bed.mp3').read_bytes(), 'audio/mpeg')
 
 html = ORIG.read_text(encoding='utf-8')
