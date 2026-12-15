@@ -1,0 +1,177 @@
+{
+ "jul02_sang": {
+  "title": "Det første lys",
+  "lyrics": [
+   "Ding, siger klokken, nu er det tændt,",
+   "det første lys, og ønsket er sendt.",
+   "En morfar, en dreng, et bord med plads til to,",
+   "og sneen falder stille, og alting falder til ro."
+  ],
+  "file": "jul02_sang.mp3",
+  "start": 3.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul02_sang",
+   "jul02_sang_b",
+   "jul02_sang_c"
+  ]
+ },
+ "jul03_sang": {
+  "title": "Pippi i nissetjeneste",
+  "lyrics": [
+   "Pippi har en nissehue, rød med kvast på top,",
+   "næsen finder ønsker, og hun siger aldrig stop.",
+   "Snuse hist og snuse her, og forbi en pølse – nej!",
+   "Pippi, Pippi, sporhund, hun finder altid vej!"
+  ],
+  "file": "jul03_sang.mp3",
+  "start": 4.5,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul03_sang",
+   "jul03_sang_b",
+   "jul03_sang_c"
+  ]
+ },
+ "jul06_sang": {
+  "title": "Knud og Martin-sangen",
+  "lyrics": [
+   "Knud, han gnasker gulerod, han gnasker hele dagen,",
+   "Martin elsker agurk og har en lille, rund mave.",
+   "Uiiik, siger Knud, og uiiik, siger Martin,",
+   "Knud og Martin, Knud og Martin – det glemmer far aldrig!"
+  ],
+  "file": "jul06_sang.mp3",
+  "start": 3.5,
+  "end": 39.3,
+  "fadein": 1.0,
+  "fadeout": 1.8,
+  "pics": [
+   "jul06_sang",
+   "jul06_sang_b",
+   "jul06_sang_c"
+  ]
+ },
+ "jul08_sang": {
+  "title": "Alt, der skinner",
+  "lyrics": [
+   "Alt, der skinner, det er mit,",
+   "sølvpapir og glimmerglit,",
+   "julekugler, knapper, guld,",
+   "min fine rede, den er fuld!",
+   "Skra, skra, skra – jeg er Glimmer, ja,",
+   "den fineste skade herfra til Afrika!"
+  ],
+  "file": "jul08_sang.mp3",
+  "start": 9.0,
+  "end": 43.0,
+  "fadein": 1.0,
+  "fadeout": 1.2,
+  "pics": [
+   "jul08_sang",
+   "jul08_sang_b",
+   "jul08_sang_c"
+  ]
+ },
+ "jul14_sang": {
+  "title": "Lille nisse under trappen",
+  "lyrics": [
+   "Lille nisse under trappen,",
+   "med din hue, grå og lappet,",
+   "når det sner, og alle sover,",
+   "bliver jeg her, det har jeg lovet.",
+   "Du er mit smørøje, du,",
+   "jeg glemmer dig aldrig, aldrig nu."
+  ],
+  "file": "jul14_sang.mp3",
+  "start": 5.5,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul14_sang",
+   "jul14_sang_b",
+   "jul14_sang_c"
+  ]
+ },
+ "jul16_sang": {
+  "title": "Ingen er alene",
+  "lyrics": [
+   "Når mørket er stort, og du føler dig lille,",
+   "så tænd et lys, og syng ganske stille.",
+   "For ser du dig om, står der én ved din side,",
+   "og ingen er alene i juletide."
+  ],
+  "file": "jul16_sang.mp3",
+  "start": 28.5,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul16_sang",
+   "jul16_sang_b",
+   "jul16_sang_c"
+  ]
+ },
+ "jul20_sang": {
+  "title": "Sneen i 1966",
+  "lyrics": [
+   "Det sneede og sneede den vinter for længe siden,",
+   "en pige med fletninger fandt en nisse i driven.",
+   "De delte et smørøje, de delte en sang,",
+   "og sneen den dalede hele natten lang."
+  ],
+  "file": "jul20_sang.mp3",
+  "start": 13.5,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul20_sang",
+   "jul20_sang_b",
+   "jul20_sang_c"
+  ]
+ },
+ "jul22_sang": {
+  "title": "Treogtyve lys",
+  "lyrics": [
+   "Treogtyve lys på hylden står og skinner,",
+   "og ét står og venter, til natten forsvinder.",
+   "Sov sødt, lille nisse, sov sødt, lille ven,",
+   "i morgen kommer brevet, og alt bli'r godt igen."
+  ],
+  "file": "jul22_sang.mp3",
+  "start": 5.5,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul22_sang",
+   "jul22_sang_b",
+   "jul22_sang_c"
+  ]
+ },
+ "jul24_sang": {
+  "title": "Fireogtyve lys",
+  "lyrics": [
+   "Nu brænder de alle, de fireogtyve lys,",
+   "en nisse fik en hue, og to piger fik et kys.",
+   "Og ønsket fra dengang fandt endelig frem:",
+   "at ingen er alene, når man har et hjem."
+  ],
+  "file": "jul24_sang.mp3",
+  "start": 5.0,
+  "end": null,
+  "fadein": 1.0,
+  "fadeout": 0.6,
+  "pics": [
+   "jul24_sang",
+   "jul24_sang_b",
+   "jul24_sang_c"
+  ]
+ }
+}

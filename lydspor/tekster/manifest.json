@@ -1,0 +1,610 @@
+[
+  {
+    "id": "01_maanen",
+    "title": "Månens hittegodskontor",
+    "style": "Varm, rolig og drømmende dansk fortællerstemme. Godnathistorie for børn på 6-10 år. Langsomt tempo, blødt og trygt. Uglen Ugleby taler lidt tørt og venligt.",
+    "segments": {
+      "start": {
+        "file": "01_maanen_start.txt",
+        "audio": "01_maanen_start.wav",
+        "chars": 3954,
+        "words": 733
+      },
+      "A": {
+        "file": "01_maanen_A.txt",
+        "audio": "01_maanen_A.wav",
+        "chars": 1417,
+        "words": 262
+      },
+      "A1": {
+        "file": "01_maanen_A1.txt",
+        "audio": "01_maanen_A1.wav",
+        "chars": 1520,
+        "words": 285
+      },
+      "A2": {
+        "file": "01_maanen_A2.txt",
+        "audio": "01_maanen_A2.wav",
+        "chars": 1616,
+        "words": 296
+      },
+      "B": {
+        "file": "01_maanen_B.txt",
+        "audio": "01_maanen_B.wav",
+        "chars": 1613,
+        "words": 310
+      },
+      "B1": {
+        "file": "01_maanen_B1.txt",
+        "audio": "01_maanen_B1.wav",
+        "chars": 1431,
+        "words": 261
+      },
+      "B2": {
+        "file": "01_maanen_B2.txt",
+        "audio": "01_maanen_B2.wav",
+        "chars": 1656,
+        "words": 306
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Ballonen": "A",
+          "Godnatsangen": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Sige hej": "A1",
+          "I hemmelighed": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Åbne ved vinduet": "B1",
+          "Banke på": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "En ven i vinduet",
+      "A2": "En hemmelig hilsen",
+      "B1": "Sangen flyver ind",
+      "B2": "Gerda lærer Ella sangen"
+    }
+  },
+  {
+    "id": "02_huset",
+    "title": "Huset der nøs",
+    "style": "Varm dansk fortællerstemme med et lille glimt af spænding og humor. Godnathistorie for børn på 6-10 år. Roligt tempo, aldrig uhyggeligt. Bliver langsommere og blødere mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "02_huset_start.txt",
+        "audio": "02_huset_start.wav",
+        "chars": 2688,
+        "words": 507
+      },
+      "A": {
+        "file": "02_huset_A.txt",
+        "audio": "02_huset_A.wav",
+        "chars": 2112,
+        "words": 391
+      },
+      "A1": {
+        "file": "02_huset_A1.txt",
+        "audio": "02_huset_A1.wav",
+        "chars": 1541,
+        "words": 284
+      },
+      "A2": {
+        "file": "02_huset_A2.txt",
+        "audio": "02_huset_A2.wav",
+        "chars": 1633,
+        "words": 300
+      },
+      "B": {
+        "file": "02_huset_B.txt",
+        "audio": "02_huset_B.wav",
+        "chars": 1982,
+        "words": 376
+      },
+      "B1": {
+        "file": "02_huset_B1.txt",
+        "audio": "02_huset_B1.wav",
+        "chars": 1453,
+        "words": 263
+      },
+      "B2": {
+        "file": "02_huset_B2.txt",
+        "audio": "02_huset_B2.wav",
+        "chars": 1741,
+        "words": 320
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Op på loftet": "A",
+          "Ned til pejsen": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Dukkehuset": "A1",
+          "Bag bøgerne": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Tehætten": "B1",
+          "Fleecetæppet": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Dukkehuset",
+      "A2": "Bag bøgerne",
+      "B1": "Tehætten",
+      "B2": "Fleecetæppet"
+    }
+  },
+  {
+    "id": "03_viggo",
+    "title": "Sneglepostbuddet Viggo",
+    "style": "Hyggelig, munter dansk fortællerstemme med lun humor. Godnathistorie for børn på 6-10 år. Sneglen Viggo taler meget langsomt og højtideligt. Roligt tempo, stille mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "03_viggo_start.txt",
+        "audio": "03_viggo_start.wav",
+        "chars": 3533,
+        "words": 609
+      },
+      "A": {
+        "file": "03_viggo_A.txt",
+        "audio": "03_viggo_A.wav",
+        "chars": 1763,
+        "words": 316
+      },
+      "A1": {
+        "file": "03_viggo_A1.txt",
+        "audio": "03_viggo_A1.wav",
+        "chars": 1471,
+        "words": 251
+      },
+      "A2": {
+        "file": "03_viggo_A2.txt",
+        "audio": "03_viggo_A2.wav",
+        "chars": 1632,
+        "words": 296
+      },
+      "B": {
+        "file": "03_viggo_B.txt",
+        "audio": "03_viggo_B.wav",
+        "chars": 1536,
+        "words": 264
+      },
+      "B1": {
+        "file": "03_viggo_B1.txt",
+        "audio": "03_viggo_B1.wav",
+        "chars": 1670,
+        "words": 283
+      },
+      "B2": {
+        "file": "03_viggo_B2.txt",
+        "audio": "03_viggo_B2.wav",
+        "chars": 1853,
+        "words": 325
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Gennem køkkenhaven": "A",
+          "Langs hækken": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Vække Viggo": "A1",
+          "Lade ham sove": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Fortælle sandheden": "B1",
+          "Gætte løsenet": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Lige til tiden",
+      "A2": "Det sovende postbud",
+      "B1": "Natvagtens eskorte",
+      "B2": "Det hemmelige løsen"
+    }
+  },
+  {
+    "id": "04_ulven",
+    "title": "Ulven der ikke kunne finde søvnen",
+    "style": "Meget rolig, blød og søvnig dansk fortællerstemme. Godnathistorie for børn på 6-10 år. Ekstra langsomt tempo med lange pauser ved vejrtrækning og tælling. Næsten hviskende mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "04_ulven_start.txt",
+        "audio": "04_ulven_start.wav",
+        "chars": 2631,
+        "words": 493
+      },
+      "A": {
+        "file": "04_ulven_A.txt",
+        "audio": "04_ulven_A.wav",
+        "chars": 1915,
+        "words": 360
+      },
+      "A1": {
+        "file": "04_ulven_A1.txt",
+        "audio": "04_ulven_A1.wav",
+        "chars": 1832,
+        "words": 347
+      },
+      "A2": {
+        "file": "04_ulven_A2.txt",
+        "audio": "04_ulven_A2.wav",
+        "chars": 1758,
+        "words": 336
+      },
+      "B": {
+        "file": "04_ulven_B.txt",
+        "audio": "04_ulven_B.wav",
+        "chars": 1885,
+        "words": 342
+      },
+      "B1": {
+        "file": "04_ulven_B1.txt",
+        "audio": "04_ulven_B1.wav",
+        "chars": 1807,
+        "words": 334
+      },
+      "B2": {
+        "file": "04_ulven_B2.txt",
+        "audio": "04_ulven_B2.wav",
+        "chars": 1614,
+        "words": 297
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Bjørnen": "A",
+          "Uglen": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Spørge haren": "A1",
+          "Gå hjem til mor": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Rådyret": "B1",
+          "Hjem til Sofie": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Haren der talte stjerner",
+      "A2": "Hjem til mor",
+      "B1": "Rådyret i lavningen",
+      "B2": "Ved fodenden af sengen"
+    }
+  },
+  {
+    "id": "05_skyen",
+    "title": "Den lille sky der ikke kunne regne",
+    "style": "Blid, let og eventyrlig dansk fortællerstemme. Godnathistorie for børn på 6-10 år. Roligt tempo, varm og opmuntrende, stille mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "05_skyen_start.txt",
+        "audio": "05_skyen_start.wav",
+        "chars": 3181,
+        "words": 590
+      },
+      "A": {
+        "file": "05_skyen_A.txt",
+        "audio": "05_skyen_A.wav",
+        "chars": 1977,
+        "words": 361
+      },
+      "A1": {
+        "file": "05_skyen_A1.txt",
+        "audio": "05_skyen_A1.wav",
+        "chars": 1661,
+        "words": 302
+      },
+      "A2": {
+        "file": "05_skyen_A2.txt",
+        "audio": "05_skyen_A2.wav",
+        "chars": 1852,
+        "words": 338
+      },
+      "B": {
+        "file": "05_skyen_B.txt",
+        "audio": "05_skyen_B.wav",
+        "chars": 1676,
+        "words": 313
+      },
+      "B1": {
+        "file": "05_skyen_B1.txt",
+        "audio": "05_skyen_B1.wav",
+        "chars": 1770,
+        "words": 335
+      },
+      "B2": {
+        "file": "05_skyen_B2.txt",
+        "audio": "05_skyen_B2.wav",
+        "chars": 2119,
+        "words": 397
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Ud til havet": "A",
+          "Hen til Bedsteskyen": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Al regnen til solsikken": "A1",
+          "Dele regnen": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Spejlsøen": "B1",
+          "De andre små skyer": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Regn til solsikken",
+      "A2": "Regn til alle",
+      "B1": "Tågen fra Spejlsøen",
+      "B2": "Små skyer sammen"
+    }
+  },
+  {
+    "id": "06_skibet",
+    "title": "Skibet i flasken",
+    "style": "Rolig, lidt vemodig dansk fortællerstemme, som et stille eventyr på havet. Godnathistorie for børn på 6-10 år. Langsomt tempo, varm og tryg.",
+    "segments": {
+      "start": {
+        "file": "06_skibet_start.txt",
+        "audio": "06_skibet_start.wav",
+        "chars": 3322,
+        "words": 607
+      },
+      "A": {
+        "file": "06_skibet_A.txt",
+        "audio": "06_skibet_A.wav",
+        "chars": 1844,
+        "words": 327
+      },
+      "A1": {
+        "file": "06_skibet_A1.txt",
+        "audio": "06_skibet_A1.wav",
+        "chars": 1800,
+        "words": 316
+      },
+      "A2": {
+        "file": "06_skibet_A2.txt",
+        "audio": "06_skibet_A2.wav",
+        "chars": 2185,
+        "words": 384
+      },
+      "B": {
+        "file": "06_skibet_B.txt",
+        "audio": "06_skibet_B.wav",
+        "chars": 2004,
+        "words": 374
+      },
+      "B1": {
+        "file": "06_skibet_B1.txt",
+        "audio": "06_skibet_B1.wav",
+        "chars": 2045,
+        "words": 374
+      },
+      "B2": {
+        "file": "06_skibet_B2.txt",
+        "audio": "06_skibet_B2.wav",
+        "chars": 2028,
+        "words": 371
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Efter stjernerne": "A",
+          "Følge hvalen": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Fløjte efter vind": "A1",
+          "Vente på morilden": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Ro ud og skære nettet over": "B1",
+          "Synge for hvalungen": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Fløjt efter vinden",
+      "A2": "Morild",
+      "B1": "Jollen",
+      "B2": "Sangen"
+    }
+  },
+  {
+    "id": "07_droemmemaskine",
+    "title": "Bedstefars drømmemaskine",
+    "style": "Varm, hjertelig dansk fortællerstemme med lun humor. Godnathistorie for børn på 6-10 år. Bedstefar taler venligt og lidt distræt. Roligt tempo, blødt mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "07_droemmemaskine_start.txt",
+        "audio": "07_droemmemaskine_start.wav",
+        "chars": 2769,
+        "words": 495
+      },
+      "A": {
+        "file": "07_droemmemaskine_A.txt",
+        "audio": "07_droemmemaskine_A.wav",
+        "chars": 2516,
+        "words": 459
+      },
+      "A1": {
+        "file": "07_droemmemaskine_A1.txt",
+        "audio": "07_droemmemaskine_A1.wav",
+        "chars": 1780,
+        "words": 308
+      },
+      "A2": {
+        "file": "07_droemmemaskine_A2.txt",
+        "audio": "07_droemmemaskine_A2.wav",
+        "chars": 2062,
+        "words": 375
+      },
+      "B": {
+        "file": "07_droemmemaskine_B.txt",
+        "audio": "07_droemmemaskine_B.wav",
+        "chars": 2191,
+        "words": 384
+      },
+      "B1": {
+        "file": "07_droemmemaskine_B1.txt",
+        "audio": "07_droemmemaskine_B1.wav",
+        "chars": 2451,
+        "words": 423
+      },
+      "B2": {
+        "file": "07_droemmemaskine_B2.txt",
+        "audio": "07_droemmemaskine_B2.wav",
+        "chars": 1851,
+        "words": 334
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Flyve": "A",
+          "Blive lillebitte": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Op til stjernerne": "A1",
+          "Til bedstefars barndomshjem": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Under rabarberbladet": "B1",
+          "De grønne lys": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "En stjerne med hjem",
+      "A2": "Huset ved skoven",
+      "B1": "Festen under rabarberbladet",
+      "B2": "Sankthansormene"
+    }
+  },
+  {
+    "id": "08_karla",
+    "title": "Karla og den kongelige kage",
+    "style": "Livlig men varm dansk fortællerstemme med eventyrstemning og humor. Godnathistorie for børn på 6-10 år. Kongen taler træt og gnaven i starten, blødere senere. Roligt tempo mod slutningen.",
+    "segments": {
+      "start": {
+        "file": "08_karla_start.txt",
+        "audio": "08_karla_start.wav",
+        "chars": 3261,
+        "words": 589
+      },
+      "A": {
+        "file": "08_karla_A.txt",
+        "audio": "08_karla_A.wav",
+        "chars": 2101,
+        "words": 383
+      },
+      "A1": {
+        "file": "08_karla_A1.txt",
+        "audio": "08_karla_A1.wav",
+        "chars": 1617,
+        "words": 294
+      },
+      "A2": {
+        "file": "08_karla_A2.txt",
+        "audio": "08_karla_A2.wav",
+        "chars": 1888,
+        "words": 347
+      },
+      "B": {
+        "file": "08_karla_B.txt",
+        "audio": "08_karla_B.wav",
+        "chars": 2385,
+        "words": 407
+      },
+      "B1": {
+        "file": "08_karla_B1.txt",
+        "audio": "08_karla_B1.wav",
+        "chars": 1787,
+        "words": 325
+      },
+      "B2": {
+        "file": "08_karla_B2.txt",
+        "audio": "08_karla_B2.wav",
+        "chars": 2080,
+        "words": 369
+      }
+    },
+    "choices": {
+      "start": {
+        "question_in": "start",
+        "options": {
+          "Bage sin egen kage": "A",
+          "De gamle opskriftsbøger": "B"
+        }
+      },
+      "A": {
+        "options": {
+          "Fortælle om bedstemor": "A1",
+          "Bage sammen": "A2"
+        }
+      },
+      "B": {
+        "options": {
+          "Bage efter opskriften": "B1",
+          "Tage bogen med": "B2"
+        }
+      }
+    },
+    "endings": {
+      "A1": "Det, bedstemor gjorde",
+      "A2": "Kongen i køkkenet",
+      "B1": "Søvnkagen",
+      "B2": "Bogen"
+    }
+  }
+]

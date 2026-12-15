@@ -1,0 +1,149 @@
+{
+ "series": "Nollers hemmelige julepost",
+ "eps": [
+  {
+   "day": 1,
+   "id": "jul01",
+   "title": "Sedlen under trappen",
+   "blurb": "Pippi snuser til trappeskabet, og bag støvsugeren gemmer sig en lillebitte rød dør."
+  },
+  {
+   "day": 2,
+   "id": "jul02",
+   "title": "Det første ønske",
+   "blurb": "En krøllet seddel fra Malte sender Vera, Esther og Pippi på jagt efter et gult hus."
+  },
+  {
+   "day": 3,
+   "id": "jul03",
+   "title": "Pippi får en nissehue",
+   "blurb": "Bedstemor Karen har strikket en hue til Pippi. Men hvordan vidste hun, at der var brug for den?"
+  },
+  {
+   "day": 4,
+   "id": "jul04",
+   "title": "Breve i sneen",
+   "blurb": "Haven er fuld af breve, og i sneen er der spor efter en stor fugl."
+  },
+  {
+   "day": 5,
+   "id": "jul05",
+   "title": "Brevet der ikke kan åbnes",
+   "blurb": "Et gammelt brev med guldsegl. Ingen kan åbne det. Ikke engang Noller."
+  },
+  {
+   "day": 6,
+   "id": "jul06",
+   "title": "Far og marsvinene",
+   "blurb": "Far skal passe Knud og Martin. Han kan stadig ikke huske, hvad de hedder."
+  },
+  {
+   "day": 7,
+   "id": "jul07",
+   "title": "Et ønske til buschaufføren",
+   "blurb": "Den søde buschauffør på linje 7 har ønsket sig noget helt særligt."
+  },
+  {
+   "day": 8,
+   "id": "jul08",
+   "title": "Glimmers skattekammer",
+   "blurb": "Pigerne møder Frøken Glimmer, en skade, der samler på alt, der skinner."
+  },
+  {
+   "day": 9,
+   "id": "jul09",
+   "title": "Bedstemor Karens syskrin",
+   "blurb": "I bedstemors gamle syskrin ligger en lille nissehue. Den er meget, meget gammel."
+  },
+  {
+   "day": 10,
+   "id": "jul10",
+   "title": "Nissernes hemmelige sprog",
+   "blurb": "Noller lærer pigerne at skrive med bittesmå bogstaver, der hælder bagud."
+  },
+  {
+   "day": 11,
+   "id": "jul11",
+   "title": "Ønsket fra en kat",
+   "blurb": "Et ønske skrevet med poter. Hvem har dog skrevet det?"
+  },
+  {
+   "day": 12,
+   "id": "jul12",
+   "title": "Gnavpots spion",
+   "blurb": "Nogen holder øje med nisseposten. Og han har en meget lang skriveblok."
+  },
+  {
+   "day": 13,
+   "id": "jul13",
+   "title": "Pippi forsvinder",
+   "blurb": "Pippi er væk. Og der ligger en pølse midt på trappen."
+  },
+  {
+   "day": 14,
+   "id": "jul14",
+   "title": "Det gamle fotografi",
+   "blurb": "Et sort-hvidt billede fra 1966 viser en lille pige ved en trappe. Og en nissehue."
+  },
+  {
+   "day": 15,
+   "id": "jul15",
+   "title": "Lavine af breve",
+   "blurb": "Nisseposten bliver begravet i breve, og Noller kan ikke finde ud igen."
+  },
+  {
+   "day": 16,
+   "id": "jul16",
+   "title": "Noller er forkølet",
+   "blurb": "Noller er syg, og pigerne må klare dagens ønske helt alene."
+  },
+  {
+   "day": 17,
+   "id": "jul17",
+   "title": "Far finder et nissespor",
+   "blurb": "Far finder bittesmå fodspor i melet. Han tror, det er mus."
+  },
+  {
+   "day": 18,
+   "id": "jul18",
+   "title": "Glimmer stjæler guldbrevet",
+   "blurb": "Det gyldne brev er væk, og en skade flyver ud over hustagene."
+  },
+  {
+   "day": 19,
+   "id": "jul19",
+   "title": "Karens hemmelighed",
+   "blurb": "Bedstemor Karen sætter sig ned med en kop te og fortæller endelig."
+  },
+  {
+   "day": 20,
+   "id": "jul20",
+   "title": "Dengang i 1966",
+   "blurb": "Den sneeste jul i mands minde, og en lille pige, der hjalp en nisse."
+  },
+  {
+   "day": 21,
+   "id": "jul21",
+   "title": "Mod skadens rede",
+   "blurb": "Højt oppe i det gamle kastanjetræ ligger Glimmers rede."
+  },
+  {
+   "day": 22,
+   "id": "jul22",
+   "title": "Den sidste nat før inspektionen",
+   "blurb": "Treogtyve lys brænder. Men mangler der ikke ét?"
+  },
+  {
+   "day": 23,
+   "id": "jul23",
+   "title": "Redningen fra taget",
+   "blurb": "Mini-special. Guldbrevet sidder fast på taget, og I bestemmer, hvad pigerne gør."
+  },
+  {
+   "day": 24,
+   "id": "jul24",
+   "title": "Inspektionen",
+   "blurb": "Julespecial. Overpostnisse Gnavpot kommer. Hjælp Noller igennem juleaften."
+  }
+ ]
+}

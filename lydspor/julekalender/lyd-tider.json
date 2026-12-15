@@ -1,0 +1,992 @@
+{
+ "jul01": {
+  "1ae1172b4fbc4707|Og denne jul, netop denne jul, skulle han få brug for hjælp.": {
+   "ok": true,
+   "cut": 86.64,
+   "speech": 86.79,
+   "pause": 1.33,
+   "db": -38,
+   "foer": "pen på et lillebitte stykke papir",
+   "efter": "og denne jul netop denne jul",
+   "forventet_foer": "pen på et lillebitte stykke papir",
+   "forventet_efter": "og denne jul netop denne jul",
+   "runde": 2
+  },
+  "10811111c7085ab5|»Hvad er der, Pippi?« hviskede Vera.": {
+   "ok": false,
+   "grund": "ord genkendes ikke (0 før, 0 efter)"
+  },
+  "10811111c7085ab5|Ding.": {
+   "ok": true,
+   "cut": 42.926,
+   "speech": 43.076,
+   "pause": 1.16,
+   "db": -38,
+   "foer": "snuse og så hørte de det",
+   "efter": "ding en lille lille bideklokkelede som",
+   "forventet_foer": "snuse og så hørte de det",
+   "forventet_efter": "ding en lille lillebitte klokkelyd som"
+  },
+  "64e531d87e32ec77|Vera holdt det helt tæt op til lampen og læste langsomt højt": {
+   "ok": true,
+   "cut": 25.048,
+   "speech": 25.198,
+   "pause": 1.25,
+   "db": -38,
+   "foer": "var bange for at vælte frem",
+   "efter": "vera holdt det helt ætt op",
+   "forventet_foer": "var bange for at vælte frem",
+   "forventet_efter": "vera holdt det helt tæt op",
+   "runde": 2
+  },
+  "2b10a853c7907cf4|Først kom der en næse. En rund, rød næse. Så en hue, en grå ": {
+   "ok": true,
+   "cut": 21.296,
+   "speech": 21.446,
+   "pause": 0.89,
+   "db": -38,
+   "foer": "gik døren langsomt op på klem",
+   "efter": "først kom der en næse en",
+   "forventet_foer": "gik døren langsomt op på klem",
+   "forventet_efter": "først kom der en næse en",
+   "runde": 2
+  }
+ },
+ "jul02": {
+  "3c5f2df80bef56b9|Ude på vejen trak hun af sted, så snøren blev helt stram. Hu": {
+   "ok": true,
+   "cut": 10.328,
+   "speech": 10.478,
+   "pause": 0.75,
+   "db": -38,
+   "foer": "lille bjæf hun hadet fanget noget",
+   "efter": "ude på vejen trak hun af",
+   "forventet_foer": "lille bjæf hun havde fanget noget",
+   "forventet_efter": "ude på vejen trak hun af",
+   "runde": 2
+  },
+  "0b322ec6aea26398|Noller stod foran tavlen med hænderne foldet. Han havde tåre": {
+   "ok": true,
+   "cut": 44.632,
+   "speech": 44.782,
+   "pause": 1.14,
+   "db": -38,
+   "foer": "ud over alle sækne og hylderne",
+   "efter": "stod foran tavlen med hænderne folket",
+   "forventet_foer": "ud over alle sækkene og hylderne",
+   "forventet_efter": "noller stod foran tavlen med hænderne"
+  },
+  "c8aef6abfe78e954|Så baskede den med vingerne og var væk.": {
+   "ok": true,
+   "cut": 35.438,
+   "speech": 35.588,
+   "pause": 1.35,
+   "db": -38,
+   "foer": "glemte i lyset fra stjerne i",
+   "efter": "så basket med vingerne og var",
+   "forventet_foer": "i lyset fra stjernen i køkkenvinduet",
+   "forventet_efter": "så baskede den med vingerne og"
+  }
+ },
+ "jul03": {
+  "dcd2563d13e3e4b1|Pippi snusede til den lyserøde konvolut, rettede på sin hue,": {
+   "ok": true,
+   "cut": 64.815,
+   "speech": 64.965,
+   "pause": 0.93,
+   "db": -38,
+   "foer": "en dejlig idé at komme ud",
+   "efter": "snusede til den lyserøde konvolut rattede",
+   "forventet_foer": "en dejlig idé at komme ud",
+   "forventet_efter": "pippi snusede til den lyserøde konvolut"
+  },
+  "9df5135bf208cda5|Noller klappede Pippi på næsen. »Godt arbejde, sporhund,« sa": {
+   "ok": true,
+   "cut": 14.544,
+   "speech": 14.694,
+   "pause": 1.28,
+   "db": -38,
+   "foer": "to små flammer side om side",
+   "efter": "pippi på næsen godt arbejde spur",
+   "forventet_foer": "to små flammer side om side",
+   "forventet_efter": "noller klappede pippi på næsen godt",
+   "runde": 3
+  },
+  "9df5135bf208cda5|Månen skinnede på sneen. Og ude på plænen lå der noget. Mang": {
+   "ok": true,
+   "cut": 56.264,
+   "speech": 56.414,
+   "pause": 1.24,
+   "db": -38,
+   "foer": "haven hun listede hen til vinduet",
+   "efter": "månen skimmede på sneen og ude",
+   "forventet_foer": "haven hun listede hen til vinduet",
+   "forventet_efter": "månen skinnede på sneen og ude"
+  }
+ },
+ "jul04": {
+  "a51fb559cf614730|Ude i haven var der helt stille. Månen hang over hustagene, ": {
+   "ok": false,
+   "grund": "pausen er ikke tydelig (0.73 s)",
+   "foer": "gå tur klubben 3 om natten"
+  },
+  "85b91655425d000b|Så talte han brevene. Han talte dem to gange og så en tredje": {
+   "ok": true,
+   "cut": 62.9,
+   "speech": 63.05,
+   "pause": 1.03,
+   "db": -38,
+   "foer": "med pjæt mumlet han ind i",
+   "efter": "så talte han brævne han talte",
+   "forventet_foer": "pjat mumlede han ind i flyverdragten",
+   "forventet_efter": "så talte han brevene han talte"
+  },
+  "893693d233b1358b|Men Noller jublede ikke. Han sad ved sit lille skrivebord og": {
+   "ok": true,
+   "cut": 7.359,
+   "speech": 7.509,
+   "pause": 0.63,
+   "db": -38,
+   "foer": "tredje lys blussede op på ønsketavlen",
+   "efter": "men noller jublede ikke han sad",
+   "forventet_foer": "tredje lys blussede op på ønsketavlen",
+   "forventet_efter": "men noller jublede ikke han sad"
+  },
+  "893693d233b1358b|Under trappen brændte tre lys på Nollers ønsketavle. Der var": {
+   "ok": true,
+   "cut": 57.163,
+   "speech": 57.313,
+   "pause": 1.24,
+   "db": -38,
+   "foer": "af guld der glimtede i måneskinnet",
+   "efter": "under trappen brændte tre lys på",
+   "forventet_foer": "af guld der glimtede i måneskinnet",
+   "forventet_efter": "under trappen brændte tre lys på",
+   "runde": 3
+  }
+ },
+ "jul05": {
+  "20c1292a6ff96fcd|På forsiden stod der med skrå, gammeldags bogstaver: Til jul": {
+   "ok": true,
+   "cut": 38.116,
+   "speech": 38.266,
+   "pause": 0.97,
+   "db": -38,
+   "foer": "der lige har holdt om noget",
+   "efter": "på forsiden stod der med skrå",
+   "forventet_foer": "der lige har holdt om noget",
+   "forventet_efter": "på forsiden stod der med skrå"
+  },
+  "dbe6c5ed3a481be2|Om aftenen ringede klokken under trappen, og det fjerde lys ": {
+   "ok": true,
+   "cut": 73.896,
+   "speech": 74.046,
+   "pause": 0.8,
+   "db": -38,
+   "foer": "far de er fornærmede sagde esther",
+   "efter": "om aftenen ringede klokken under trappen",
+   "forventet_foer": "far de er fornærmede sagde esther",
+   "forventet_efter": "om aftenen ringede klokken under trappen",
+   "runde": 2
+  }
+ },
+ "jul06": {
+  "6d77a2f1f5bb97d8|Esther vendte den om og læste højt:": {
+   "ok": true,
+   "cut": 92.524,
+   "speech": 92.674,
+   "pause": 0.93,
+   "db": -38,
+   "foer": "op på stag tape tre slags",
+   "efter": "esther vinten om og læst højt",
+   "forventet_foer": "mælk rugbrød leverpostej tape tre slags",
+   "forventet_efter": "esther vendte den om og læste"
+  },
+  "06f62fa2b2fddabb|»Et lille, rigtigt ønske,« sagde Noller og nikkede tilfreds.": {
+   "ok": true,
+   "cut": 10.175,
+   "speech": 10.325,
+   "pause": 0.47,
+   "db": -38,
+   "foer": "femte lys blussede op på ønsketavlen",
+   "efter": "et lille rigtigt ønske sagde noller",
+   "forventet_foer": "femte lys blussede op på ønsketavlen",
+   "forventet_efter": "et lille rigtigt ønske sagde noller",
+   "runde": 2
+  }
+ },
+ "jul07": {
+  "842fa50986583da0|»Godmorgen,« sagde han som altid.": {
+   "ok": true,
+   "cut": 27.696,
+   "speech": 27.846,
+   "pause": 0.95,
+   "db": -38,
+   "foer": "en lille plasticnissemand dinglende fra spejlet",
+   "efter": "godmorgen sagde han som altid og",
+   "forventet_foer": "en lille plasticnissemand dinglende fra spejlet",
+   "forventet_efter": "godmorgen sagde han som altid og",
+   "runde": 2
+  },
+  "76140b418555d788|Den anden var, at Vera fortalte Noller om dåsen. Den blå dås": {
+   "ok": true,
+   "cut": 11.532,
+   "speech": 11.682,
+   "pause": 1.17,
+   "db": -38,
+   "foer": "sjette lys blussede op på ønsketavlen",
+   "efter": "den anden var at vera fortalte",
+   "forventet_foer": "sjette lys blussede op på ønsketavlen",
+   "forventet_efter": "den anden var at vera fortalte",
+   "runde": 2
+  }
+ },
+ "jul08": {
+  "33d004030e9c785a|»Ja?« sagde Frøken Glimmer. »Hvad vil I? Jeg køber ikke jule": {
+   "ok": true,
+   "cut": 117.903,
+   "speech": 118.053,
+   "pause": 1.3,
+   "db": -38,
+   "foer": "øjne der glimtede som vode knapper",
+   "efter": "ja sagde fryken glimmer hvad ved",
+   "forventet_foer": "øjne der glimtede som våde knapper",
+   "forventet_efter": "ja sagde frøken glimmer hvad vil"
+  },
+  "9d1c786ff672e28b|Om aftenen ringede klokken, og det syvende lys blussede op p": {
+   "ok": true,
+   "cut": 82.913,
+   "speech": 83.063,
+   "pause": 0.68,
+   "db": -38,
+   "foer": "nebet fuldt ikke blankt men lækkert",
+   "efter": "om aften ringede klokken og det",
+   "forventet_foer": "næbbet fuldt ikke blankt men lækkert",
+   "forventet_efter": "om aftenen ringede klokken og det"
+  }
+ },
+ "jul09": {
+  "b0d896d1e7544e56|N.": {
+   "ok": false,
+   "grund": "ordene lige ved skiftet genkendes ikke (før -3, efter 2)"
+  },
+  "3f69ff63133751d2|Pigerne fortalte ikke Noller om huen. De vidste ikke hvorfor": {
+   "ok": true,
+   "cut": 6.029,
+   "speech": 6.179,
+   "pause": 0.96,
+   "db": -38,
+   "foer": "ådne lys bluseet op på ønsketavlen",
+   "efter": "pigerne fortalte ikke noll om hoven",
+   "forventet_foer": "ottende lys blussede op på ønsketavlen",
+   "forventet_efter": "pigerne fortalte ikke noller om huen",
+   "runde": 3
+  }
+ },
+ "jul10": {
+  "66a0d1d8181b3a62|Pigerne prøvede. Veras bogstaver væltede. Esthers lignede sm": {
+   "ok": true,
+   "cut": 85.432,
+   "speech": 85.582,
+   "pause": 0.92,
+   "db": -38,
+   "foer": "læner sig tilbage og hviler sig",
+   "efter": "pigerne prøvede veras bogstaver væltede esthers",
+   "forventet_foer": "læner sig tilbage og hviler sig",
+   "forventet_efter": "pigerne prøvede veras bogstaver væltede esthers",
+   "runde": 2
+  },
+  "5692ee2f3781c94f|Om aftenen ringede klokken under trappen, og det niende lys ": {
+   "ok": true,
+   "cut": 54.159,
+   "speech": 54.309,
+   "pause": 1.1,
+   "db": -38,
+   "foer": "en lille en som et nys",
+   "efter": "om aften ringede klokken under trappen",
+   "forventet_foer": "en lille én som et nys",
+   "forventet_efter": "om aftenen ringede klokken under trappen"
+  }
+ },
+ "jul11": {
+  "ff9b38bc785a3c9c|Edith sang for ham. En gammel godnatsang. Hun kunne alle ord": {
+   "ok": true,
+   "cut": 64.807,
+   "speech": 64.957,
+   "pause": 1.05,
+   "db": -38,
+   "foer": "en lille motor midt i stuen",
+   "efter": "sang for ham en gammel gonadsang",
+   "forventet_foer": "en lille motor midt i stuen",
+   "forventet_efter": "edith sang for ham en gammel"
+  },
+  "393aa87876a5a5e1|Men Noller sad ikke ved sit skrivebord. Han stod midt på gul": {
+   "ok": true,
+   "cut": 5.69,
+   "speech": 5.84,
+   "pause": 0.47,
+   "db": -38,
+   "foer": "tiende lys blussede op på ønsketavlen",
+   "efter": "men noller sad ikke ved sit",
+   "forventet_foer": "tiende lys blussede op på ønsketavlen",
+   "forventet_efter": "men noller sad ikke ved sit"
+  }
+ },
+ "jul12": {
+  "9ad6f0f0247f972b|Observation nummer to. Kontoret er ryddet. Næsten. Hjælperne": {
+   "ok": true,
+   "cut": 38.86,
+   "speech": 39.01,
+   "pause": 1.07,
+   "db": -38,
+   "foer": "af og gav den til vera",
+   "efter": "observation nummer to kontoret er rydet",
+   "forventet_foer": "af og gav den til vera",
+   "forventet_efter": "observation nummer to kontoret er ryddet"
+  },
+  "9ad6f0f0247f972b|Den nat ringede klokken under trappen, og det ellevte lys bl": {
+   "ok": true,
+   "cut": 96.288,
+   "speech": 96.438,
+   "pause": 1.16,
+   "db": -38,
+   "foer": "det lød som en lille sav",
+   "efter": "den natt ringede klokken under trappen",
+   "forventet_foer": "det lød som en lille sav",
+   "forventet_efter": "den nat ringede klokken under trappen"
+  }
+ },
+ "jul13": {
+  "09a37162cf44a897|Hun kom ned ad trappen om morgenen, og på det tredje trin, d": {
+   "ok": true,
+   "cut": 31.869,
+   "speech": 32.019,
+   "pause": 0.76,
+   "db": -38,
+   "foer": "det var vera der opdagede det",
+   "efter": "hun kom ned og trappede mig",
+   "forventet_foer": "det var vera der opdagede det",
+   "forventet_efter": "hun kom ned ad trappen om"
+  },
+  "23b3cad695b9ae71|Hjemme ringede klokken under trappen. Det tolvte lys blussed": {
+   "ok": true,
+   "cut": 32.998,
+   "speech": 33.148,
+   "pause": 0.82,
+   "db": -38,
+   "foer": "tørrede sig om næsen med ærmet",
+   "efter": "hjemme ringede klokken under trappen det",
+   "forventet_foer": "tørrede sig om næsen med ærmet",
+   "forventet_efter": "hjemme ringede klokken under trappen det",
+   "runde": 2
+  }
+ },
+ "jul14": {
+  "b1210b61d1168f4a|Han nøs ikke. Ikke én eneste gang.": {
+   "ok": true,
+   "cut": 110.089,
+   "speech": 110.239,
+   "pause": 0.91,
+   "db": -38,
+   "foer": "ding det trettende lys blussede op",
+   "efter": "han nødes ikke én eneste gang",
+   "forventet_foer": "ding det trettende lys blussede op",
+   "forventet_efter": "han nøs ikke ikke én eneste",
+   "runde": 2
+  }
+ },
+ "jul15": {
+  "d498dc45defb0a22|Det skulle hun ikke have gjort. For døren sprang op med et s": {
+   "ok": true,
+   "cut": 77.358,
+   "speech": 77.508,
+   "pause": 1.18,
+   "db": -38,
+   "foer": "svarade så bankede æster forsigtigt på",
+   "efter": "det skulle hun ikke have gjort",
+   "forventet_foer": "svarede så bankede esther forsigtigt på",
+   "forventet_efter": "det skulle hun ikke have gjort"
+  },
+  "d498dc45defb0a22|Pigerne sad på knæ i et hav af breve. Det knitrede og rasled": {
+   "ok": true,
+   "cut": 95.429,
+   "speech": 95.579,
+   "pause": 0.71,
+   "db": -38,
+   "foer": "over guldet og helt ud i",
+   "efter": "sad på knæ et hav af",
+   "forventet_foer": "gulvet og helt ud i entréen",
+   "forventet_efter": "pigerne sad på knæ i et"
+  },
+  "f5730ff11f67e957|Pippi kom løbende med sin røde nissehue på skrå. Hun snusede": {
+   "ok": true,
+   "cut": 11.992,
+   "speech": 12.142,
+   "pause": 0.51,
+   "db": -38,
+   "foer": "10 nye ned pipi kaldte vera",
+   "efter": "kom løbende med sin røde nissehue",
+   "forventet_foer": "ti nye ned pippi kaldte vera",
+   "forventet_efter": "pippi kom løbende med sin røde",
+   "runde": 3
+  },
+  "fc0706b6cdd95ef6|Det første var skrevet med store, vaklende bogstaver med grø": {
+   "ok": true,
+   "cut": 53.836,
+   "speech": 53.986,
+   "pause": 0.97,
+   "db": -38,
+   "foer": "nålder pillede dem forsigtigt fra hinanden",
+   "efter": "det første var skrevet med store",
+   "forventet_foer": "noller pillede dem forsigtigt fra hinanden",
+   "forventet_efter": "det første var skrevet med store"
+  },
+  "30cfc522d03e1750|»Hey!« råbte Yusuf og løb efter. Asta løb med. De løb i ring": {
+   "ok": true,
+   "cut": 44.995,
+   "speech": 45.145,
+   "pause": 0.32,
+   "db": -38,
+   "foer": "snuppede yusufs blå hue og løb",
+   "efter": "hey råbte yusuf og løb efter",
+   "forventet_foer": "snuppede yusufs blå hue og løb",
+   "forventet_efter": "hey råbte yusuf og løb efter",
+   "runde": 2
+  },
+  "30cfc522d03e1750|Og så susede de ned ad bakken på den røde kælk, Asta foran o": {
+   "ok": true,
+   "cut": 69.931,
+   "speech": 70.081,
+   "pause": 0.84,
+   "db": -38,
+   "foer": "jusuf kun hvis vi kører sammen",
+   "efter": "og så susede de ned af",
+   "forventet_foer": "yusuf kun hvis vi kører sammen",
+   "forventet_efter": "og så susede de ned ad"
+  },
+  "30cfc522d03e1750|Da pigerne kom hjem og åbnede den lille røde dør, ringede kl": {
+   "ok": true,
+   "cut": 93.259,
+   "speech": 93.409,
+   "pause": 1.01,
+   "db": -38,
+   "foer": "et rystende bokstav og to gange",
+   "efter": "pigerne kom hjem og åbnet den",
+   "forventet_foer": "lidt rystende bogstaver to gange forbilledligt",
+   "forventet_efter": "da pigerne kom hjem og åbnede"
+  },
+  "9f17addcce31476b|Atju!": {
+   "ok": true,
+   "cut": 28.707,
+   "speech": 28.857,
+   "pause": 0.52,
+   "db": -38,
+   "foer": "gammel post og så nøs han",
+   "efter": "atju pigerne kiggede på hinanden for",
+   "forventet_foer": "gammel post og så nøs han",
+   "forventet_efter": "atju pigerne kiggede på hinanden for",
+   "runde": 2
+  }
+ },
+ "jul16": {
+  "2919c94704e40a71|»Atju!«": {
+   "ok": true,
+   "cut": 43.835,
+   "speech": 43.985,
+   "pause": 0.81,
+   "db": -38,
+   "foer": "ikke syg det har de aldrig",
+   "efter": "esther gav ham et lommetørklede fra",
+   "forventet_foer": "ikke syge det har de aldrig",
+   "forventet_efter": "atju esther gav ham et lommetørklæde"
+  },
+  "3fc4da114d0c2874|»Hvad gør vi uden Noller?« sagde Vera.": {
+   "ok": true,
+   "cut": 55.704,
+   "speech": 55.854,
+   "pause": 0.6,
+   "db": -38,
+   "foer": "på det tredje trin det knirkede",
+   "efter": "hvad gør vi uden noller sagde",
+   "forventet_foer": "på det tredje trin det knirkede",
+   "forventet_efter": "hvad gør vi uden noller sagde"
+  },
+  "fbbf0b7ca42a37f2|Da de kom hjem, sad Pertentlig ved Nollers seng med sin skri": {
+   "ok": true,
+   "cut": 28.619,
+   "speech": 28.769,
+   "pause": 0.57,
+   "db": -38,
+   "foer": "vi ved det hviskede esther tilbage",
+   "efter": "da de kom hjem sad pertentlig",
+   "forventet_foer": "vi ved det hviskede esther tilbage",
+   "forventet_efter": "da de kom hjem sad pertentlig",
+   "runde": 2
+  }
+ },
+ "jul17": {
+  "1470f5989a711dfb|Far stod bøjet over køkkenbordet med næsen helt nede ved mel": {
+   "ok": true,
+   "cut": 33.335,
+   "speech": 33.485,
+   "pause": 0.56,
+   "db": -38,
+   "foer": "knirkede så højt at pippi gøede",
+   "efter": "far stod bøjet over køkkenbordet med",
+   "forventet_foer": "knirkede så højt at pippi gøede",
+   "forventet_efter": "far stod bøjet over køkkenbordet med",
+   "runde": 2
+  },
+  "65d6d6055d4b2213|Det var skrevet med blyant af en dreng, der ikke kunne stave": {
+   "ok": true,
+   "cut": 37.17,
+   "speech": 37.32,
+   "pause": 0.89,
+   "db": -38,
+   "foer": "det af og foldet det ud",
+   "efter": "det var skrevet med blyant af",
+   "forventet_foer": "det af og foldede det ud",
+   "forventet_efter": "det var skrevet med blyant af"
+  },
+  "65d6d6055d4b2213|Pigerne kiggede på far. Far kiggede på Pippi.": {
+   "ok": true,
+   "cut": 84.442,
+   "speech": 84.592,
+   "pause": 1.1,
+   "db": -38,
+   "foer": "sin telefon og så lockredede hun",
+   "efter": "pigerne kiggede på far far kiggede",
+   "forventet_foer": "sin telefon og så logrede hun",
+   "forventet_efter": "pigerne kiggede på far far kiggede"
+  },
+  "99a756c814043511|»Hjælp,« sagde en meget lille stemme inde fra kassen. »Jeg e": {
+   "ok": true,
+   "cut": 32.639,
+   "speech": 32.789,
+   "pause": 1.38,
+   "db": -38,
+   "foer": "at se hvordan lågen virkede klap",
+   "efter": "hjælp sagde en meget lille stemme",
+   "forventet_foer": "at se hvordan lågen virkede klap",
+   "forventet_efter": "hjælp sagde en meget lille stemme",
+   "runde": 2
+  },
+  "99a756c814043511|Kære far. Det var ikke en mus. Undskyld honningen. Du må ger": {
+   "ok": true,
+   "cut": 84.732,
+   "speech": 84.882,
+   "pause": 1.03,
+   "db": -38,
+   "foer": "bitte små puksterver der hellede bagud",
+   "efter": "kære far det var ikke en",
+   "forventet_foer": "sine bittesmå bogstaver der hældede bagud",
+   "forventet_efter": "kære far det var ikke en"
+  },
+  "2863aac29b2a7790|Inde bag den lille røde dør ringede klokken. Ding. Det sytte": {
+   "ok": true,
+   "cut": 50.807,
+   "speech": 50.957,
+   "pause": 0.97,
+   "db": -38,
+   "foer": "i køkkendøren stod mor og smilede",
+   "efter": "inde bag den lille røde dør",
+   "forventet_foer": "i køkkendøren stod mor og smilede",
+   "forventet_efter": "inde bag den lille røde dør",
+   "runde": 2
+  },
+  "2863aac29b2a7790|Under trappen brændte sytten lys på Nollers ønsketavle. Der ": {
+   "ok": true,
+   "cut": 117.186,
+   "speech": 117.336,
+   "pause": 0.94,
+   "db": -38,
+   "foer": "guldet nået der elskede alt der",
+   "efter": "under trappen brændte 17 lys på",
+   "forventet_foer": "noget der elskede alt der skinner",
+   "forventet_efter": "under trappen brændte sytten lys på"
+  }
+ },
+ "jul18": {
+  "a5d112d64ed778a6|Hun løb hen til vinduet. Og der, i måneskinnet over hustagen": {
+   "ok": true,
+   "cut": 38.592,
+   "speech": 38.742,
+   "pause": 0.86,
+   "db": -38,
+   "foer": "som når man ryster en dyne",
+   "efter": "hun løb hen til vinduet og",
+   "forventet_foer": "som når man ryster en dyne",
+   "forventet_efter": "hun løb hen til vinduet og"
+  },
+  "34f63cc5622b7ed3|Først gik de hen til den gamle røde postkasse på muren ved B": {
+   "ok": true,
+   "cut": 10.388,
+   "speech": 10.538,
+   "pause": 1.02,
+   "db": -38,
+   "foer": "gik forrest med næsen i sneen",
+   "efter": "først gik de hen til den",
+   "forventet_foer": "gik forrest med næsen i sneen",
+   "forventet_efter": "først gik de hen til den"
+  },
+  "353f257bd04a5f1b|Kære julemand. Min mormor har mistet sin ring. Morfar gav he": {
+   "ok": true,
+   "cut": 14.331,
+   "speech": 14.481,
+   "pause": 1.11,
+   "db": -38,
+   "foer": "med blå kulepind og en masse",
+   "efter": "kære julemand min mormor har mistet",
+   "forventet_foer": "blå kuglepen og en masse hjerter",
+   "forventet_efter": "kære julemand min mormor har mistet",
+   "runde": 3
+  },
+  "220157d6449e51bd|Under trappen ringede klokken. Ding. Det attende lys blussed": {
+   "ok": true,
+   "cut": 0.0,
+   "speech": 0.0,
+   "hvordan": "starten af bidden"
+  }
+ },
+ "jul19": {
+  "95dea920b56b53c8|Kære Karen. Jeg kan ikke sige farvel. For så græder jeg, og ": {
+   "ok": true,
+   "cut": 35.611,
+   "speech": 35.761,
+   "pause": 0.98,
+   "db": -38,
+   "foer": "det højt langsomt or for ord",
+   "efter": "kære karen jeg kan ikke sige",
+   "forventet_foer": "det højt langsomt ord for ord",
+   "forventet_efter": "kære karen jeg kan ikke sige"
+  },
+  "95dea920b56b53c8|Oppe over dem, gennem loftet, helt oppe fra trappeskabet, ku": {
+   "ok": true,
+   "cut": 69.35,
+   "speech": 69.5,
+   "pause": 1.1,
+   "db": -38,
+   "foer": "træs år på at komme ud",
+   "efter": "over dem gennem luftet helt op",
+   "forventet_foer": "tres år på at komme ud",
+   "forventet_efter": "oppe over dem gennem loftet helt"
+  }
+ },
+ "jul20": {
+  "ff288240a4433a6b|Pigerne satte sig på trinnet under hende. Pippi lagde hovede": {
+   "ok": true,
+   "cut": 69.056,
+   "speech": 69.206,
+   "pause": 0.69,
+   "db": -38,
+   "foer": "det tredje i trin det knirkede",
+   "efter": "pigerne satte sig på trinet under",
+   "forventet_foer": "på det tredje trin det knirkede",
+   "forventet_efter": "pigerne satte sig på trinnet under",
+   "runde": 2
+  },
+  "71c705912bd6292b|Kære julemand. Min bedste veninde Karen skal flytte. Jeg øns": {
+   "ok": true,
+   "cut": 92.35,
+   "speech": 92.5,
+   "pause": 0.76,
+   "db": -38,
+   "foer": "til vira og hun liste højt",
+   "efter": "kære julemand min bedste vninde karin",
+   "forventet_foer": "vera og hun læste det højt",
+   "forventet_efter": "kære julemand min bedste veninde karen"
+  },
+  "e75fa3528a4f4539|Inde under trappen ringede klokken. Ding. Det tyvende lys bl": {
+   "ok": true,
+   "cut": 75.57,
+   "speech": 75.72,
+   "pause": 0.55,
+   "db": -38,
+   "foer": "logrede så meget at sneen føg",
+   "efter": "inde under trappen ringede klokken ding",
+   "forventet_foer": "logrede så meget at sneen føg",
+   "forventet_efter": "inde under trappen ringede klokken ding",
+   "runde": 2
+  }
+ },
+ "jul21": {
+  "d56b01ce018cf890|Han kravlede op. Pigerne holdt stigen, og Pippi holdt øje. F": {
+   "ok": true,
+   "cut": 109.625,
+   "speech": 109.775,
+   "pause": 0.78,
+   "db": -38,
+   "foer": "far stillede stien op mod stammen",
+   "efter": "han kravlede op pirne holdt stien",
+   "forventet_foer": "far stillede stigen op mod stammen",
+   "forventet_efter": "han kravlede op pigerne holdt stigen"
+  },
+  "9be3caa64cb31af6|»MIT!« skreg hun. »Det er mit! Gå væk fra mit træ!«": {
+   "ok": true,
+   "cut": 10.71,
+   "speech": 10.86,
+   "pause": 0.89,
+   "db": -38,
+   "foer": "så højt af sneen faldt af",
+   "efter": "mit skrej hun det mit går",
+   "forventet_foer": "højt at sneen faldt af grenene",
+   "forventet_efter": "mit skreg hun det er mit",
+   "runde": 3
+  },
+  "42d98720a8d80caa|Far gav det til pigerne. Han kunne ikke læse den lille skrif": {
+   "ok": true,
+   "cut": 54.355,
+   "speech": 54.505,
+   "pause": 1.21,
+   "db": -38,
+   "foer": "og landede lige i fars hånd",
+   "efter": "far gav det til pigerne han",
+   "forventet_foer": "og landede lige i fars hånd",
+   "forventet_efter": "far gav det til pigerne han",
+   "runde": 2
+  },
+  "42d98720a8d80caa|Langt væk, under en trappe i et hus på den anden side af kir": {
+   "ok": true,
+   "cut": 111.267,
+   "speech": 111.417,
+   "pause": 1.23,
+   "db": -38,
+   "foer": "i den første og den næste",
+   "efter": "langt væk under en trappe i",
+   "forventet_foer": "i den første og den næste",
+   "forventet_efter": "langt væk under en trappe i"
+  },
+  "3f8021e7fc55edcd|Og langt væk ringede klokken igen. Ding. Det toogtyvende lys": {
+   "ok": true,
+   "cut": 41.906,
+   "speech": 42.056,
+   "pause": 0.95,
+   "db": -38,
+   "foer": "kommer du til os sag vera",
+   "efter": "og langt væk ringede klokken igen",
+   "forventet_foer": "kommer du til os sagde vera",
+   "forventet_efter": "og langt væk ringede klokken igen"
+  }
+ },
+ "jul22": {
+  "e20cc4442ff55ec9|»Overpostnisse Gnavpot lander i morgen aften med postslæden,": {
+   "ok": true,
+   "cut": 40.33,
+   "speech": 40.48,
+   "pause": 0.89,
+   "db": -38,
+   "foer": "pertentlig åbnede den med en pincet",
+   "efter": "overpostnisse gnavpot lander i morgen aften",
+   "forventet_foer": "pertentlig åbnede den med en pincet",
+   "forventet_efter": "overpostnisse gnavpot lander i morgen aften",
+   "runde": 2
+  },
+  "a47459cb46160538|Det var et gammelt brev. Papiret var tyndt og blødt som stof": {
+   "ok": true,
+   "cut": 42.163,
+   "speech": 42.313,
+   "pause": 0.8,
+   "db": -38,
+   "foer": "foran hende og så lukred hun",
+   "efter": "det var et gammelt brev papiret",
+   "forventet_foer": "foran hende og så logrede hun",
+   "forventet_efter": "det var et gammelt brev papiret"
+  },
+  "a47459cb46160538|»Hvad står der, mor?« spurgte Vera.": {
+   "ok": true,
+   "cut": 58.934,
+   "speech": 59.084,
+   "pause": 0.85,
+   "db": -38,
+   "foer": "på det tredje trin det knirkede",
+   "efter": "hvad står der mor spurgte vera",
+   "forventet_foer": "på det tredje trin det knirkede",
+   "forventet_efter": "hvad står der mor spurgte vera"
+  },
+  "a47459cb46160538|Og under trappen ringede klokken. Ding. Det treogtyvende lys": {
+   "ok": true,
+   "cut": 100.754,
+   "speech": 100.904,
+   "pause": 0.97,
+   "db": -38,
+   "foer": "sagde mor stille efter 30 år",
+   "efter": "og under treppen ringede klokken ding",
+   "forventet_foer": "sagde mor stille efter tredive år",
+   "forventet_efter": "og under trappen ringede klokken ding"
+  },
+  "85da5bb5ceab9705|Pigerne løb ud i nattøj og støvler. Og der, helt oppe på kan": {
+   "ok": true,
+   "cut": 66.563,
+   "speech": 66.713,
+   "pause": 0.46,
+   "db": -38,
+   "foer": "gøde og gøde op mod taget",
+   "efter": "pigerne løb ud i nattoj og",
+   "forventet_foer": "gøede og gøede op mod taget",
+   "forventet_efter": "pigerne løb ud i nattøj og"
+  }
+ },
+ "jul23": {
+  "d9aaaa715a131238|Han trykkede på knappen. Ingenting skete.": {
+   "ok": true,
+   "cut": 0.0,
+   "speech": 0.0,
+   "hvordan": "starten af bidden"
+  },
+  "d9aaaa715a131238|Guldbrevet gled ud af tagrenden. Lige forbi fars hånd.": {
+   "ok": true,
+   "cut": 67.193,
+   "speech": 67.343,
+   "pause": 1.03,
+   "db": -38,
+   "foer": "et lille knæk gav isen slip",
+   "efter": "guldbrevet gled ud af tagrenden lige",
+   "forventet_foer": "et lille knæk gav isen slip",
+   "forventet_efter": "guldbrevet gled ud af tagrenden lige",
+   "runde": 2
+  },
+  "dda363a0aec959c5|Og så ventede de.": {
+   "ok": true,
+   "cut": 28.397,
+   "speech": 28.547,
+   "pause": 0.94,
+   "db": -38,
+   "foer": "rungede mellemhusene og helt hent til",
+   "efter": "og så ventede de nej skwider",
+   "forventet_foer": "husene og helt hen til kirketårnet",
+   "forventet_efter": "og så ventede de først kom"
+  },
+  "dda363a0aec959c5|Pik, pik, pik, pik. Det lød som tusind små trommer. Isen rev": {
+   "ok": true,
+   "cut": 99.641,
+   "speech": 99.791,
+   "pause": 0.88,
+   "db": -38,
+   "foer": "i midten selvom de brokket sig",
+   "efter": "pik pik pik pik det lød",
+   "forventet_foer": "midten selv om de brokkede sig",
+   "forventet_efter": "pik pik pik pik det lød"
+  },
+  "dda363a0aec959c5|Og så var guldbrevet fri.": {
+   "ok": true,
+   "cut": 110.671,
+   "speech": 110.821,
+   "pause": 1.15,
+   "db": -38,
+   "foer": "efter én og klierede som glas",
+   "efter": "og så var guldbrævet fri men",
+   "forventet_foer": "efter én og klirrede som glas",
+   "forventet_efter": "og så var guldbrevet fri men"
+  },
+  "c465ca13108260eb|Fuglene satte sig i æbletræet og på hegnet og på havelågen, ": {
+   "ok": true,
+   "cut": 0.0,
+   "speech": 0.0,
+   "hvordan": "starten af bidden"
+  },
+  "4ebc38b820d1f070|Klokker. Små, klare slædeklokker højt oppe i luften. De kom ": {
+   "ok": true,
+   "cut": 94.242,
+   "speech": 94.392,
+   "pause": 0.85,
+   "db": -38,
+   "foer": "kirketornet nu også hørte de det",
+   "efter": "klokker små klare slade klokker højt",
+   "forventet_foer": "nu og så hørte de det",
+   "forventet_efter": "klokker små klare slædeklokker højt oppe"
+  }
+ },
+ "jul24": {
+  "26ebb327796de5eb|»Postsækken,« sagde han. »Lappet. Elleve gange.« Han skrev. ": {
+   "ok": false,
+   "grund": "ord genkendes ikke (0 før, 0 efter)"
+  },
+  "acac737888674b24|Gnavpot tog et skridt tilbage. »Uacceptabelt,« sagde han. »E": {
+   "ok": true,
+   "cut": 16.175,
+   "speech": 16.325,
+   "pause": 0.94,
+   "db": -38,
+   "foer": "hans lange blå støvler og nøs",
+   "efter": "gnavpot tog et skridt tilbage uacceptabelt",
+   "forventet_foer": "hans lange blå støvler og nøs",
+   "forventet_efter": "gnavpot tog et skridt tilbage uacceptabelt"
+  },
+  "18793d5151d26a34|Bedstemor Karen sad i sin lænestol i sin pæneste, rustrøde c": {
+   "ok": true,
+   "cut": 37.355,
+   "speech": 37.505,
+   "pause": 1.14,
+   "db": -38,
+   "foer": "hvert eneste trin dunk dunk dunk",
+   "efter": "sad i sin lene stol i",
+   "forventet_foer": "hvert eneste trin dunk dunk dunk",
+   "forventet_efter": "bedstemor karen sad i sin lænestol",
+   "runde": 3
+  },
+  "440c87ef14b041ec|Hun fløj gennem entréen og ind i stuen. Hun fløj én gang run": {
+   "ok": true,
+   "cut": 48.015,
+   "speech": 48.165,
+   "pause": 0.52,
+   "db": -38,
+   "foer": "helt forsigtigt og så fløj hun",
+   "efter": "hun fløj gennem entréen og ind",
+   "forventet_foer": "helt forsigtigt og så fløj hun",
+   "forventet_efter": "hun fløj gennem entréen og ind",
+   "runde": 2
+  },
+  "b74545b256bd01e1|Bedstemor Karen holdt guldbrevet i begge hænder. Og så, gans": {
+   "ok": true,
+   "cut": 10.187,
+   "speech": 10.337,
+   "pause": 1.22,
+   "db": -38,
+   "foer": "klocken fem julen blev ringet ind",
+   "efter": "holdt gulbrede i begge hænder og",
+   "forventet_foer": "klokken fem julen blev ringet ind",
+   "forventet_efter": "bedstemor karen holdt guldbrevet i begge",
+   "runde": 3
+  },
+  "b74545b256bd01e1|Hun foldede det ud. Papiret var gult, og skriften var skrå o": {
+   "ok": true,
+   "cut": 25.333,
+   "speech": 25.483,
+   "pause": 1.3,
+   "db": -38,
+   "foer": "år på lige præcis de hænder",
+   "efter": "hun foldede det ud papiret var",
+   "forventet_foer": "år på lige præcis de hænder",
+   "forventet_efter": "hun foldede det ud papiret var",
+   "runde": 3
+  },
+  "b74545b256bd01e1|Nisseposten under trappen. Acceptabel. Mere end acceptabel. ": {
+   "ok": true,
+   "cut": 112.795,
+   "speech": 112.945,
+   "pause": 0.88,
+   "db": -38,
+   "foer": "en ny ren side skrev han",
+   "efter": "nisseposten under trappen akseptabel mer er",
+   "forventet_foer": "en ny ren side skrev han",
+   "forventet_efter": "nisseposten under trappen acceptabel mere end"
+  },
+  "d18a73797e984a92|Og så ringede klokken under trappen. Ding.": {
+   "ok": true,
+   "cut": 0.0,
+   "speech": 0.0,
+   "hvordan": "starten af bidden"
+  },
+  "07328c7f34161b23|Under trappen brændte fireogtyve lys på Nollers ønsketavle. ": {
+   "ok": true,
+   "cut": 121.634,
+   "speech": 121.784,
+   "pause": 1.4,
+   "db": -38,
+   "foer": "en lille knirken den sidste den",
+   "efter": "under trappen brændte 24 lys på",
+   "forventet_foer": "lille knirken den sidste den jul",
+   "forventet_efter": "under trappen brændte fireogtyve lys på"
+  }
+ }
+}

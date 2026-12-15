@@ -1,0 +1,927 @@
+{
+ "_om": "Billedskift i afsnittene. Hver linje: [starten af det afsnit i teksten, hvor billedet skal vises, filnavn uden endelse, beskrivelse til ChatGPT eller null for et billede, der allerede findes]. make_scener.py sætter <billede navn>-markører i manuskripterne og skriver billedpakken.",
+ "afsnit": {
+  "jul01": [
+   [
+    "Der var engang, og det er slet ikke",
+    "jul01_b",
+    "Eventyrets første billede: et gammelt, hyggeligt hus for enden af en stille, snedækket vej om aftenen. Tyk sne på taget, røg fra skorstenen, stjernehimmel og varmt gult lys i vinduerne, som om huset selv er glad. Klassisk juleeventyr, set lidt på afstand."
+   ],
+   [
+    "I huset boede en familie.",
+    "jul01_c",
+    "Familieportræt i stuen ved den gamle trætrappe om aftenen: mor, far i juletrøje, Vera og Esther, Pippi (uden nissehue endnu) og marsvinebur med de to marsvin. I døråbningen nedenunder står bedstemor Karen med en dåse vaniljekranse. Varmt, lunt og festligt, som starten på en julefilm."
+   ],
+   [
+    "Men der boede også en til i huset.",
+    "jul01_d",
+    "Hemmelighedsfuldt natbillede: huset sover, alt er mørkt, og sneen falder uden for vinduet. Nede i hjørnet af skabet under trappen siver et bittelille gyldent lys ud under en lillebitte rød dør, og man ser skyggen af en meget lille nisse, der skriver med en pen ved et stearinlys. Man ser ikke hans ansigt."
+   ],
+   [
+    "Det var den første december, og huset duftede",
+    "jul01_e",
+    "Køkkenet den 1. december: far rører i en gryde og synger med åben mund, helt falsk. Vera holder sig for ørerne og griner, Esther ligger på gulvet og lader, som om hun er besvimet. En julestjerne hænger i køkkenvinduet, og i baggrunden ser de to marsvin fornærmede ud i deres bur. Mor står ved køkkenvinduet, hvor hun lige har hængt julestjernen op, og smiler stille."
+   ],
+   [
+    "Efter aftensmaden gik hun hen til trappen",
+    "jul01_f",
+    "Pippi sidder foran det lille skab under den gamle trætrappe med hovedet på skrå og snuser nysgerrigt ved dørsprækken. Vera og Esther kigger forundret på hende fra gangen. Aftenlys og en lille gylden stribe lys under skabsdøren."
+   ],
+   [
+    "Der lugtede af støv og gummi",
+    "jul01",
+    null
+   ],
+   [
+    "Først kom der en næse.",
+    "jul01_g",
+    "Første møde: den lille røde dør i trappeskabet står på klem, og Noller kommer ud. Først hans runde, røde næse, så den lappede grå hue og det lange skæg, der er stoppet ned i bukselommen. Vera og Esther ligger på knæ med store øjne, og Pippi logrer."
+   ],
+   [
+    "»Atju!«",
+    "jul01_h",
+    "Noller nyser et kæmpestort nys, alt for stort til så lille en nisse. Huen flyver næsten af, skægget blafrer, og Vera og Esther holder sig for munden for ikke at grine. Sjovt og varmt."
+   ],
+   [
+    "Så viste han dem det.",
+    "jul01_i",
+    "Vera og Esther ligger på maven og kigger ind gennem den lille røde dør. Indenfor er Nollers nissepostkontor: skuffer, hylder, fyldte postsække, breve og sedler overalt. På bagvæggen hænger ønsketavlen med 24 små stearinlys på række, og INGEN af dem er tændt. Noller står foran den og ser lidt trist ud."
+   ],
+   [
+    "Fra en af sækkene trak han",
+    "jul01_j",
+    "Close-up: Noller holder højtideligt en lille, krøllet seddel op med begge hænder. På bagsiden er der tegnet et lille gult hus med en skæv postkasse og en fuglekasse i et æbletræ, som en barnetegning. Pigernes ansigter ses tæt på i det varme lys. Ingen læsbar tekst."
+   ],
+   [
+    "Pigerne lukkede den lille røde dør",
+    "jul01_k",
+    "Drømmebillede om natten: Vera og Esther sover i hver sin seng under dyner. Over dem svæver bløde drømmeskyer. I Veras drøm er der gule huse i sne, og i Esthers drøm sidder en gammel mand alene ved et stort bord med ét stearinlys. Blidt og stille."
+   ]
+  ],
+  "jul02": [
+   [
+    "Næste morgen var verden blevet hvid.",
+    "jul02_b",
+    "Vera og Esther står i pyjamas ved vinduet en tidlig morgen og kigger ud på den første sne. Hækken har fået kage-glasur, og bilerne på vejen ligner store, sovende isbjørne under sneen. Blåt morgenlys, og pigernes ånde dugger ruden."
+   ],
+   [
+    "Pippi slikkede ham midt i hovedet.",
+    "jul02_c",
+    "Inde i trappeskabet slikker Pippi Noller midt i hovedet med en stor tunge. Noller står med Maltes lille seddel i hånden, huen sidder skævt, og han ser forarget ud. Pigerne griner. Meget sjovt."
+   ],
+   [
+    "Ude på vejen trak hun af sted",
+    "jul02_d",
+    "Pippi trækker i snoren gennem byen ved skumring, forbi en kirke med et stort, oplyst juletræ. Hun er stoppet helt stille ved en pølsevogn og stirrer forelsket på en ristet hotdog, mens Vera trækker i snoren og Esther ruller med øjnene."
+   ],
+   [
+    "Hun førte dem ad en lille sti",
+    "jul02_e",
+    "Pigerne og Pippi går over en lille træbro over en å, der er frosset til i kanterne. På den anden side ligger en række gamle huse med store, snedækkede haver: et blåt, et hvidt og for enden et gult hus med en skæv postkasse og en fuglekasse i æbletræet. Lyserødt vinterlys."
+   ],
+   [
+    "I haven stod en gammel mand",
+    "jul02",
+    null
+   ],
+   [
+    "Holger tog sine briller frem",
+    "jul02_f",
+    "Holger, en gammel mand med grøn hue med kvast og grå frakke, står i den snedækkede have med briller på næsen og læser en lille seddel. Han tørrer øjnene med frakkeærmet. Vera og Esther står ved siden af med skovl og kost, og Pippi har sne på snuden."
+   ],
+   [
+    "Holger nikkede. Han gik ind i huset",
+    "jul02_g",
+    "Set udefra gennem vinduet i det gule hus: Holger sidder i sin lænestol med en gammeldags telefon og griner, så han må holde sig på maven. Udenfor i sneen står Vera, Esther og Pippi og kigger ind med store smil. Varmt lys indenfor, blåt skumringslys udenfor."
+   ],
+   [
+    "Men lige før de skulle i seng",
+    "jul02_h",
+    "Om aftenen: Pippi står ved stuevinduet og knurrer lavt. Ude i det mørke æbletræ i haven sidder en stor sort og hvid skade med lang hale og kigger ind. I næbbet glimter noget blankt i lyset fra stjernen i køkkenvinduet. Spændende, men ikke uhyggeligt."
+   ],
+   [
+    "Under trappen brændte ét lys på Nollers ønsketavle. Der var ",
+    "jul_tavle_01",
+    null
+   ]
+  ],
+  "jul03": [
+   [
+    "»En sporhund i nissetjeneste,« sagde Noller",
+    "jul03_b",
+    "Noller står på en tændstikæske i trappeskabet med nyredt skæg og ser meget officiel ud, som en lille general. Foran ham ligger Pippi på ryggen med benene i vejret og vil kløes på maven. Pigerne sidder på gulvet og griner."
+   ],
+   [
+    "»Jo. Andre nisser.«",
+    "jul03_c",
+    "Sjovt erindringsbillede: Noller sidder fast i en lille lænestol, viklet helt ind i rødt strikkegarn og strikkepinde, så kun næsen og huen stikker ud. Han ser meget fornærmet ud. Tegneserieagtigt og fjollet."
+   ],
+   [
+    "Bedstemor Karen havde sin egen lejlighed",
+    "jul03",
+    null
+   ],
+   [
+    "Pippi var meget stolt af sin hue.",
+    "jul03_d",
+    "Pippi går stolt rundt i stuen med sin nye røde nissehue med hvid kvast og hovedet højt, som en dronning. Far bøjer sig over marsvineburet og præsenterer hende for de to marsvin, der ser fornærmede ud. Pigerne klapper. Mor sidder i lænestolen med en kop te og et lille, vidende smil."
+   ],
+   [
+    "Far fandt sin lommelygte frem.",
+    "jul03_e",
+    "Om aftenen bag et supermarked i sne: far lyser med en lommelygte ind under en gammel trækasse. Derinde sidder en lille brun hund med lange ører og store, bange øjne. Pigerne står i flyverdragter, og Pippi med nissehue står helt stille."
+   ],
+   [
+    "Bamse snusede.",
+    "jul03_f",
+    "Esther sidder stille på hug i sneen, og den lille brune hund Bamse stikker forsigtigt sin næse ind i hendes hånd. Pippi ligger roligt ved siden af og logrer. Vera lægger sit tørklæde om Bamse. Ømt og trygt i lommelygtens lys."
+   ],
+   [
+    "Ida boede i nummer syv.",
+    "jul03_g",
+    "En lille pige i nattøj (Ida) står i en oplyst hoveddør og jubler med armene i vejret, da hun ser far bære Bamse svøbt i et tørklæde. Lyset tændes i naboernes vinduer. Vera, Esther og Pippi med nissehue står i sneen og stråler."
+   ],
+   [
+    "Da de kom hjem, var der kun lige tid",
+    "jul03_h",
+    "Nollers ønsketavle med to tændte stearinlys side om side. Noller klapper Pippi på næsen, og hun har sin nissehue på. Pigerne kigger ind gennem den lille dør. Varmt, gyldent lys."
+   ],
+   [
+    "Månen skinnede på sneen.",
+    "jul04",
+    null
+   ],
+   [
+    "Under trappen brændte to lys på Nollers ønsketavle. Der var ",
+    "jul_tavle_02",
+    null
+   ]
+  ],
+  "jul04": [
+   [
+    "De tog flyverdragterne på",
+    "jul04_b",
+    "Midt om natten lister Vera og Esther ned ad den gamle trætrappe i flyverdragter over pyjamasen og gummistøvler, helt stille. Pippi følger efter. Månelys gennem vinduet og en lommelygte. Hemmeligt og spændende."
+   ],
+   [
+    "Ude i haven var der helt stille.",
+    "jul04",
+    null
+   ],
+   [
+    "»Se,« sagde Esther og lyste ned i sneen.",
+    "jul04_c",
+    "Close-up i lommelygtens lys: store fuglespor med tre lange tæer går i en ring rundt om æbletræet i sneen. Ved sporene ligger en sort fjer, der skinner grønt og blåt som olie på en vandpyt. Pigernes støvler i kanten af billedet."
+   ],
+   [
+    "Inde i trappeskabet stod den røde dør på vid gab.",
+    "jul04_d",
+    "Noller sidder på gulvet midt i sit rodede nissepostkontor. Huen sidder skævt, og skægget er viklet ind i sig selv. Vera vender hætten på sin flyverdragt på hovedet, og ud vælter en lille lavine af hvide breve. Noller ser forbløffet og lettet ud."
+   ],
+   [
+    "Næste morgen var far den første i køkkenet.",
+    "jul04_e",
+    "Far står i morgenkåbe ved køkkenvinduet med en kop kaffe og kigger forvirret ud på haven fuld af spor: små gummistøvler, hundepoter og store fuglespor. Bag ham kigger pigerne på hinanden. Morgenlys. Mor sidder ved køkkenbordet med sin kaffe og et lille, vidende smil, som om hun ved mere, end hun siger."
+   ],
+   [
+    "De stod på trappen længe.",
+    "jul04_f",
+    "Vera og Esther står nervøst på trappen foran et lille rødt hus med hvide vinduer. Vera løfter fingeren mod dørklokken. Pippi med nissehue sidder og sukker. Der ligger en stor, alvorlig dørmåtte. Ingen tekst."
+   ],
+   [
+    "Pigerne kunne ikke selv nå op.",
+    "jul04_g",
+    "Inde i Fru Hansens stue står far på en stige ved vinduet og synger med åben mund, mens han taper en stor rød papirstjerne fast. Vera holder stigen, og Esther dirigerer med armene. Fru Hansen, en lille gammel dame med hvidt hår sat op med en kam, ser på med hænderne samlet."
+   ],
+   [
+    "Og så tændte Fru Hansen for kontakten.",
+    "jul04_h",
+    "Set udefra i skumringen: den store røde julestjerne af papir lyser i vinduet i det røde hus og drysser små prikker af lys ud over sneen og vejen. Fru Hansen og pigerne kigger op på den. Rørende og smukt."
+   ],
+   [
+    "Og så så hun det.",
+    "jul04_i",
+    "Måneskin over haven. Helt inde ved æbletræets stamme, halvt begravet i sneen, ligger et gammelt brev, gult som et efterårsblad, med et rundt segl af guld, der glimter. Magisk og mystisk."
+   ],
+   [
+    "Under trappen brændte tre lys på Nollers ønsketavle. Der var",
+    "jul_tavle_03",
+    null
+   ]
+  ],
+  "jul05": [
+   [
+    "Esther hentede brevet, før nogen andre var vågnet.",
+    "jul05_b",
+    "Tidlig morgen: Esther i pyjamas og flyverdragt holder det gamle, gulnede brev med guldsegl i begge hænder. Seglet lyser svagt og varmt. Rimfrost på vinduet bag hende. Ingen læsbar tekst."
+   ],
+   [
+    "De bar brevet ind til Noller",
+    "jul05",
+    null
+   ],
+   [
+    "Noller blev rød om ørerne.",
+    "jul05_c",
+    "Noller låser hurtigt guldbrevet ned i den øverste skuffe på sit lille skrivebord med en lillebitte nøgle. Hans ører er helt røde. Vera og Esther kigger mistænksomt på ham gennem den lille dør."
+   ],
+   [
+    "Hun gjorde kun ét stop, og det var ved pølsevognen.",
+    "jul05_d",
+    "Pippi med nissehue sidder foran en pølsevogn i sneen og kigger op med sine største øjne. Pølsemanden, en stor mand med stort gråt overskæg og forklæde, griner og vinker. Vera trækker i snoren."
+   ],
+   [
+    "Men lige da de skulle tage den, kom der to drenge løbende.",
+    "jul05_e",
+    "En flot snemand i parken med en lille rød vante med en ræv på som hat. To store drenge kommer løbende, den ene med kasket og den anden med en skovl. Esther træder modigt et skridt frem foran Vera, og Pippi står ved hendes side."
+   ],
+   [
+    "Vilfred åbnede døren i strømpesokker.",
+    "jul05_f",
+    "En lille dreng på fire år (Vilfred) står i strømpesokker i en hoveddør og tager den røde vante med ræven på. Hans øjne er helt runde af lykke. Vera og Esther og de to store drenge står smilende bag ham i sneen."
+   ],
+   [
+    "Hjemme i køkkenet stod far og prøvede at bage brunkager.",
+    "jul05_g",
+    "Far bager brunkager i køkkenet, og der er mel overalt: på gulvet, på bordet og i hans hår. Nogle kager er lidt brændte. De to marsvin ser fornærmede ud i buret, og pigerne griner i døren. Mor står i døren sammen med pigerne og griner med hånden for munden."
+   ],
+   [
+    "Om aftenen ringede klokken under trappen, og det fjerde lys",
+    "jul05",
+    null
+   ],
+   [
+    "»Der var engang, for mange år siden, hvor jeg ikke var alene herinde.«",
+    "jul05_h",
+    "Noller sidder alene ved sit lille skrivebord og puster stearinlyset ud. Han kigger tankefuldt mod den låste skuffe. Lidt vemodigt og stille, men lunt. Røgen fra lyset snor sig op."
+   ],
+   [
+    "Under trappen brændte fire lys på Nollers ønsketavle. Der va",
+    "jul_tavle_04",
+    null
+   ]
+  ],
+  "jul06": [
+   [
+    "Den lørdag skulle mor til julefrokost.",
+    "jul06_b",
+    "Entréen: mor i fin kjole tager øreringe på foran spejlet. Far står ved siden af med hånden på brystet og ser meget selvsikker ud. Vera og Esther ser skeptisk på hinanden. Sjovt."
+   ],
+   [
+    "Så rakte han dem dagens ønske.",
+    "jul06_c",
+    "Vera og Esther sidder på gulvet i trappeskabet og læser bagsiden af en lang kassebon. De ser overraskede og rørte ud. Noller står ved siden af med et vidende blik. Ingen læsbar tekst."
+   ],
+   [
+    "Det var ikke så nemt.",
+    "jul06",
+    null
+   ],
+   [
+    "Så lavede de en sang.",
+    "jul06_d",
+    "Inde på pigernes værelse med døren lukket sidder Vera og Esther på gulvet og skriver en sang med blyant på papir. Den ene trommer takten. Pippi ligger på sengen og logrer. Ingen læsbar tekst."
+   ],
+   [
+    "Far stod helt stille med grydeskeen i hånden.",
+    "jul06_e",
+    "Far står helt stille i køkkenet med en grydeske i hånden og blanke øjne. Pigerne står foran ham og har lige sunget. Damp fra gryderne og julelys i vinduet."
+   ],
+   [
+    "Inde i buret blev der helt stille.",
+    "jul06_f",
+    "De to marsvin laver glade popcorn-hop højt op i luften i deres bur. Far bøjer sig forbløffet ind over buret, og pigerne jubler. Glad og sjovt."
+   ],
+   [
+    "Pigerne nikkede. Og så fik de et kram",
+    "jul06_g",
+    "Et kæmpestort familiekram i køkkenet: far krammer Vera og Esther, grydeskeen drypper sovs på gulvet, og Pippi slikker den op. Varmt og rørende."
+   ],
+   [
+    "Vera trak dynen op over hovedet",
+    "jul06_h",
+    "Aften på børneværelset: Vera og Esther ligger under dynerne og griner, så sengen ryster. Lyset er slukket, kun en natlampe lyser. Gennem døren anes far, der siger godnat til marsvinene i stuen."
+   ],
+   [
+    "Under trappen brændte fem lys på Nollers ønsketavle. Der var",
+    "jul_tavle_05",
+    null
+   ]
+  ],
+  "jul07": [
+   [
+    "Om søndagen var det frost.",
+    "jul07_b",
+    "Frostmorgen i køkkenet: isblomster på vinduerne, og far nynner glad ved kaffemaskinen i morgenkåbe. Pigerne holder vejret ved bordet. Kold, klar vintersol udenfor. Mor sidder ved bordet med pigerne og smører madpakker i morgenkåbe."
+   ],
+   [
+    "Julekortet lavede de selv.",
+    "jul07_c",
+    "Køkkenbordet er dækket af glimmer, karton og farveblyanter. Vera og Esther laver et stort julekort med en tegning af en bus med julelys på taget. Pippi har fået glimmer i pelsen og glimter over det hele. Ingen tekst."
+   ],
+   [
+    "Hun fandt en dåse frem fra det øverste skab.",
+    "jul07_d",
+    "Bedstemor Karens hyggelige køkken: hun fylder vaniljekranse i en gammel blå blikdåse. På låget er der malet en lille nisse med en grå, lappet hue. Vera og Esther stirrer på dåsen med store øjne."
+   ],
+   [
+    "Mandag morgen stod de ved busstoppestedet med mor.",
+    "jul07_e",
+    "Mørk vintermorgen ved et busstoppested under gule gadelygter. Mor holder pigerne i hånden. Vera holder et stort julekort, Esther holder den blå dåse. En oplyst bus med store lygter drejer om hjørnet i sneen. Ingen tal eller tekst."
+   ],
+   [
+    "Og bag pigerne stod en mand med en mappe",
+    "jul07_f",
+    "I bussens dør: buschaufføren Bent med kasket og julesweater smiler og siger godmorgen. Bag pigerne står en mand med mappe, en dame med barnevogn og en teenager med store høretelefoner, og alle kigger ned. Pigerne ser nervøse ud."
+   ],
+   [
+    "»GODMORGEN, BENT!«",
+    "jul07",
+    null
+   ],
+   [
+    "Og så skete det. Manden med mappen kiggede op.",
+    "jul07_g",
+    "Inde i den oplyste bus med guirlander: alle passagererne smiler og siger godmorgen. Manden med mappen ser lidt flov ud, teenageren har taget høretelefonerne af, og Bent tørrer en tåre bag rattet. Mor klemmer pigernes hænder."
+   ],
+   [
+    "Noller sagde ingenting i lang tid. Han tog sin egen hue af",
+    "jul07_h",
+    "Noller sidder på sin tændstikæske og holder sin grå, lappede hue i hænderne. Han stryger med tommelfingeren over den allerførste lap. Vera og Esther kigger stille på ham i stearinlysets skær. Vemodigt og lunt."
+   ],
+   [
+    "Under trappen brændte seks lys på Nollers ønsketavle. Der va",
+    "jul_tavle_06",
+    null
+   ]
+  ],
+  "jul08": [
+   [
+    "»I dag,« sagde Noller og stillede sig op på sin tændstikæske",
+    "jul08_b",
+    "Noller står på sin tændstikæske i sin fineste røde vest med messingknapper, der er lidt for stram over maven. Han ser meget beslutsom ud med næsen i vejret. Pigerne og Pippi lytter alvorligt."
+   ],
+   [
+    "Pippi snusede til den sorte, glinsende fjer",
+    "jul08_c",
+    "Pippi med nissehue leder an langs gamle, tilgroede togskinner i sneen. Vera og Esther følger efter, og forude ligger en lukket stationsbygning med brædder for vinduerne. Skumring og en blå vinterhimmel."
+   ],
+   [
+    "Og ud af postkassens sprække stak der et hoved.",
+    "jul08",
+    null
+   ],
+   [
+    "Inde i postkassen var der skatte overalt.",
+    "jul08_d",
+    "Kig ind gennem sprækken i den gamle røde postkasse: et glitrende skattekammer med sølvpapir, flaskekapsler, en ørering, tre nøgler, en teske, en cykelklokke og breve med guldkant, der skinner i lyset. Ingen tekst."
+   ],
+   [
+    "Pigerne tømte deres lommer.",
+    "jul08_e",
+    "Esther rækker sit glimmer-hårspænde frem, og Frøken Glimmer vender det kritisk i næbbet på kanten af postkassen. Vera holder en blank mønt og to julekugler, en sølv og en rød. Pippi kigger interesseret."
+   ],
+   [
+    "Glimmer rystede på fjerene. Så tog hun det sidste brev i næbbet",
+    "jul08_f",
+    "Frøken Glimmer lægger forsigtigt det sidste brev i Esthers åbne hånd med næbbet. Hun ser rørt og lidt genert ud, og hendes fjer skinner grønt og blåt. Vera smiler. Ømt øjeblik i skumringen."
+   ],
+   [
+    "Så den eftermiddag lavede pigerne fuglekugler med bedstemor Karen.",
+    "jul08_g",
+    "Fuglekugler hænger i æbletræet i haven. Bedstemor Karen og pigerne står i sneen, og Frøken Glimmer sidder på en gren og spiser med næbbet fuldt af frø. Små mejser flyver omkring. Hyggeligt."
+   ],
+   [
+    "Men lige inden pigerne skulle i seng, bankede det på vinduet.",
+    "jul08_h",
+    "Om aftenen: Frøken Glimmer sidder udenfor på vindueskarmen og banker med næbbet på ruden. Inde i det varme værelse ser Vera og Esther i nattøj overraskede ud. Sneen falder, og månen skinner."
+   ],
+   [
+    "Under trappen brændte syv lys på Nollers ønsketavle. Der var",
+    "jul_tavle_07",
+    null
+   ]
+  ],
+  "jul09": [
+   [
+    "Guldbrevet lå stadig i Nollers øverste skuffe",
+    "jul09_b",
+    "Sjovt: foran Nollers skuffe står en hel barrikade af en lillebitte stol, en spand, en stak bøger og øverst en tekande. Noller sidder på toppen og holder vagt med armene over kors. Pigerne griner."
+   ],
+   [
+    "Pigerne havde hentet Rosa hos Sara.",
+    "jul09_c",
+    "En lille pige (Sara) rækker sin gamle kludedukke Rosa til Vera og Esther i en hoveddør. Rosa har garnhår og kjole og mangler den ene arm. Sara ser håbefuld ud."
+   ],
+   [
+    "Bedstemor Karen sad i gyngestolen og strikkede",
+    "jul09",
+    null
+   ],
+   [
+    "Inde i skuffen lå en hue.",
+    "jul09_d",
+    "Close-up: i den nederste skuffe i et gammelt syskrin af mørkt træ ligger en lillebitte, falmet rød strikket hue med hvid kvast og et lille broderet N. Vera og Esthers ansigter ses tæt på og forundrede i lampens lys. Bogstavet N må gerne ses."
+   ],
+   [
+    "»Den har jeg strikket,« sagde bedstemor Karen bag dem.",
+    "jul09_e",
+    "Bedstemor Karen står i døren med en kaffekande og ser lidt sørgmodig, men kærlig ud. Vera og Esther sidder ved syskrinet og er lige blevet opdaget. En kakkelovn knitrer."
+   ],
+   [
+    "Sara stod i vinduet, da de kom med Rosa.",
+    "jul09_f",
+    "Sara løber ud i strømpesokker i sneen og trykker dukken Rosa ind til sig. Rosa har fået en ny arm og vinker. Vera og Esther vinker tilbage fra fortovet. Glad og varmt."
+   ],
+   [
+    "Hjemme sad far og skrællede kartofler.",
+    "jul09_g",
+    "Far sidder i køkkenet og skræller kartofler og synger for marsvinene. Han ser meget stolt ud. De to marsvin kigger skeptisk på ham fra buret, og pigerne krydser fingre. Mor dækker bord i baggrunden og smiler for sig selv."
+   ],
+   [
+    "»Noller,« sagde Vera. »Har du nogensinde fået en ny hue?«",
+    "jul07_h",
+    null
+   ],
+   [
+    "Under trappen brændte otte lys på Nollers ønsketavle. Der va",
+    "jul_tavle_08",
+    null
+   ]
+  ],
+  "jul10": [
+   [
+    "Så den eftermiddag holdt Noller skole.",
+    "jul10",
+    null
+   ],
+   [
+    "Han skrev dem op på en lille tavle med kridt.",
+    "jul10_b",
+    "Noller står ved en lillebitte skoletavle og peger med en pind, som en streng lærer. På tavlen er der kun små, krøllede streger, ingen læsbar tekst. Vera peger på Esther og griner, og Esther griner også."
+   ],
+   [
+    "Nu kunne pigerne næsten læse brevet.",
+    "jul10_c",
+    "Vera og Esther bøjer sig over et lillebitte brev skrevet på bagepapir med en stor lup. Vera nyser, og brevet er ved at blæse væk. Noller griber efter det. Sjovt."
+   ],
+   [
+    "»Kære julemand,« læste Esther langsomt. »Jeg er bagernissen Smuldermand.",
+    "jul10_d",
+    "Bagernissen Smuldermand: en gammel, rund nisse med melstøv i skægget og en lille bagerhue sidder alene på et støvet loft over et bageri med en tom grødskål. Gennem en sprække i gulvet ses bageriets varme lys. Lidt trist, men sødt."
+   ],
+   [
+    "Så de skrev. På rigtigt dansk denne gang",
+    "jul10_e",
+    "Vera og Esther sidder ved køkkenbordet og skriver et brev til bageren og tegner en nisse nederst. Noller står på bordet og peger kritisk på næsen på tegningen. Ingen læsbar tekst."
+   ],
+   [
+    "Næste morgen gik de forbi bageriet med mor.",
+    "jul10_f",
+    "I et hyggeligt bageri med kanelsnegle og julekager: en stor bager med stort skæg og mange tatoveringer læser et brev bag disken. En lille sky af mel daler ned fra en sprække i loftet. Mor og pigerne smiler, og Pippi får en tørret kringle."
+   ],
+   [
+    "Om aftenen ringede klokken under trappen, og det niende lys",
+    "jul10_g",
+    "Smuldermand sidder glad på loftet over bageriet med en stor skål risengrød med en klat smør i midten og vinker. Månelys gennem et lille tagvindue. Hyggeligt og lunt."
+   ],
+   [
+    "Noller åbnede det med rystende fingre.",
+    "jul10_h",
+    "Noller står chokeret i sit kontor og taber et officielt brev med et stort rødt stempel. Hans hue er gledet ned i panden, og pigerne ser bekymrede ud. Spændende, ikke uhyggeligt. Ingen læsbar tekst."
+   ],
+   [
+    "Under trappen brændte ni lys på Nollers ønsketavle. Der var ",
+    "jul_tavle_09",
+    null
+   ]
+  ],
+  "jul11": [
+   [
+    "Noller havde ikke sovet hele natten.",
+    "jul11_b",
+    "Noller flytter nervøst bunker af breve rundt på sit skrivebord og kigger mistænksomt over skulderen efter spioner. Pippi ligger og gaber, og pigerne kigger på hinanden. Sjovt."
+   ],
+   [
+    "Dagens ønske var det mærkeligste ønske indtil nu.",
+    "jul11_c",
+    "Noller holder et julekort med et grantræ op mod øret, som om han lytter til det. Kortet er fyldt med små kattepoteaftryk i stedet for skrift. Pigerne kigger nysgerrigt."
+   ],
+   [
+    "Sporet gik ikke langt.",
+    "jul11_d",
+    "En meget stor, rund orange kat med hvide poter og lange knurhår (Sofus) sidder i et vindue og kigger ud på sneen. Tre meter fra vinduet sidder Pippi med nissehue og nægter at gå tættere på. Vera og Esther står imellem dem."
+   ],
+   [
+    "Han lagde poten mod ruden.",
+    "jul11_e",
+    "Close-up gennem vinduesruden: katten Sofus lægger sin hvide pote mod glasset, og på den anden side lægger Vera sin hånd. Hans store gule øjne er bløde og triste. Rørende."
+   ],
+   [
+    "Esther ringede på, og en dame med et stort, krøllet hår åbnede.",
+    "jul11_f",
+    "En dame med stort, krøllet hår (Mette) står i døren og lytter til Esther. Bag hende i vinduet sidder Sofus og laver sine allermest triste øjne. Lidt komisk."
+   ],
+   [
+    "Mette satte kurven ned og løftede låget.",
+    "jul11",
+    null
+   ],
+   [
+    "Pippi blev den store helt på Solgården.",
+    "jul11_g",
+    "På plejehjemmet går Pippi med nissehue fra stol til stol og bliver klappet af glade gamle mennesker. En gammel mand giver hende en småkage. Juletræ og papirnisser i baggrunden."
+   ],
+   [
+    "Men Noller sad ikke ved sit skrivebord.",
+    "jul11_h",
+    "Noller står midt på gulvet i sit kontor og stirrer på en lille seddel på sin stol, skrevet med blå blæk. Udenfor ved kældervinduet ses bittesmå, smalle fodspor efter spidse støvler i sneen. Mystisk. Ingen læsbar tekst."
+   ],
+   [
+    "Under trappen brændte ti lys på Nollers ønsketavle. Der var ",
+    "jul_tavle_10",
+    null
+   ]
+  ],
+  "jul12": [
+   [
+    "Så det gjorde de. Pigerne hjalp Noller med at sortere",
+    "jul12_b",
+    "Stor oprydning i nissepostkontoret: Vera fejer gulvet med en tandbørste, Esther sorterer breve i små bunker, og Noller lapper sin postsæk. Støv danser i lyset."
+   ],
+   [
+    "Noller blev hvid som sne i ansigtet.",
+    "jul12_c",
+    "Noller er blevet hvid i ansigtet og holder sig til hjertet, mens han stirrer på den store støvsuger ved siden af den lille røde dør. Den ser kæmpestor ud ved siden af ham. Sjovt."
+   ],
+   [
+    "Han kom gående ned ad trappen med et stort smil",
+    "jul12_d",
+    "Far kommer ned ad trappen med forklæde og et stort smil og trækker støvsugeren ud. Bag ham smækker den lille røde dør, og Vera stiller sig hurtigt foran den med kassen med julepynt. Esther ser på far med et stort, uskyldigt smil."
+   ],
+   [
+    "Så far sang.",
+    "jul12_e",
+    "Far står midt i stuen og synger med armene ude og øjnene lukket, lykkelig. Vera og Esther sidder i sofaen og klapper meget begejstret. Støvsugeren står glemt i hjørnet. Sjovt og varmt. Mor sidder i sofaen mellem pigerne og griner, så hun må tørre øjnene."
+   ],
+   [
+    "Pigerne gik ud til hende. Inde i skuret",
+    "jul12",
+    null
+   ],
+   [
+    "»På Hovedpostkontoret sover vi i skuffer,«",
+    "jul12_f",
+    "Vera og Esther bærer forsigtigt den lille observatør Pertentlig ind i huset, pakket ind i en vante, så kun hans blå hue og kikkert stikker op. Han klaprer tænder. Snevejr udenfor."
+   ],
+   [
+    "Pigerne havde et dukkehus.",
+    "jul12_g",
+    "Pertentlig sidder i et dukkehus i en lillebitte seng med blomstret dyne og drikker kakao af et fingerbøl. Han skriver på sin lange skriveblok og ser stiv ud, men lidt glad. Pigerne kigger ind ad dukkehusets vindue."
+   ],
+   [
+    "Og så faldt han i søvn. Han snorkede.",
+    "jul12_h",
+    "Nat: Pertentlig sover i dukkehuset og snorker. I sengene ved siden af ligger Vera og Esther vågne i mørket og kigger på hinanden, mens de tænker på guldbrevet. Månelys gennem gardinet."
+   ],
+   [
+    "Under trappen brændte elleve lys på Nollers ønsketavle. Der ",
+    "jul_tavle_11",
+    null
+   ]
+  ],
+  "jul13": [
+   [
+    "Det var Vera, der opdagede det.",
+    "jul13_b",
+    "Morgenlys på den gamle trætrappe: på det tredje trin ligger en halv, kold, ristet pølse. Vera står på trappen i pyjamas og kigger forundret på den. Pippis kurv i baggrunden er tom."
+   ],
+   [
+    "Vera satte sig på trappen ved siden af pølsen.",
+    "jul13_c",
+    "Vera og Esther sidder ved siden af hinanden på trappen ved pølsen. Vera er ked af det, og Esther tænker hårdt. Pippis snor hænger på en knage i entréen. Stille og spændende."
+   ],
+   [
+    "Noller sad i Esthers hætte",
+    "jul13_d",
+    "Om aftenen går Vera og Esther i sneen under gadelygterne. Noller kigger op af Esthers hætte med huen trukket ned over ørerne, og den lille observatør Pertentlig kigger op af Veras hætte med sin kikkert. Eventyrligt."
+   ],
+   [
+    "Pølsevognen stod på sin plads",
+    "jul13",
+    null
+   ],
+   [
+    "En halv time senere var der fyldt på torvet.",
+    "jul13_e",
+    "Torvet er fyldt med glade mennesker under julelys: Fru Hansen med termokande, gamle Holger og drengen Malte, lille Vilfred med rævevanten, buschauffør Bent med kasket, bedstemor Karen og familien. Alle går hen til pølsemanden Kurt på bænken og siger god jul."
+   ],
+   [
+    "Kurt sad på bænken med en kop gløgg",
+    "jul13_f",
+    "Pølsemanden Kurt sidder på bænken med en kop gløgg og en vaniljekrans, og hans store grå overskæg er vådt af glædestårer. Holger sidder ved siden af ham og inviterer ham til juleaften. Pippi har hovedet på Kurts knæ."
+   ],
+   [
+    "Hjemme ringede klokken under trappen. Det tolvte lys",
+    "jul13_g",
+    "Far sidder på gulvet og krammer Pippi og giver hende en hel pølse. Pippi logrer, så hele bagenden går med. Pigerne griner, og marsvinene kigger på fra buret. Mor knæler ved siden af og stryger Pippi over hovedet, lettet og glad."
+   ],
+   [
+    "Men da Noller kom ind på sit kontor, stod han stille i døren.",
+    "jul13_h",
+    "Close-up af Nollers skuffe: låsen er ridset af dybe, skrå næbmærker. På gulvet ligger en sort og hvid skadefjer, der skinner. Noller står chokeret i døren. Spændende."
+   ],
+   [
+    "Under trappen brændte tolv lys på Nollers ønsketavle. Der va",
+    "jul_tavle_12",
+    null
+   ]
+  ],
+  "jul14": [
+   [
+    "Noller havde flyttet guldbrevet.",
+    "jul14_b",
+    "Noller sidder stille ved sit skrivebord med en halvt spist skål risengrød. Han klapper sig på maven, hvor han har gemt noget under vesten. Han ser tankefuld ud, og pigerne kigger bekymret på ham."
+   ],
+   [
+    "Esther lagde sedlen ved siden af den skrift",
+    "jul14_c",
+    "Esther lægger en lille lyseblå seddel ved siden af det gamle guldbrev på bordet og sammenligner skriften med fingeren. Noller står ved siden af og holder sin grå, lappede hue i hænderne. Ingen læsbar tekst."
+   ],
+   [
+    "Bedstemor Karen var ved at bage brunkager",
+    "jul14_d",
+    "Bedstemor Karens varme køkken fuldt af brunkager, dej og krydderier. Hun står med kagerullen i luften og mel på brillerne og kigger overrasket på pigerne, der lige har spurgt om noget. Hyggeligt."
+   ],
+   [
+    "Hun åbnede den nederste skuffe.",
+    "jul14",
+    null
+   ],
+   [
+    "Pigerne kiggede på den lille grå hue på billedet.",
+    "jul14_e",
+    "Bedstemor Karen lægger blidt fingeren på et gammelt sort-hvidt fotografi på køkkenbordet. Hun har tårer i øjnene, men smiler. Vera og Esther sidder helt tæt på hende. Brunkager i baggrunden."
+   ],
+   [
+    "»Han lærte mig det,« sagde hun.",
+    "jul14_f",
+    "Bedstemor Karen tager brillerne af og pudser dem, mens hun fortæller. Hun ser både glad og lidt bekymret ud. Vera og Esther nikker stille. Varmt køkkenlys."
+   ],
+   [
+    "Men pigerne gik ikke ind i stuen.",
+    "jul14_g",
+    "Noller sidder helt alene på det tredje trin af den gamle trætrappe med sin grå, lappede hue i hænderne, præcis som på det gamle fotografi. Vera og Esther står stille for foden af trappen. Rørende og stille."
+   ],
+   [
+    "Så rejste han sig og gik ind gennem den lille røde dør.",
+    "jul14_h",
+    "Den lille røde dør står på klem, og et varmt, gyldent skær vælter ud. Indenfor er det trettende lys netop blusset op på ønsketavlen. Pigerne står i trappeskabet og smiler."
+   ],
+   [
+    "Under trappen brændte tretten lys på Nollers ønsketavle. Der",
+    "jul_tavle_13",
+    null
+   ]
+  ]
+ },
+ "sange": {
+  "jul02_sang": [
+   [
+    "jul02_sang",
+    null
+   ],
+   [
+    "jul02_sang_b",
+    "Drengen Malte (ca. 8 år) sidder i et vindue i en lejlighed i en anden by og kigger ud på sneen med en telefon i hånden. Han smiler stort. Varmt lys indenfor, blå vinteraften udenfor. Stemningsfuldt."
+   ],
+   [
+    "jul02_sang_c",
+    "Holgers gamle køkken i det gule hus juleaften: et stort, dækket bord med mange tallerkener og levende lys, og sneen falder stille uden for vinduet. Holger tænder det sidste lys. Tryg og rørende stemning."
+   ]
+  ],
+  "jul03_sang": [
+   [
+    "jul03_sang",
+    null
+   ],
+   [
+    "jul03_sang_b",
+    "Sjovt: Pippi med rød nissehue går heltemodigt forbi en pølsevogn med næsen i vejret, men hendes øjne kigger sidelæns og længselsfuldt på pølserne. Tegneserieagtig og munter."
+   ],
+   [
+    "jul03_sang_c",
+    "Pippi med nissehue følger et magisk spor af små, gyldne lysende ønskestjerner i sneen ned ad en villavej med julelys i vinduerne. Vera og Esther løber efter i flyverdragter. Eventyrligt."
+   ]
+  ],
+  "jul06_sang": [
+   [
+    "jul06_sang",
+    "Far i juletrøje med en grydeske i hånden står foran marsvinenes bur og synger falsk med åben mund, mens Vera og Esther synger med. De to marsvin laver glade popcorn-hop højt op i luften. Pippi logrer, og der er julelys i køkkenet. Sjov og varm stemning."
+   ],
+   [
+    "jul06_sang_b",
+    "Close-up af de to marsvin i buret: Knud (det mørke, sort med lidt brunt og en lille hvid plet i panden) gnasker på en gulerod, og Martin (det trefarvede, sort, rødbrun og hvid med helt hvid næse) gnasker på et stykke agurk. Begge har munden åben, som om de synger med på et stort »Uiiik!«. Sjovt og sødt."
+   ],
+   [
+    "jul06_sang_c",
+    "Hele familien danser polonaise gennem køkkenet: far forrest med grydeskeen som dirigentstok, Vera og Esther bagefter og Pippi til sidst. I baggrunden hopper marsvinene i buret. Fjollet og glad."
+   ]
+  ],
+  "jul08_sang": [
+   [
+    "jul08_sang",
+    "Frøken Glimmer optræder som en stor diva på kanten af sin røde postkasse med vingerne slået ud og perlekæden glimtende. Julekugler, sølvpapir og glimmer svæver omkring hende som på en scene med spotlys af måneskin. Pigerne og Pippi ser forbløffede på. Fjollet og glamourøs stemning."
+   ],
+   [
+    "jul08_sang_b",
+    "Frøken Glimmer poserer foran et lille spejl midt i sine skatte: nøgler, flaskekapsler, sølvpapir, en teske, en cykelklokke og breve med guldkant. Hun beundrer sig selv som en filmstjerne. Sjovt og glitrende."
+   ],
+   [
+    "jul08_sang_c",
+    "Frøken Glimmer flyver over de snedækkede hustage i måneskin og trækker en lang hale af glimmer og guirlande efter sig, som en stjerne i et show. Langt nede kigger Vera, Esther og Pippi op. Magisk og fjollet."
+   ]
+  ],
+  "jul14_sang": [
+   [
+    "jul14_sang",
+    "Drømmeagtigt, varmt erindringsbillede: en lille pige med fletninger i 1960'er-tøj (Karen som barn) sidder på det tredje trin af den gamle trætrappe og synger for en ung Noller med kortere skæg, der sidder ved siden af hende med sin grå hue. Sneen falder uden for vinduet, og et stearinlys lyser. Nostalgisk og rørende."
+   ],
+   [
+    "jul14_sang_b",
+    "Jul 1966 i falmede, varme farver: den lille Karen med fletninger sætter en skål risengrød med en stor klat smør i midten ind i skabet under trappen, og den unge Noller kigger glad frem bag den lille røde dør. Gammeldags julepynt."
+   ],
+   [
+    "jul14_sang_c",
+    "I dag: bedstemor Karen sidder med lukkede øjne ved køkkenbordet og synger, og Vera og Esther lytter tæt ved hende. Ved siden af hende anes som et gyldent, gennemsigtigt minde den lille pige Karen og den unge Noller. Drømmeagtigt og rørende."
+   ]
+  ]
+ },
+ "_om_lyde": "Lydeffekter: [starten af det tekstafsnit, som effekten skal komme LIGE FØR, effektnavn i musik/effekter]. Effekten lægges i pausen, aldrig oven i stemmen.",
+ "lyde": {
+  "jul01": [
+   [
+    "Og denne jul, netop denne jul",
+    "pen"
+   ],
+   [
+    "»Hvad er der, Pippi?« hviskede Vera.",
+    "hund"
+   ],
+   [
+    "Ding.",
+    "klokke"
+   ],
+   [
+    "Vera holdt det helt tæt op til lampen",
+    "papir"
+   ],
+   [
+    "Først kom der en næse.",
+    "doer"
+   ]
+  ],
+  "jul02": [
+   [
+    "Ude på vejen trak hun af sted",
+    "hund"
+   ],
+   [
+    "Noller stod foran tavlen med hænderne foldet.",
+    "oenske"
+   ],
+   [
+    "Så baskede den med vingerne og var væk.",
+    "skade"
+   ]
+  ],
+  "jul03": [
+   [
+    "Pippi snusede til den lyserøde konvolut",
+    "hund"
+   ],
+   [
+    "Noller klappede Pippi på næsen.",
+    "oenske"
+   ],
+   [
+    "Månen skinnede på sneen.",
+    "skade"
+   ]
+  ],
+  "jul04": [
+   [
+    "Ude i haven var der helt stille.",
+    "sne"
+   ],
+   [
+    "Så talte han brevene.",
+    "papir"
+   ],
+   [
+    "Men Noller jublede ikke.",
+    "oenske"
+   ],
+   [
+    "Under trappen brændte tre lys på Nollers ønsketavle.",
+    "glimmer"
+   ]
+  ],
+  "jul05": [
+   [
+    "På forsiden stod der med skrå",
+    "glimmer"
+   ],
+   [
+    "Om aftenen ringede klokken under trappen, og det fjerde lys",
+    "oenske"
+   ]
+  ],
+  "jul06": [
+   [
+    "Esther vendte den om og læste højt:",
+    "papir"
+   ],
+   [
+    "»Et lille, rigtigt ønske,« sagde Noller",
+    "oenske"
+   ]
+  ],
+  "jul07": [
+   [
+    "»Godmorgen,« sagde han som altid.",
+    "bus"
+   ],
+   [
+    "Den anden var, at Vera fortalte Noller om dåsen.",
+    "oenske"
+   ]
+  ],
+  "jul08": [
+   [
+    "»Ja?« sagde Frøken Glimmer.",
+    "skade"
+   ],
+   [
+    "Om aftenen ringede klokken, og det syvende lys",
+    "oenske"
+   ]
+  ],
+  "jul09": [
+   [
+    "N.",
+    "glimmer"
+   ],
+   [
+    "Pigerne fortalte ikke Noller om huen.",
+    "oenske"
+   ]
+  ],
+  "jul10": [
+   [
+    "Pigerne prøvede. Veras bogstaver væltede.",
+    "pen"
+   ],
+   [
+    "Om aftenen ringede klokken under trappen, og det niende lys",
+    "oenske"
+   ]
+  ],
+  "jul11": [
+   [
+    "Edith sang for ham.",
+    "kat"
+   ],
+   [
+    "Men Noller sad ikke ved sit skrivebord.",
+    "oenske"
+   ]
+  ],
+  "jul12": [
+   [
+    "Observation nummer to.",
+    "papir"
+   ],
+   [
+    "Den nat ringede klokken under trappen, og det ellevte lys",
+    "oenske"
+   ]
+  ],
+  "jul13": [
+   [
+    "Hun kom ned ad trappen om morgenen",
+    "trin"
+   ],
+   [
+    "Hjemme ringede klokken under trappen. Det tolvte lys",
+    "oenske"
+   ]
+  ],
+  "jul14": [
+   [
+    "Han nøs ikke. Ikke én eneste gang.",
+    "oenske"
+   ]
+  ]
+ }
+}
