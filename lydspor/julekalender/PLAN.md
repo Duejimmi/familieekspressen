@@ -1,6 +1,6 @@
 # Nollers hemmelige julepost – plan og status
 
-Opdateret: 15. december 2026, formiddag. Låge 1–16 er indtalt med fuld stemme og online (16 åbner i morgen), med 37 lydeffekter. Manus til 17–24 er skrevet.
+Opdateret: 15. december 2026, eftermiddag. Låge 1–16 er indtalt med fuld stemme og online (16 åbner i morgen), med 37 lydeffekter. Låge 17–22 er også indtalt og tjekket; de lægges online, før lågerne åbner. 23–24 indtales, når valgene virker i appen.
 
 Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter på svar fra dig
 
@@ -10,7 +10,7 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 |---|---|
 | Samme app og samme link (lydspor-godnat.netlify.app), virker fra hjemmeskærmen på iPhone og iPad | ✅ |
 | Forside som Netflix med julekalenderen øverst, banner og rækker efter kategori | ✅ |
-| Hvert afsnit starter med velkomst, låge-nummer, titel og et kort "Sidst …" | ✅ 1–24 (1–16 indtalt, 17–24 skrevet) |
+| Hvert afsnit starter med velkomst, låge-nummer, titel og et kort "Sidst …" | ✅ 1–24 (1–22 indtalt, 23–24 skrevet) |
 | Rigtig temamusik (kor, orkester, hygge) i intro og outro, aldrig under oplæsning | ✅ |
 | Kort intro-jingle ("ding, ding, ding") fra andet afsnit samme aften | ✅ |
 | Sangindslag på 30–40 sek. med kor og stemningsbilleder | ✅ 5 sange · 🟡 4 nye skrevet (16 »Ingen er alene«, 20 »Sneen i 1966«, 22 »Treogtyve lys«, 24 »Fireogtyve lys«), laves med Lyria |
@@ -21,7 +21,7 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 | Lys på ønsketavlen tæller op til 24 | ✅ 1–14 i teksten og som billede af tavlen (alle 24 tavlebilleder modtaget og talt efter) · ✅ 15–24 i teksten (15: to lys, 21: to lys, 22: 23 lys og ét mangler, 24: alle 24) |
 | Billeder laves af ChatGPT, ikke af Claude | ✅ |
 | Mor med i flere billeder | ✅ 8 rettede billeder modtaget og lagt ind (ikke låge 6, hvor hun er til julefrokost) |
-| Stemme: Gemini 3.8 Flash TTS (fuld model) | ✅ 1–16 fuld model (15/12: alle lite-bidder i 9–14 indtalt igen, prologen og rettelserne i 1, 6, 7 og 8, og 15–16). Ingen lite-bidder tilbage |
+| Stemme: Gemini 3.8 Flash TTS (fuld model) | ✅ 1–22 fuld model (15/12: alle lite-bidder i 9–14 indtalt igen, prologen og rettelserne i 1, 6, 7 og 8, og 15–22). Ingen lite-bidder tilbage |
 | Musik: Lyria 3 Pro (samme som hidtil) | ✅ |
 | Flere billeder, der skifter undervejs i historien (tryk for stort billede) | ✅ 1–16 · pakke 2 (114 billeder) og pakke 3 (102 billeder) modtaget; 15–16 online |
 | Klassisk eventyr-indledning i låge 1 ("Der var engang …") | ✅ indtalt med fuld model 15/12 og online |
@@ -32,7 +32,7 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 | Autoplay (slået til som standard; knap i afspilleren ved siden af +10, i Indstillinger og på seriesiden) | ✅ Er det slået fra, huskes det. Julekalender: næste åbne låge. Godnathistorier: en uhørt godnathistorie, ellers en tilfældig (i »Bare lyt«). Nedtælling 8 sek. med Stop. Højst 3 i træk, så godnat. Søvntimeren stopper stadig |
 | Fuld skærm i julekalenderen | ✅ Billederne fylder skærmen, teksten kan foldes til en rund knap øverst til højre, knapperne gemmer sig efter 4 sek. og kommer frem ved tryk, skærmen holdes tændt. Titel og billede på låseskærmen |
 | Pop-up ved play på historier med flere slutninger: »Vælg selv« eller »Bare lyt« | ✅ Forsidens »Bare lyt«-knap starter stadig direkte. Julekalenderen spørger ikke (indtil 23–24 med valg) |
-| Afsnit 15–22 | ✅ manus skrevet (ca. 6,5–9 min hver) · ✅ 15–16 indtalt og online · ⏳ 17–22 indtales dagen før hver låge |
+| Afsnit 15–22 | ✅ manus skrevet (ca. 6,5–9 min hver) · ✅ 15–16 indtalt og online · ✅ 17–22 indtalt og tjekket 15/12, lægges online før hver låge åbner |
 | Afsnit 23 mini-special (2 valg: far med stige og hårtørrer, eller byens fugle) | ✅ manus (ca. 11–12 min pr. vej) · ⏳ indtaling + valg i appen |
 | Afsnit 24 julespecial (4 valg: grød eller dyr til Gnavpot, og guldbrevet båret ned eller som luftpost med Glimmer) | ✅ manus (ca. 16 min pr. vej) · ⏳ indtaling + valg i appen |
 | Finalen: Karen åbner guldbrevet, Noller får den røde hue, far siger "Knud og Martin", popcorn-hop, Gnavpot bliver blød | ✅ skrevet i afsnit 24 (Karen ser Noller i lyset fra de 24 lys) |
@@ -58,12 +58,12 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 | 14 | Det gamle fotografi | ✅ | ✅ fuld (15/12) | ✅ ny | ✅ | ✅ 7 + ønsketavle |
 | 15 | Lavine af breve | ✅ | ✅ fuld | – | ✅ | ✅ 8 + ønsketavle |
 | 16 | Noller er forkølet | ✅ | ✅ fuld | ✅ ny | ✅ | ✅ 8 + ønsketavle |
-| 17 | Far finder et nissespor | ✅ | ⏳ | – | ✅ | ⏳ |
-| 18 | Glimmer stjæler guldbrevet | ✅ | ⏳ | – | ✅ | ⏳ |
-| 19 | Karens hemmelighed | ✅ | ⏳ | – | ✅ | ⏳ |
-| 20 | Dengang i 1966 | ✅ | ⏳ | ⏳ ny sang | ✅ | ⏳ |
-| 21 | Mod skadens rede | ✅ | ⏳ | – | ✅ | ⏳ |
-| 22 | Den sidste nat før inspektionen | ✅ | ⏳ | ⏳ ny sang | ✅ | ⏳ |
+| 17 | Far finder et nissespor | ✅ | ✅ fuld | – | ✅ | ✅ 8 + ønsketavle |
+| 18 | Glimmer stjæler guldbrevet | ✅ | ✅ fuld | – | ✅ | ✅ 8 + ønsketavle |
+| 19 | Karens hemmelighed | ✅ | ✅ fuld | – | ✅ | ✅ 8 + ønsketavle |
+| 20 | Dengang i 1966 | ✅ | ✅ fuld | ⏳ ny sang | ✅ | ✅ 8 + ønsketavle |
+| 21 | Mod skadens rede | ✅ | ✅ fuld | – | ✅ | ✅ 8 + ønsketavle |
+| 22 | Den sidste nat før inspektionen | ✅ | ✅ fuld | ⏳ ny sang | ✅ | ✅ 8 + ønsketavle |
 | 23 | Redningen fra taget (2 valg) | ✅ | ⏳ | – | ✅ | ⏳ + valgbilleder |
 | 24 | Inspektionen (4 valg) | ✅ | ⏳ | ⏳ finale | ✅ | ⏳ + valgbilleder |
 
@@ -95,7 +95,8 @@ Tegn: ✅ færdig · 🟡 i gang eller midlertidig · ⏳ mangler · ❓ venter 
 ## Det, der mangler for 15–24
 
 - ✅ **15 og 16 indtalt** (15/12) med fuld stemme. Titlen i låge 16 blev sprunget over i første forsøg; den bid er indtalt igen og tjekket.
-- **Indtaling af 17–24** med fuld stemme, en låge ad gangen, dagen før den åbner.
+- ✅ **17–22 indtalt** (15/12) med fuld stemme, 26 oplæsninger. Gemini har lyttet alle bidder igennem mod manus (10/10). To bidder i låge 21 blev taget om, fordi en replik var sprunget over (»MIT!« og Glimmers ønske i sneen); rettet og bekræftet af Gemini og Whisper. Tempo 2,0–2,9 ord/sek. »1966« læses på dansk. Låge 18: »i reden af uldtråd« rettet i manus.
+- **Indtaling af 23–24**, når valgene virker i appen (manus med `=== node ===` kan ikke læses af `gen_jul.py` endnu).
 - **11 nye lydeffekter** til 15–24 (frie optagelser, CC0, ellers ElevenLabs): vinger, nys, is der knækker, stige, slædeklokker, segl der klikker op, papirlavine, kirkeklokker, kælk på sne, hårtørrer og en flok fugle. De eksisterende (papir, ønskeklokke, trin, hund, skade, pen, dør, sne) genbruges.
 - **4 nye sange** laves med Lyria (`build/gen_jul_sange.py`, tekster i `sange.json`). ✅ `jul16_sang` lavet 14/12 (bud c af 3: solo, der vokser til kor; hele teksten synges én gang; start 28,5 s, så sangen varer ca. 34 s).
 - ✅ **Effekter til 15–16** (14/12): `nys` (CC0) og `kaelk` (ElevenLabs) ligger i `musik/effekter/`. `lavine` mangler: ingen fri optagelse lød som en papirlavine (bedste 6/10), og ElevenLabs fejlede 3 gange. Låge 15 er online uden den (døren høres stadig); prøves igen.
