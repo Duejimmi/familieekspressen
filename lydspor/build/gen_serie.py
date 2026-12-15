@@ -19,6 +19,8 @@ STYLE = ("Du er en dansk skuespiller, der læser et afsnit af en eventyrlig lydb
  "Afsnittet begynder med en glad velkomst og en kort opsummering ('Sidst …'); læs den i et lidt hurtigere, fortroligt tempo, og hold så en tydelig pause, før historien begynder. "
  "Er teksten et kort spørgsmål til barnet med to muligheder, så læs det nysgerrigt og indbydende med en tydelig pause før hver mulighed. "
  "Navne: Alma udtales AL-ma, Pjuske udtales PJUS-ke, Ebbe udtales EB-be, Dunne udtales DUN-ne, Gustav udtales GU-stav, Inger udtales ING-er.")
+if (SRC.parent / 'stil.txt').exists():  # hver serie har sin egen stemme-instruks (miniserier/<navn>/stil.txt)
+    STYLE = (SRC.parent / 'stil.txt').read_text(encoding='utf-8').strip()
 STYLE += (' ' + os.environ['EKSTRA_STIL']) if os.environ.get('EKSTRA_STIL') else ''  # ekstra instrukser, fx til Lite-modellen
 env = dict(os.environ, GEMINI_API_KEY='dummy')
 
@@ -102,7 +104,7 @@ def voice(text, d, ep):
     return plan
 
 
-for f in sorted(SRC.glob(os.environ.get('SERIE_GLOB', 'alma*.txt'))):
+for f in sorted(SRC.glob(os.environ.get('SERIE_GLOB', '*.txt'))):
     ep = f.stem
     if only and ep not in only: continue
     d = OUT/ep; d.mkdir(exist_ok=True)
@@ -137,7 +139,7 @@ def run_batch(jobs, size=8):
     groups = [jobs[i:i + size] for i in range(0, len(jobs), size)]
     names = []
     for g in groups:
-        reqs = [{'request': {'contents': [{'parts': [{'text': "### DIRECTOR'S NOTES\n" + STYLE + "\n\n### TRANSCRIPT\n" + t}]}],
+        reqs = [{'request': {'contents': [{'parts': [{'text': "### DIRECTOR'S NOTES (læses aldrig op)\n" + STYLE + "\nLæs KUN teksten under TRANSCRIPT højt, ord for ord. Sig aldrig noget fra disse noter.\n\n### TRANSCRIPT\n" + t}]}],
                              'generationConfig': gc}, 'metadata': {'key': str(k)}} for k, (t, w) in enumerate(g)]
         r = requests.post(f'{api}/models/{MODEL}:batchGenerateContent', headers=hdr, timeout=120,
                           json={'batch': {'display_name': 'lydspor-serie', 'input_config': {'requests': {'requests': reqs}}}})

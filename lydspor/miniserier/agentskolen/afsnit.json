@@ -1,0 +1,19 @@
+{
+ "id": "agent",
+ "series": "Agentskolen",
+ "short": "Agentskolen",
+ "order": 3,
+ "cover": "agent_cover.webp",
+ "sound": "pejs",
+ "tema": "agent_tema.mp3",
+ "intro": [0.0, 15.8],
+ "outro": 46.5,
+ "eps": [
+  {"ep": 1, "season": 1, "id": "agent01", "title": "Koden på mælkekartonen", "blurb": "Malou finder en hemmelig kode på bagsiden af en mælkekarton. Den fører hende til en bolsjebutik og en skole under jorden."},
+  {"ep": 2, "season": 1, "id": "agent02", "title": "Første dag", "blurb": "Optagelsesprøven begynder i salen med de røde laserstråler. Og så forsvinder Oskars opfindelse."},
+  {"ep": 3, "season": 1, "id": "agent03", "title": "Usynligt blæk", "blurb": "Et blankt stykke papir gemmer på en besked. Men hvem har lagt det, og hvordan får man det til at tale?"},
+  {"ep": 4, "season": 1, "id": "agent04", "title": "Mission: Museet om natten", "blurb": "Skyggeklubben vil stjæle en gammel kodemaskine. Agenterne skal være der først, midt om natten."},
+  {"ep": 5, "season": 1, "id": "agent05", "title": "Forræderen", "blurb": "Nogen på Akademiet hjælper Skyggeklubben. Alle peger på vagtmester Lund, men er det for nemt?"},
+  {"ep": 6, "season": 1, "id": "agent06", "title": "Optaget", "blurb": "Én kode kan afsløre forræderen. Klarer Malou, Oskar og Yasmin prøven og bliver rigtige agenter?"}
+ ]
+}
