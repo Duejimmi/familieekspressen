@@ -1330,7 +1330,8 @@ function drawShow(){
   const row=b=>{
     const h=state.history[b.id],done=complete(b),go=started(b)&&!done,w=go?wholeTime(b,h):null;
     const found=h?.found?.length||0;
-    const st=done?`${icon('check',15)}Hørt · ${found} af ${b.ends} slutninger fundet`:go?`${icon('wave',15)}${seconds(w.left)} tilbage`:`${icon('clock',15)}Ca. ${b.min} min · ${b.ends} slutninger`;
+    const sv=s.valg?` · ★ ${starsGot(s,b).length} af ${starsIn(b).length}`:'';
+    const st=done?`${icon('check',15)}Hørt · ${found} af ${b.ends} slutninger fundet${sv}`:go?`${icon('wave',15)}${seconds(w.left)} tilbage`:`${icon('clock',15)}Ca. ${b.min} min · ${b.ends} slutninger`;
     const img=b.art?`<img class="cover" src="${b.art}" alt="" draggable="false">`:`<span class="cover jul-ph" data-day=""></span>`;
     const acts=`<button class="ep-play" data-act="${done?'fromstart':'open'}" data-id="${b.id}">${icon(done?'reset':'play',17)}${done?'Hør igen':go?'Fortsæt':'Start'}</button>`
       +(go?`<button class="ep-restart" data-act="fromstart" data-id="${b.id}">${icon('reset',15)}Forfra</button>`:'');
@@ -1371,17 +1372,22 @@ function serieMark(b,n){
   if(!b?.ep||!n||(!n.set&&!n.star))return;
   const m=(serieMem[b.show]??={valg:{},stjerner:{}});
   if(n.set)Object.assign(m.valg,n.set);
-  if(n.star)m.stjerner[b.id]=n.star;
+  if(n.star){const s=[].concat(m.stjerner[b.id]||[]);if(!s.includes(n.star))s.push(n.star);m.stjerner[b.id]=s;} // stjerner samles, intet går tabt
   serieSave();
 }
+// Hvilke stjerner kan findes i et afsnit, og hvilke er fundet
+const starsIn=b=>[...new Set(Object.values(b.nodes).map(n=>n.star).filter(Boolean))];
+const starsGot=(s,b)=>[].concat(serieMem[s.id]?.stjerner?.[b.id]||[]);
 function stald(s){
   if(!s.valg)return '';
   const m=serieMem[s.id]||{valg:{},stjerner:{}};
   const [key]=Object.keys(s.valg),v=m.valg[key];
   const name=v?v[0].toUpperCase()+v.slice(1):'';
-  const cnt=k=>Object.values(m.stjerner).filter(x=>x===k).length;
+  const all=Object.values(m.stjerner).flat(),cnt=k=>all.filter(x=>x===k).length;
+  const total=s.books.reduce((a,b)=>a+starsIn(b).length,0);
   const kinds=[['omsorg','Omsorg'],['mod','Mod'],['taalmodighed','Tålmodighed']];
   return `<section class="stald"><h2>Din stald</h2><p>${name?`${key==='foel'?'Dit føl':'Dit valg'}: <b>${esc(name)}</b>`:'Du vælger dit føl i afsnit 1.'}</p>
+    <p class="stald-sum">${all.length} af ${total} stjerner fundet${all.length&&all.length<total?'. Lyt igen og vælg en anden vej for at finde flere.':''}</p>
     <div class="stald-stars">${kinds.map(([k,l])=>`<span class="stald-star"><span class="stald-n">${cnt(k)}</span> ★ ${l}</span>`).join('')}</div></section>`;
 }
 const nextEp=b=>{const s=showOf(b),i=s.books.indexOf(s.books.find(x=>x.id===b.id));return s.books[i+1]||null;};
@@ -1404,7 +1410,7 @@ alma_reps = [
  ("page==='galleri'?drawGallery():drawLibrary();",
   "page==='galleri'?drawGallery():page==='serier'?drawShows():page==='show'?drawShow():page==='godnat'?drawGodnat():drawLibrary();"),
  ("    case 'serie':go('serie');break;\n", "    case 'serie':go('serie');break;\n    case 'serier':go('serier');break;\n    case 'show':if(id&&shows.some(s=>s.id===id))curShow=id;go('show');break;\n    case 'godnat':go('godnat');break;\n"),
- ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-stars{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:15px;white-space:nowrap}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
+ ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-sum{margin-top:6px!important;opacity:.8;font-size:14px}.stald-stars{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:15px;white-space:nowrap}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
  ("const julBanner = ", "const shows = " + json.dumps(shows, ensure_ascii=False) + ";\nconst almaBooks = shows.flatMap(s=>s.books);\nconst julBanner = "),
  ("||julBooks.find(b=>b.id===id);", "||julBooks.find(b=>b.id===id)||almaBooks.find(b=>b.id===id);"),
  ("function drawHome(){", ALMA_JS + "function drawHome(){"),

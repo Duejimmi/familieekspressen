@@ -82,6 +82,7 @@ Lytteren er Majas makker og bestemmer med. **Valgene tæller hele vejen:** Det f
 
 - **Varianter i manus:** `{Kanel|Stjerne}`, `{han|hun}` osv. Afsnittet indtales i to udgaver (`aebleNN` og `aebleNN_2`), og appen afspiller den, der passer til valget fra afsnit 1. Uden valg spilles Kanel-udgaven.
 - **Billeder med føllet:** samme navn med `_{k|s}` (fx `aeble02_c_{k|s}` → `aeble02_c_k` / `aeble02_c_s`).
+- **Stjerner samles:** Hvert afsnit har 3 forskellige stjerner at finde (en for hver slags). Lytter barnet igen og vælger en anden vej, lægges den nye stjerne oveni; intet går tabt. »Din stald« viser »x af y stjerner fundet«, så det er et mål at finde dem alle.
 - **Hukommelse:** localStorage-nøglen `lydspor.serier.v1` gemmer føl og stjerner pr. afsnit. De gamle nøgler røres ikke.
 - **Markeringer:** `<husk foel kanel>` i del `kanel` (afsnit 1) og `<stjerne omsorg|mod|taalmodighed>` i hver slutning. Fordelingen i afsnit 1–5 er 7 tålmodighed, 7 omsorg og 6 mod.
 - **Afsnit 20:** skal vælge slutning ud fra tavlen. Det kræver en lille udvidelse: en del, der afspilles automatisk efter flest stjerner. Den bygges, når vi når dertil.
