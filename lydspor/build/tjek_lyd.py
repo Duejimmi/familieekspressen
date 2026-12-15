@@ -1,7 +1,7 @@
 """Lyt hver indtalt bid igennem mod manus med Gemini (mangler/ekstra/engelsk/kvalitet).
 Brug: GEMINI_API_KEY=dummy python3 tjek_lyd.py <wavmappe> [rapport.json]
 Finder alle *.wav med en tilhørende *.txt (manus for bidden) og skriver en rapport."""
-import base64, json, os, re, subprocess, sys, tempfile, time
+import base64, hashlib, json, os, re, subprocess, sys, tempfile, time
 from pathlib import Path
 import requests
 
@@ -40,8 +40,9 @@ for wav in sorted(ROOT.rglob('*.wav')):
     txt = wav.with_suffix('.txt')
     if not txt.exists(): continue
     key = str(wav.relative_to(ROOT)); text = txt.read_text(encoding='utf-8')
-    if key in rep and rep[key].get('_tekst') == text: continue
-    res = check(wav, text); res['_tekst'] = text; rep[key] = res
+    sha = hashlib.sha1(wav.read_bytes()).hexdigest()  # ny lyd med samme tekst skal også tjekkes igen
+    if key in rep and rep[key].get('_tekst') == text and rep[key].get('_sha') == sha: continue
+    res = check(wav, text); res['_tekst'] = text; res['_sha'] = sha; rep[key] = res
     REPORT.write_text(json.dumps(rep, ensure_ascii=False, indent=1), encoding='utf-8')
     flag = '!!' if res.get('mangler') or res.get('engelsk') or res.get('kvalitet', 10) < 8 else 'ok'
     print(f"{flag} {key}: kvalitet {res.get('kvalitet')} mangler {len(res.get('mangler') or [])} "

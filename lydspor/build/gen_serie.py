@@ -7,7 +7,10 @@ SRC, OUT = Path(sys.argv[1]), Path(sys.argv[2]); OUT.mkdir(parents=True, exist_o
 only = sys.argv[3:]
 TTS = Path(os.environ.get('TTS_SCRIPT', Path.home()/'.agents/skills/gemini-tts/scripts/tts.py'))
 MODEL = os.environ.get('TTS_MODEL', 'gemini-3.8-flash-tts')  # samme model hele vejen (ikke lite)
-VOICE = 'Aoede'
+VOICE = 'Aoede'  # fortælleren fra godnathistorierne; en serie kan vælge sin egen i afsnit.json ("voice")
+if (SRC.parent / 'afsnit.json').exists():
+    VOICE = json.loads((SRC.parent / 'afsnit.json').read_text(encoding='utf-8')).get('voice', VOICE)
+VOICE = os.environ.get('TTS_VOICE', VOICE)
 STYLE = ("Du er en dansk skuespiller, der læser et afsnit af en eventyrlig lydbogsserie højt for en pige på 6 år, som selv sidder og lytter og vælger, hvad der skal ske. "
  "Læs på naturligt, klart rigsdansk med korrekt dansk udtale og dansk tryk. Aldrig engelsk udtale af danske ord. "
  "Varm, glad og levende sommerstemning med et smil i stemmen og masser af nysgerrighed og humor. Tempoet er roligt og tydeligt, så et barn på 6 år kan følge med. "
