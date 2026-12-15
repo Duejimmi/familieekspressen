@@ -51,14 +51,14 @@ def duration(f):
 _model = None
 
 
-def words_in(f, a, d, prompt):
+def words_in(f, a, d, prompt, vad=False, beam=1):
     global _model
     if _model is None:
         from faster_whisper import WhisperModel
         _model = WhisperModel('small', device='cpu', compute_type='int8',
                               download_root=str(Path(__file__).resolve().parent / 'tmp' / 'whisper'))
-    segs, _ = _model.transcribe(load(f, a, d), language='da', beam_size=1, word_timestamps=True,
-                                condition_on_previous_text=False, initial_prompt=prompt, vad_filter=False)
+    segs, _ = _model.transcribe(load(f, a, d), language='da', beam_size=beam, word_timestamps=True,
+                                condition_on_previous_text=False, initial_prompt=prompt, vad_filter=vad)
     out = []
     for s in segs:
         for w in s.words or []:
@@ -108,16 +108,25 @@ def align(w, sha, paras, j):
     lo = [gi for ei, gi in pairs if ei < B - 6]; hi = [gi for ei, gi in pairs if ei >= B + 6]
     a = max(0.0, got[lo[-1]][1] - 1.0) if lo else 0.0
     b = got[hi[0]][2] + 1.0 if hi else duration(w)
-    if b - a > 75: return r
     local = ' '.join(exp[max(0, B - 30):B + 30])
-    r2, _ = match(w, words_in(w, a, b - a, local), exp, B)
-    if r2['ok']: r2['runde'] = 2
-    return r2 if r2['ok'] else r
+    if b - a <= 75:
+        r2, _ = match(w, words_in(w, a, b - a, local), exp, B)
+        if r2['ok']: r2['runde'] = 2; return r2
+    # tredje runde: teksten som prompt kan få Whisper til at digte (især i starten af en bid).
+    # Lyt igen uden prompt, med VAD, til et vindue omkring det forventede sted (efter antal ord).
+    # Her må ét ord mere efter skiftet være hørt forkert, men kun hvis pausen er lang og den eneste.
+    D = duration(w); t = D * B / max(1, len(exp))
+    a3, b3 = max(0.0, t - 35), min(D, t + 35)
+    r3, _ = match(w, words_in(w, a3, b3 - a3, None, vad=True, beam=5), exp, B, slack=2)
+    if r3['ok']: r3['runde'] = 3; return r3
+    return r
 
 
-def match(w, got, exp, B):
+def match(w, got, exp, B, slack=1):
     """Skiftet godkendes kun, hvis de sidste ord før og de første ord efter genkendes
-    (højst ét ukendt ord på hver side), og der er én tydelig, lang pause imellem."""
+    (højst ét ukendt ord på hver side), og der er én tydelig, lang pause imellem.
+    slack=2 (kun tredje runde): to ukendte ord efter skiftet, hvis ordet lige før er genkendt,
+    pausen er mindst 0,8 s og er den eneste pause over 0,3 s mellem de to ord."""
     sm = difflib.SequenceMatcher(None, exp, [x[0] for x in got], autojunk=False)
     pairs = [(bi + k, bj + k) for bi, bj, n in sm.get_matching_blocks() for k in range(n)]
     before = [(ei, gi) for ei, gi in pairs if B - 6 <= ei < B]
@@ -126,7 +135,7 @@ def match(w, got, exp, B):
     if len(before) < need_b or len(after) < need_a or not before or not after or before[-1][1] >= after[0][1]:
         return {'ok': False, 'grund': f'ord genkendes ikke ({len(before)} før, {len(after)} efter)'}, pairs
     (ib, gi_prev), (ia, gi_next) = before[-1], after[0]
-    if ib < B - 2 or ia > B + 1:
+    if ib < B - 2 or ia > B + slack or (ia > B + 1 and ib != B - 1):
         return {'ok': False, 'grund': f'ordene lige ved skiftet genkendes ikke (før {ib - B}, efter {ia - B})'}, pairs
     w0, w1 = got[gi_prev], got[gi_next]
     for db in (-38, -32):
@@ -139,6 +148,8 @@ def match(w, got, exp, B):
     s, e = sil[0]; L = e - s
     if L < (0.3 if (ib == B - 1 and ia == B) else 0.4) or (len(sil) > 1 and L < 1.5 * (sil[1][1] - sil[1][0])):
         return {'ok': False, 'grund': f'pausen er ikke tydelig ({L:.2f} s)', 'foer': foer}, pairs
+    if ia > B + 1 and (L < 0.8 or any(y - x >= 0.3 for x, y in sil[1:])):
+        return {'ok': False, 'grund': f'to ukendte ord efter skiftet og pausen er ikke entydig ({L:.2f} s)', 'foer': foer}, pairs
     cut = max(s, e - min(0.15, L / 2))
     return {'ok': True, 'cut': round(cut, 3), 'speech': round(e, 3), 'pause': round(L, 2), 'db': db,
             'foer': foer, 'efter': ' '.join(x[0] for x in got[gi_next:gi_next + 6]),

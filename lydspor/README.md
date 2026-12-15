@@ -45,9 +45,11 @@ Netlify-nøglen ligger som netværkshemmelighed for `api.netlify.com` i miljøet
 Ligger i samme app og på samme adresse, som en række låger øverst på forsiden. Lågerne åbner efter dato i december.
 - `julekalender/serie-bibel.md`: personer, regler, tone og afsnitsplan.
 - `julekalender/afsnit.json`: titler og korte beskrivelser af de 24 afsnit.
-- `julekalender/afsnit/julNN.txt`: manuskripter. `<short pause>` giver pause; `<sang julNN_sang>` indsætter et sangnummer.
+- `julekalender/afsnit/julNN.txt`: manuskripter. `<short pause>` giver pause; `<sang julNN_sang>` indsætter et sangnummer; `<billede navn>` skifter billede; `<lyd navn>` lægger en effekt fra `musik/effekter/` ind i pausen før næste afsnit.
+  - Låger med valg (23 og 24) deles med `=== del ===`. En del kan slutte med et valg: spørgsmålet står som sidste afsnit før `<valg>`, derefter én linje pr. knap, `* tekst -> del`, og `</valg>`. `<videre del>` fortsætter uden valg. Spørgsmålet indtales for sig (`del/prompt.wav`), og i appen bliver hver gren + det, den fortsætter i, til én scene. Julekalenderen spørger kun »Vælg selv / Bare lyt« i disse låger, og autoplay ind i dem kører som »Bare lyt«.
+- Effekter lægges kun ind, hvor ordgenkendelse har bekræftet pausen (`build/align_lyd.py <wav-mappe> julekalender [julNN …]` → `julekalender/lyd-tider.json`). Ubekræftede effekter og effekter uden fil springes over. `LYDSPOR_UDEN_EFFEKTER=1` bygger uden effekter. Kilder og licenser: `musik/effekter/KILDER.md`.
 - `julekalender/sange.json`: sangtitler, tekster og klip (filerne ligger i `musik/sange/`).
-- `julekalender/lyd/julNN/`: oplæsningen i bidder (mp3) + `plan.json` (rækkefølge af bidder og sange).
+- `julekalender/lyd/julNN/`: oplæsningen i bidder (mp3) + `plan.json` (rækkefølge af bidder og sange). Låger med valg har en undermappe pr. del.
 - `julekalender/billeder-til-chatgpt.md`: billedpakken til ChatGPT. Billederne lægges ind med `build/prep_jul_img.py <mappe>`.
 - Musik (Lyria 3 Pro): `musik/jul_tema_kor.mp3` (intro: første omkvæd; outro: sidste omkvæd; jingle: »ding, ding, ding« når flere afsnit høres samme aften), `jul_tema_orkester.mp3` (intro til afsnit 23-24), `jul_tema_hygge.mp3` (outro til afsnit 23-24).
 
