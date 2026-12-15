@@ -39,6 +39,8 @@ Spørg kort om det, der mangler, og foreslå så 2–4 idéer med en anbefaling:
 
 **Stemmer (15/12):** Øen = Sulafat, Agentskolen = Fenrir, Døren = Achernar, Æblegården = Laomedeia (feltet `voice` i `afsnit.json`). Alma = Aoede. Afsnit 1 af de tre serier er indtalt rent. Billedpakkerne er sendt; venter på zip-filer fra ChatGPT.
 
+**Lyd til miniserierne (15/12):** Backup som mp3 (24 kHz mono, 64k) med `.txt`, `.model` og `plan.json` i `miniserier/<serie>/lyd/<afsnit>/`. Lav wav før bygning: `ffmpeg -i x.mp3 -ar 24000 -ac 1 x.wav` i en samlet `LYDSPOR_SERIEWAV`-mappe. Alma 2–4 har nu den fulde stemme (rent lyttetjek); den lette udgave er erstattet. Intet af dette er udgivet endnu. Jimmi vil udgive samlet, når billederne til de nye serier er klar.
+
 **Æblegårdens Stutteri (15/12), 6–9 år, `miniserier/aeblegaarden/`:** Hyggelig hesteserie, ikke godnat. Sæson 1 = 20 afsnit; manus til 1–5 er skrevet. Billedpakke: `miniserier/billeder-pakke-aeblegaarden.md`. Nyt i manus og app:
 - `{a|b}` i manus = to udgaver (her Kanel|Stjerne, han|hun). `gen_serie.py` indtaler afsnittet som `<id>` og `<id>_2`; `build.py` lægger udgave 2 i bogens `vars`, og appen vælger ud fra lytterens valg (`valg` i `afsnit.json`). Indtal begge: `indtal_rent.py ... aeble02 aeble02_2`.
 - `<husk foel kanel>` i en del gemmer et valg; `<stjerne omsorg|mod|taalmodighed>` i en slutning giver en stjerne. Begge læses ikke op.
