@@ -493,6 +493,8 @@ JUL_CLIPS = {  # (fil, start, slut, fade ind, fade ud)
     'jul_jingle': ('jul_tema_kor.mp3', 20.38, 25.98, 0.05, 1.7),        # kort: »ding, ding, ding – et ønske kommer frem«
     'jul_intro_special': ('jul_tema_orkester.mp3', 0.0, 16.8, 0.3, 1.8),
     'jul_outro_special': ('jul_tema_hygge.mp3', None, None, 2.0, 0),    # sidste 22 sek.
+    'alma_intro': ('alma_tema.mp3', 0.0, 14.0, 0.05, 1.5),              # Alma: glad dagmusik, ikke godnat
+    'alma_outro': ('alma_tema.mp3', 44.0, None, 1.0, 0),                # Alma: slutningen af temaet
 }
 for k, (f, a, b, fi, fo) in JUL_CLIPS.items():
     src = MUSIK / f
@@ -1326,8 +1328,8 @@ alma_reps = [
   "  if(current.ep){const nx=almaBooks.find(b=>b.ep===current.ep+1);return nx?{id:nx.id,title:nx.title,series:false,ep:nx.ep}:null;}\n  const others=books.filter(b=>b.id!==current.id&&!b.series);"),
  ("${t.series?'Næste låge':'Næste historie'}", "${t.series?'Næste låge':t.ep?'Næste afsnit':'Næste historie'}"),
  ("(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">", "(autoPending&&autoTarget?autoCard(autoTarget):'')+(current.ep?almaEnd():'')+`<div class=\"end-badge\">"),
- ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) return; // miniserien er til dagtimerne: ingen godnat-hilsen og ingen godnat-outro\n"),
- ("function introKey() {\n", "function introKey() {\n  if (current?.ep) return 'ingen'; // miniserien: ingen godnat-intro, fortælleren starter med det samme\n"),
+ ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) { music.shot('alma_outro', 0.8); return; } // miniserien: egen glad outro, ingen godnat-hilsen\n"),
+ ("function introKey() {\n", "function introKey() {\n  if (current?.ep) return 'alma_intro'; // miniserien: kort, glad kendingsmelodi (ikke godnat-introen)\n"),
  (":over?'Slut. Godnat':", ":over?(current.ep?'Slut':'Slut. Godnat'):"),
  ("artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:", "artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:current.ep?'Alma og Skovens Hjælpeklokke · Afsnit '+current.ep:"),
 ]
