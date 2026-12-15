@@ -217,13 +217,44 @@ def pcm_len(f):
     return len(raw) / 2 / 44100
 
 
-def jul_episode(ep, title):
+def jul_noder(raw):
+    """Manus med valg (låge 23 og 24): '=== navn ===' deler afsnittet i dele.
+    I en del: <valg> med '* tekst -> del' og </valg>, og <videre del> (fortsætter uden valg).
+    Spørgsmålet er det sidste tekstafsnit før <valg>; det læses for sig (prompt.wav) og står ikke i delens tekst.
+    Returnerer None for et almindeligt afsnit. (Samme fortolkning som i gen_jul.py.)"""
+    parts = re.split(r'^=== (\w+) ===[ \t]*$', raw, flags=re.M)
+    if len(parts) == 1: return None
+    out = {}
+    for name, body in zip(parts[1::2], parts[2::2]):
+        valg, spm = [], None
+        m = re.search(r'^<valg>[ \t]*\n(.*?)\n</valg>[ \t]*$', body, re.S | re.M)
+        if m:
+            valg = [{'label': a.strip(), 'to': b} for a, b in re.findall(r'^\*\s*(.+?)\s*->\s*(\w+)\s*$', m.group(1), re.M)]
+            before = body[:m.start()].rstrip(); k = before.rfind('\n\n')
+            spm = before[k + 2:].strip()
+            assert spm and not spm.startswith('<'), f'{name}: spørgsmålet før <valg> mangler'
+            body = before[:k] + '\n' + body[m.end():]
+        v = re.search(r'^<videre (\w+)>[ \t]*$', body, re.M)
+        if v: body = body[:v.start()] + body[v.end():]
+        out[name] = {'tekst': '\n\n' + body.strip('\n') + '\n', 'valg': valg, 'spm': spm, 'videre': v.group(1) if v else None}
+    for name, nd in out.items():
+        assert all(c['to'] in out for c in nd['valg']) and (nd['videre'] is None or nd['videre'] in out), name
+        assert len(nd['valg']) in (0, 2), f'{name}: præcis to valg'
+    return out
+
+
+def jul_episode(ep, title, seq=None):
     """Sæt afsnittet sammen efter plan.json: oplæsningsbidder + evt. sangnumre i fuld kvalitet.
     <lyd navn> i manuskriptet lægger en lydeffekt ind i pausen før det næste tekstafsnit.
+    seq: for et afsnit med valg, de dele (i rækkefølge), der sættes sammen til én scene i appen.
     Returnerer node med tekst, afsnitsstarter og sang-tidspunkter (til stemningsbilleder)."""
     d = JULDIR.parent / 'musik' / 'effekter'
     man = JULDIR / 'afsnit' / f'{ep}.txt'
-    mparas = [x.strip() for x in man.read_text(encoding='utf-8').split('\n\n')] if man.exists() else []
+    if seq:
+        noder = jul_noder(man.read_text(encoding='utf-8'))
+        mparas = [x.strip() for x in '\n\n'.join(noder[s]['tekst'] for s in seq).split('\n\n') if x.strip()]
+    else:
+        mparas = [x.strip() for x in man.read_text(encoding='utf-8').split('\n\n')] if man.exists() else []
     lyde, pend = [], []  # [(tekstafsnit, [effekter])] i rækkefølge
     for p in mparas:
         m = re.fullmatch(r'<lyd ([\w-]+)>', p)
@@ -240,6 +271,10 @@ def jul_episode(ep, title):
     sfx_dur = {}
     d_ep = JULWAV / ep
     plan = json.loads((d_ep / 'plan.json').read_text(encoding='utf-8'))
+    if seq: plan = [x for s in seq for x in plan['nodes'][s]['plan']]  # bidderne ligger i en mappe pr. del
+    # en sang uden lydfil (ikke lavet endnu) springes over, så afsnittet stadig bygges
+    for x in [x for x in plan if 'sang' in x and not (x['sang'] in SANGE and (JULDIR.parent / 'musik' / 'sange' / SANGE[x['sang']]['file']).exists())]:
+        print('  ! sang mangler, springes over', ep, x['sang']); plan.remove(x)
     has_song = any('sang' in x for x in plan)
     sr, ch = (44100, 2) if has_song else (44100, 1)
     pieces, shown, starts, songs, t = [], [], [], [], 0.0
@@ -329,6 +364,49 @@ def jul_episode(ep, title):
     return n
 
 
+def jul_prompt(wav, q):
+    """Spørgsmålet før et valg (som i godnathistorierne): lyd + tidspunkter, hvor hver mulighed begynder."""
+    pdata, pdur = mp3(wav)
+    psil = silences(TMP / 'x.mp3', d=0.18)
+    sentences = re.findall(r'[^?.!]+[?.!]', q)
+    assert len(sentences) == 3, f'spørgsmålet skal være tre sætninger: {q}'
+    pos, cues = 0, [0.0]
+    for snt in sentences[:-1]:
+        pos += len(snt)
+        g = pdur * pos / len(q)
+        cues.append(round(snap(g, [x for x in psil if x[1] > 1.0], 1.5) or g, 3))
+    return pdata, pdur, cues
+
+
+def jul_valg_noder(ep, title):
+    """Låge med valg: hver scene i appen er en gren, der fortsætter (<videre>) til næste valg eller slutningen.
+    Delene efter et <videre> lægges i forlængelse af grenen, så appens almindelige valg-logik kan bruges."""
+    noder = jul_noder((JULDIR / 'afsnit' / f'{ep}.txt').read_text(encoding='utf-8'))
+    pj = json.loads((JULWAV / ep / 'plan.json').read_text(encoding='utf-8'))['nodes']
+    labels = {c['to']: c['label'] for nd in noder.values() for c in nd['valg']}
+    nodes, todo = {}, ['start']
+    while todo:
+        x = todo.pop(0)
+        if x in nodes: continue
+        seq = [x]
+        while not noder[seq[-1]]['valg'] and noder[seq[-1]]['videre']: seq.append(noder[seq[-1]]['videre'])
+        n = jul_episode(ep, title if x == 'start' else labels[x], seq=seq)
+        last = noder[seq[-1]]
+        if last['valg']:
+            pdata, pdur, cues = jul_prompt(JULWAV / ep / pj[seq[-1]]['prompt'], last['spm'])
+            n['choices'] = [{'label': c['label'], 'to': c['to']} for c in last['valg']]
+            n['prompt'] = uri(pdata, 'audio/mpeg'); n['cues'] = cues; n['choiceDuration'] = round(pdur, 3)
+            todo += [c['to'] for c in last['valg']]
+        nodes[x] = n
+        print('  scene', ep, x, '=', '+'.join(seq), n['duration'], 'valg:', [c['to'] for c in n['choices']])
+    def paths(k): return [[k]] if not nodes[k]['choices'] else [[k] + p for c in nodes[k]['choices'] for p in paths(c['to'])]
+    ps = paths('start')
+    assert len({len(p) for p in ps}) == 1, 'alle veje skal have lige mange scener'
+    ends = len({p[-1] for p in ps})
+    exp = sum(sum(nodes[k]['duration'] for k in p) for p in ps) / len(ps)
+    return nodes, len(ps[0]), ends, exp
+
+
 julBooks, julDoors = [], []
 if (JULDIR / 'afsnit.json').exists():
     for e in json.loads((JULDIR / 'afsnit.json').read_text(encoding='utf-8'))['eps']:
@@ -337,6 +415,13 @@ if (JULDIR / 'afsnit.json').exists():
         ready = (JULWAV / e['id'] / 'plan.json').exists()
         julDoors.append({'day': e['day'], 'title': e['title'], 'blurb': e['blurb'], 'id': e['id'] if ready else None, 'art': art_uri})
         if not ready: continue
+        if isinstance(json.loads((JULWAV / e['id'] / 'plan.json').read_text(encoding='utf-8')), dict):  # låge med valg
+            nodes, count, ends, exp = jul_valg_noder(e['id'], e['title'])
+            julBooks.append({'id': e['id'], 'series': 'jul', 'day': e['day'], 'title': e['title'], 'genre': 'Julekalender',
+                             'blurb': e['blurb'], 'sound': 'pejs', 'nodes': nodes, 'count': count, 'ends': ends,
+                             'min': round(exp / 60), 'art': art_uri})
+            print('ok jul', e['id'], 'scener', list(nodes), 'count', count, 'ends', ends, 'ca.', round(exp), 's')
+            continue
         n = jul_episode(e['id'], e['title'])
         julBooks.append({'id': e['id'], 'series': 'jul', 'day': e['day'], 'title': e['title'], 'genre': 'Julekalender',
                          'blurb': e['blurb'], 'sound': 'pejs', 'nodes': {'start': n}, 'count': 1, 'ends': 1,
@@ -655,9 +740,11 @@ function autoNextTarget(){
   return {id:b.id,title:b.title,series:false};
 }
 // Historier med flere slutninger: spørg, om I vil vælge selv eller bare lytte.
+// Julekalenderen spørger kun i låger med valg (23 og 24).
+const julValg=b=>!!b&&Object.keys(b.nodes||{}).length>1;
 function askMode(id){
   const b=getBook(id);
-  if(!b||b.series||current?.id===id){openStory(id);return;}
+  if(!b||(b.series&&!julValg(b))||current?.id===id){openStory(id);return;}
   const h=state.history[id],resume=h&&!complete(b);
   dialog(esc(b.title),`<p class="mode-q">${resume?'Hvordan vil I høre resten?':'Hvordan vil I høre historien?'}</p>
   <div class="mode-pick">
@@ -677,7 +764,7 @@ function autoCard(t){
   return `<div class="auto-next" id="autoNext">${icon('play',22)}<span>${t.series?'Næste låge':'Næste historie'} starter om <b>8</b> sek.<small>${esc(t.title)}</small></span>
     <div class="acts"><button class="primary" data-act="autogo">${icon('play',17)}Start nu</button><button class="secondary" data-act="autostop">Stop</button></div></div>`;
 }
-function startNext(t,manual=false){clearAutoNext();autoChain=manual?0:autoChain+1;autoSkipIntro=document.hidden;openStory(t.id,!t.series,view!=='player');}
+function startNext(t,manual=false){clearAutoNext();autoChain=manual?0:autoChain+1;autoSkipIntro=document.hidden;openStory(t.id,!t.series||julValg(getBook(t.id)),view!=='player');}
 function runAutoNext(nx){
   if(document.hidden){startNext(nx);return;}
   let left=8;
@@ -1059,7 +1146,7 @@ ui_reps = [
  ("${from==='home'?'Historier':'Bibliotek'}", "${from==='home'?'Historier':from==='serie'?'Julekalender':'Bibliotek'}"),
  ("  if(current)syncTimeline();else if(view==='home')drawHome();else drawLibrary();", "  if(current)syncTimeline();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();"),
  ("      if(current)syncReading();else if(view==='home')drawHome();else drawLibrary();", "      if(current)syncReading();else if(view==='home')drawHome();else if(view==='serie')drawSeries();else if(view==='galleri')drawGallery();else drawLibrary();"),
- ("    case 'home':go('home');break;\n", "    case 'home':go('home');break;\n    case 'serie':go('serie');break;\n    case 'galleri':go('galleri');break;\n    case 'galpic':showGal(Number(index));break;\n    case 'galprev':showGal(galIdx-1);break;\n    case 'galnext':showGal(galIdx+1);break;\n    case 'fromstart':{const f=state.history[id]?.found||[];state.history[id]={path:['start'],time:0,ended:false,date:Date.now(),found:f};persist();openStory(id);break;}\n"),
+ ("    case 'home':go('home');break;\n", "    case 'home':go('home');break;\n    case 'serie':go('serie');break;\n    case 'galleri':go('galleri');break;\n    case 'galpic':showGal(Number(index));break;\n    case 'galprev':showGal(galIdx-1);break;\n    case 'galnext':showGal(galIdx+1);break;\n    case 'fromstart':{const f=state.history[id]?.found||[];state.history[id]={path:['start'],time:0,ended:false,date:Date.now(),found:f};persist();julValg(getBook(id))?askMode(id):openStory(id);break;}\n"),
  # pejs-lyd til julekalenderen: blød glød og små knitren
  ("const train = id === 'tog', woods = id === 'skov', space = id === 'drage';",
   "const train = id === 'tog', woods = id === 'skov', space = id === 'drage', fire = id === 'pejs';"),

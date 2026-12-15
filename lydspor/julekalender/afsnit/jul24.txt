@@ -58,7 +58,7 @@ Pigerne gik ud i entréen og satte sig på trappen. Denne gang på det tredje tr
 
 De tænkte længe. Hvordan får man en overpostnisse i godt humør? Juleaftensdag?
 
-Det må I bestemme. Hvad skal pigerne gøre?
+Hvad skal pigerne gøre? Skal de give Gnavpot risengrød med en stor klat smør? Eller skal de vise ham Pippi og marsvinene?
 
 <valg>
 * Giv Gnavpot risengrød med en stor klat smør -> groed
@@ -189,7 +189,7 @@ Gnavpot stod ved vinduet og kiggede ud på kirketårnet. Han havde sit lommeur i
 
 Pigerne kiggede på guldbrevet. Så kiggede de på hinanden.
 
-Det må I bestemme. Hvordan skal guldbrevet komme frem til bedstemor Karen?
+Hvordan skal guldbrevet komme frem til bedstemor Karen? Skal pigerne bære det ned til hende? Eller skal Glimmer flyve med det som luftpost?
 
 <valg>
 * Pigerne bærer det ned til hende -> ned

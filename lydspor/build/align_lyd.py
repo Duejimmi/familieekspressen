@@ -69,8 +69,14 @@ def words_in(f, a, d, prompt):
 
 def lyd_list(ep):
     man = JULDIR / 'afsnit' / f'{ep}.txt'
+    raw = man.read_text(encoding='utf-8')
+    # låge med valg: delenes overskrifter, valg og <videre> læses ikke op (se gen_jul.py)
+    raw = re.sub(r'^=== \w+ ===[ \t]*$', '', raw, flags=re.M)
+    raw = re.sub(r'^<valg>[ \t]*\n.*?\n</valg>[ \t]*$', '', raw, flags=re.S | re.M)
+    raw = re.sub(r'^<videre \w+>[ \t]*$', '', raw, flags=re.M)
     lyde, pend = [], []
-    for p in (x.strip() for x in man.read_text(encoding='utf-8').split('\n\n')):
+    for p in (x.strip() for x in re.split(r'\n\s*\n', raw)):
+        if not p: continue
         m = re.fullmatch(r'<lyd ([\w-]+)>', p)
         if m: pend.append(m.group(1)); continue
         if re.fullmatch(r'<billede [\w-]+>', p) or p == '<short pause>' or p.startswith('<sang'): continue
@@ -146,7 +152,9 @@ def main():
         ep = epdir.name
         if ONLY and ep not in ONLY or not (epdir / 'plan.json').exists(): continue
         lyde = lyd_list(ep); li = 0; keep = {}
-        for item in json.loads((epdir / 'plan.json').read_text(encoding='utf-8')):
+        plan = json.loads((epdir / 'plan.json').read_text(encoding='utf-8'))
+        if isinstance(plan, dict): plan = [x for nd in plan['nodes'].values() for x in nd['plan']]  # dele i manus-rækkefølge
+        for item in plan:
             if 'wav' not in item: continue
             w = epdir / item['wav']; paras = paragraphs(w.with_suffix('.txt').read_text(encoding='utf-8'))
             sha = hashlib.sha1(w.read_bytes()).hexdigest()[:16]; L = None

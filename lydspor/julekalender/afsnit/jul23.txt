@@ -90,7 +90,7 @@ Noller kom ud. Han stod i sneen i haven med pigerne og Pippi og kiggede op på t
 
 Pigerne kiggede på hinanden. De vidste ikke, hvad de skulle vælge.
 
-Det må I bestemme. Hvad skal pigerne gøre?
+Hvad skal pigerne gøre? Skal de bede far om hjælp med stigen og den lange ledning? Eller skal Glimmer kalde på alle byens fugle?
 
 <valg>
 * Bed far om hjælp -> far
