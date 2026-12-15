@@ -154,3 +154,5 @@ TTS_BATCH=1 python3 -I build/gen_serie.py miniserier/alma/afsnit <wavmappe> alma
 Øen = »Idas notesbog« (fund), Agentskolen = »Agentmærker« (mærker og rang), Døren = »Nøgleringen« (nøgler). Detaljer står i hver SERIEBIBEL under »Samling«. Teknik: samme `<stjerne slags>`-tag som Æblegården, men med labels og titel fra en `samling`-blok i afsnit.json. `stald()` i build.py skal gøres generel. Ep2–5 er endnu ikke skrevet.
 
 **Status 15/12 kl. 21:40:** Udgivet efter credits blev tilføjet (deploy 6b21a6cf): samlinger (Idas notesbog, agentmærker, nøglering) + fund i afsnit 1, og doer01-billeder. Netlify-credits kan løbe tør (403 »Account credit usage exceeded«); så skal Jimmi tilføje credits. Byg som i »frys«-afsnittet (LYDSPOR_SERIEWAV med alma01–04, oe01, agent01, doer01; Æblegården holdes ude til der er afsnitsbilleder) og kør `udgiv_frys.py --kør`.
+
+**Udgivet 15/12 sent (deploy 6b21ac81):** Æblegården afsnit 1–2 med billeder (cover, figurark, hesteark). Afsnit 3–5 er indtalt men venter på billeder; læg aeble03–05 (+ _2) i LYDSPOR_SERIEWAV, når de kommer.
