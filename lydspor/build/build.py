@@ -446,22 +446,33 @@ if not FRYS and (JULDIR / 'afsnit.json').exists():
 JULBANNER = JULDIR / 'billeder' / 'jul_banner.webp'
 julBanner = uri(JULBANNER.read_bytes(), 'image/webp') if JULBANNER.exists() and not FRYS else ''
 
-# ---------- Miniserie: Alma og Skovens Hjælpeklokke ----------
-# Afsnittene er almindelige historier med valg (ikke 'series', som er julekalenderens logik).
-ALMADIR = Path(os.environ.get('LYDSPOR_ALMA', HERE.parent / 'miniserier' / 'alma'))
-ALMAWAV = Path(os.environ.get('LYDSPOR_ALMAWAV', HERE / 'almawav'))
-almaBooks = []
-if (ALMADIR / 'afsnit.json').exists():
-    for e in json.loads((ALMADIR / 'afsnit.json').read_text(encoding='utf-8'))['eps']:
-        if not (ALMAWAV / e['id'] / 'plan.json').exists(): print('  ! alma mangler lyd', e['id']); continue
-        art = ALMADIR / 'billeder' / f"{e['id']}.webp"
-        nodes, count, ends, exp = jul_valg_noder(e['id'], e['title'], base=ALMADIR, wavdir=ALMAWAV)
-        almaBooks.append({'id': e['id'], 'ep': e['ep'], 'title': e['title'], 'genre': 'Miniserie', 'blurb': e['blurb'],
-                          'sound': 'skov', 'nodes': nodes, 'count': count, 'ends': ends, 'min': round(exp / 60),
-                          'art': uri(art.read_bytes(), 'image/webp') if art.exists() else ''})
-        print('ok alma', e['id'], 'scener', list(nodes), 'count', count, 'ends', ends, 'ca.', round(exp), 's')
-ALMABANNER = ALMADIR / 'billeder' / 'alma_cover.webp'
-almaBanner = uri(ALMABANNER.read_bytes(), 'image/webp') if ALMABANNER.exists() else ''
+# ---------- Miniserier (Serier-fanen): én mappe pr. serie i miniserier/<navn>/ ----------
+# afsnit.json: {"id", "series" (titel), "short" (kort navn), "order", "cover", "sound", "tema", "intro": [fra, til], "outro": fra, "eps": [...]}
+# Afsnittene er historier med valg (ikke 'series', som er julekalenderens logik). Id'erne må ikke ændres (gemt fremskridt).
+SERIEROOT = Path(os.environ.get('LYDSPOR_SERIER', HERE.parent / 'miniserier'))
+SERIEWAV = Path(os.environ.get('LYDSPOR_SERIEWAV') or os.environ.get('LYDSPOR_ALMAWAV') or HERE / 'seriewav')
+shows, SHOW_CLIPS = [], {}
+for af in sorted(SERIEROOT.glob('*/afsnit.json')):
+    meta = json.loads(af.read_text(encoding='utf-8')); D = af.parent; sid = meta.get('id', D.name)
+    eps = []
+    for e in meta['eps']:
+        if not (SERIEWAV / e['id'] / 'plan.json').exists(): print('  ! serie mangler lyd', e['id']); continue
+        art = D / 'billeder' / f"{e['id']}.webp"
+        nodes, count, ends, exp = jul_valg_noder(e['id'], e['title'], base=D, wavdir=SERIEWAV)
+        eps.append({'id': e['id'], 'show': sid, 'season': e.get('season', 1), 'ep': e['ep'], 'title': e['title'],
+                    'genre': 'Miniserie', 'blurb': e['blurb'], 'sound': meta.get('sound', 'skov'), 'nodes': nodes,
+                    'count': count, 'ends': ends, 'min': round(exp / 60),
+                    'art': uri(art.read_bytes(), 'image/webp') if art.exists() else ''})
+        print('ok serie', e['id'], 'scener', list(nodes), 'count', count, 'ends', ends, 'ca.', round(exp), 's')
+    if not eps: continue
+    cover = D / 'billeder' / meta.get('cover', f'{sid}_cover.webp')
+    shows.append({'id': sid, 'title': meta['series'], 'short': meta.get('short', meta['series']), 'order': meta.get('order', 99),
+                  'banner': uri(cover.read_bytes(), 'image/webp') if cover.exists() else '', 'books': eps})
+    if meta.get('tema'):  # kort kendingsmelodi før og efter (ikke godnat-musikken)
+        a0, a1 = meta.get('intro', [0.0, 14.0])
+        SHOW_CLIPS[f'{sid}_intro'] = (meta['tema'], a0, a1, 0.05, 1.5)
+        SHOW_CLIPS[f'{sid}_outro'] = (meta['tema'], meta.get('outro'), None, 1.0, 0)
+shows.sort(key=lambda x: x['order'])
 
 RAW = HERE / 'lyria'
 if not (RAW / 'intro_raw.mp3').exists(): RAW = HERE.parent / 'musik'  # repoet har råfilerne i musik/
@@ -507,9 +518,8 @@ JUL_CLIPS = {  # (fil, start, slut, fade ind, fade ud)
     'jul_jingle': ('jul_tema_kor.mp3', 20.38, 25.98, 0.05, 1.7),        # kort: »ding, ding, ding – et ønske kommer frem«
     'jul_intro_special': ('jul_tema_orkester.mp3', 0.0, 16.8, 0.3, 1.8),
     'jul_outro_special': ('jul_tema_hygge.mp3', None, None, 2.0, 0),    # sidste 22 sek.
-    'alma_intro': ('alma_tema.mp3', 0.0, 14.0, 0.05, 1.5),              # Alma: glad dagmusik, ikke godnat
-    'alma_outro': ('alma_tema.mp3', 44.0, None, 1.0, 0),                # Alma: slutningen af temaet
 }
+JUL_CLIPS.update(SHOW_CLIPS)  # miniseriernes temaer (fx alma_intro/alma_outro)
 if FRYS: mus = dict(LIVE['music'])  # al gammel musik ordret fra live
 for k, (f, a, b, fi, fo) in JUL_CLIPS.items():
     src = MUSIK / f
@@ -1262,33 +1272,40 @@ for a_, b_ in ui_reps:
     html = html.replace(a_, b_)
 html = html.replace('Dansk syntetisk oplæsning med Piper.', 'Dansk oplæsning med Googles Gemini-stemmer.')
 ALMA_JS = r"""
-// Miniserie: Alma og Skovens Hjælpeklokke. Egen række på forsiden og »Næste afsnit« til sidst.
-function almaRow(){
-  if(!almaBooks.length)return '';
-  const nx=almaBooks.find(b=>!complete(b))||almaBooks[0];
-  const head=`<div class="jul-hero alma-hero" data-act="show" role="link" aria-label="Alle afsnit af Alma og Skovens Hjælpeklokke">${almaBanner?`<img class="cover" src="${almaBanner}" alt="" draggable="false">`:''}<div class="jul-copy">
-      <div class="eyebrow">${icon('stars',18)}Miniserie · ${almaBooks.length} afsnit</div><h2>Alma og Skovens Hjælpeklokke</h2>
-      <p>${almaBooks.filter(complete).length} af ${almaBooks.length} afsnit hørt</p>
+// Miniserier (Serier-fanen). Hver serie: egen række på forsiden, egen serieside med sæsoner og »Næste afsnit« til sidst.
+let curShow=shows[0]?.id;
+const showOf=b=>shows.find(s=>s.id===b?.show)||shows[0];
+const showNext=s=>s.books.find(b=>!complete(b))||s.books[0];
+const showHeard=s=>s.books.filter(complete).length;
+function showRow(s){
+  const nx=showNext(s);
+  const head=`<div class="jul-hero alma-hero" data-act="show" data-id="${s.id}" role="link" aria-label="Alle afsnit af ${esc(s.title)}">${s.banner?`<img class="cover" src="${s.banner}" alt="" draggable="false">`:''}<div class="jul-copy">
+      <div class="eyebrow">${icon('stars',18)}Miniserie · ${s.books.length} afsnit</div><h2>${esc(s.title)}</h2>
+      <p>${showHeard(s)} af ${s.books.length} afsnit hørt</p>
       <div class="jul-btns"><button class="primary" data-act="open" data-id="${nx.id}">${icon('play',18)}${started(nx)?'Fortsæt':'Hør'} afsnit ${nx.ep}</button>
-      <button class="jul-all" data-act="show">${icon('book',18)}Alle afsnit</button></div></div></div>`;
-  return `<section class="shelf jul alma">${head}<div class="tiles row-scroll">${almaBooks.map(tile).join('')}</div></section>`;
+      <button class="jul-all" data-act="show" data-id="${s.id}">${icon('book',18)}Alle afsnit</button></div></div></div>`;
+  return `<section class="shelf jul alma">${head}<div class="tiles row-scroll">${s.books.map(tile).join('')}</div></section>`;
 }
-// Serier: oversigt over serierne (Alma og julekalenderen som special).
+function showRows(){return shows.map(showRow).join('');}
+// Serier: oversigt over serierne (miniserierne og julekalenderen som special).
 function drawShows(){
   header('serier');
-  const card=(act,banner,eyebrow,title,sub)=>`<div class="jul-hero show-card" data-act="${act}" role="link" aria-label="${esc(title)}">${banner?`<img class="cover" src="${banner}" alt="" draggable="false">`:''}<div class="jul-copy">
+  const card=(act,id,banner,eyebrow,title,sub)=>`<div class="jul-hero show-card" data-act="${act}" data-id="${id}" role="link" aria-label="${esc(title)}">${banner?`<img class="cover" src="${banner}" alt="" draggable="false">`:''}<div class="jul-copy">
       <div class="eyebrow">${icon('stars',18)}${eyebrow}</div><h2>${esc(title)}</h2><p>${sub}</p>
-      <div class="jul-btns"><button class="primary" data-act="${act}">${icon('book',18)}Se serien</button></div></div></div>`;
+      <div class="jul-btns"><button class="primary" data-act="${act}" data-id="${id}">${icon('book',18)}Se serien</button></div></div></div>`;
+  const seasons=s=>new Set(s.books.map(b=>b.season)).size;
   main.innerHTML=`<div class="gal-head"><h1>Serier</h1><p>Historier i flere afsnit, hvor I selv vælger, hvad der skal ske.</p></div>
-    <section class="show-list">${almaBooks.length?card('show',almaBanner,'Serie · Sæson 1 · '+almaBooks.length+' afsnit','Alma og Skovens Hjælpeklokke',almaBooks.filter(complete).length+' af '+almaBooks.length+' afsnit hørt'):''}
-    ${julDoors.length?card('serie',julBanner,'Julekalender · 24 låger','Nollers hemmelige julepost',julLit()+' af 24 lys tændt på Nollers ønsketavle'):''}</section>`;
+    <section class="show-list">${shows.map(s=>card('show',s.id,s.banner,'Serie · '+(seasons(s)>1?seasons(s)+' sæsoner':'Sæson 1')+' · '+s.books.length+' afsnit',s.title,showHeard(s)+' af '+s.books.length+' afsnit hørt')).join('')}
+    ${julDoors.length?card('serie','',julBanner,'Julekalender · 24 låger','Nollers hemmelige julepost',julLit()+' af 24 lys tændt på Nollers ønsketavle'):''}</section>`;
   paint(main);
 }
-// Seriesiden for Alma: Sæson 1 med alle afsnit (samme opbygning som julekalenderens side).
+// Seriesiden: alle afsnit, delt op i sæsoner (samme opbygning som julekalenderens side).
 function drawShow(){
   header('show');
-  const nx=almaBooks.find(b=>!complete(b))||almaBooks[0];
-  const rows=almaBooks.map(b=>{
+  const s=shows.find(x=>x.id===curShow)||shows[0];
+  backNames.show=s.short;
+  const nx=showNext(s);
+  const row=b=>{
     const h=state.history[b.id],done=complete(b),go=started(b)&&!done,w=go?wholeTime(b,h):null;
     const found=h?.found?.length||0;
     const st=done?`${icon('check',15)}Hørt · ${found} af ${b.ends} slutninger fundet`:go?`${icon('wave',15)}${seconds(w.left)} tilbage`:`${icon('clock',15)}Ca. ${b.min} min · ${b.ends} slutninger`;
@@ -1300,15 +1317,16 @@ function drawShow(){
       <div class="ep-copy"><span class="ep-title">${esc(b.title)}</span><span class="ep-blurb">${esc(b.blurb)}</span>
         <span class="ep-stat">${st}</span>${go?`<span class="ep-bar"><span style="width:${w.percent}%"></span></span>`:''}</div>
       <div class="ep-acts">${acts}</div></article>`;
-  }).join('');
+  };
+  const seasons=[...new Set(s.books.map(b=>b.season))];
   main.innerHTML=`<button class="subtle serie-back" data-act="serier">${icon('back',17)}Serier</button>
-    <section class="jul-hero serie-hero">${almaBanner?`<img class="cover" src="${almaBanner}" alt="" draggable="false">`:''}<div class="jul-copy">
-      <div class="eyebrow">${icon('stars',18)}Serie · ${almaBooks.length} afsnit</div><h1>Alma og Skovens Hjælpeklokke</h1>
-      <p>${almaBooks.filter(complete).length} af ${almaBooks.length} afsnit hørt</p>
+    <section class="jul-hero serie-hero">${s.banner?`<img class="cover" src="${s.banner}" alt="" draggable="false">`:''}<div class="jul-copy">
+      <div class="eyebrow">${icon('stars',18)}Serie · ${s.books.length} afsnit</div><h1>${esc(s.title)}</h1>
+      <p>${showHeard(s)} af ${s.books.length} afsnit hørt</p>
       <div class="jul-btns">${nx?`<button class="primary" data-act="open" data-id="${nx.id}">${icon('play',18)}${started(nx)?'Fortsæt':'Hør'} afsnit ${nx.ep}</button>`:''}
       <button class="jul-auto" data-act="autonext" role="switch" aria-checked="${!!state.autoNext}">${icon('play',16)}Autoplay: ${state.autoNext?'til':'fra'}</button></div></div></section>
-    <div class="section-head season-head"><h2>Sæson 1</h2></div>
-    <section class="ep-list">${rows}</section>`;
+    ${seasons.map(n=>`<div class="section-head season-head"><h2>Sæson ${n}</h2></div>
+    <section class="ep-list">${s.books.filter(b=>b.season===n).map(row).join('')}</section>`).join('')}`;
   paint(main);
 }
 // Godnathistorier: kun godnathistorierne (samme hylder som forsiden).
@@ -1317,8 +1335,9 @@ function drawGodnat(){
   main.innerHTML=hero(books[featured])+shelfRows();
   paint(main);
 }
+const nextEp=b=>{const s=showOf(b),i=s.books.indexOf(s.books.find(x=>x.id===b.id));return s.books[i+1]||null;};
 function almaEnd(){
-  const nx=almaBooks.find(b=>b.ep===current.ep+1);
+  const nx=nextEp(current);
   if(!nx||(autoPending&&autoTarget))return '';
   return `<button class="answer" data-act="open" data-id="${nx.id}">${icon('play')}Næste afsnit: ${esc(nx.title)}${icon('arrow')}</button>`;
 }
@@ -1330,25 +1349,25 @@ alma_reps = [
   "  const tab={home:'#homeTab',serie:'#homeTab',galleri:'#homeTab',serier:'#showsTab',show:'#showsTab',godnat:'#godnatTab',library:'#libTab'}[page];\n  for(const id of ['#homeTab','#showsTab','#godnatTab','#libTab']){\n    if(id===tab) $(id).setAttribute('aria-current','page');\n    else $(id).removeAttribute('aria-current');\n  }\n  document.title=page==='player'?current.title+' · Lydspor':page==='library'?'Mit bibliotek · Lydspor':page==='godnat'?'Godnathistorier · Lydspor':page==='serier'||page==='show'?'Serier · Lydspor':'Lydspor';"),
  ('<title>Lydspor · Godnathistorier</title>', '<title>Lydspor</title>'),
  ("const backNames={home:'Historier',serie:'Julekalender',galleri:'Billeder',library:'Bibliotek'};",
-  "const backNames={home:'Forside',serie:'Julekalender',galleri:'Billeder',library:'Bibliotek',serier:'Serier',show:'Alma',godnat:'Godnathistorier'};"),
+  "const backNames={home:'Forside',serie:'Julekalender',galleri:'Billeder',library:'Bibliotek',serier:'Serier',show:'Serien',godnat:'Godnathistorier'};"),
  ("else if(view==='galleri')drawGallery();else if(view==='library')drawLibrary();}",
   "else if(view==='galleri')drawGallery();else if(view==='serier')drawShows();else if(view==='show')drawShow();else if(view==='godnat')drawGodnat();else if(view==='library')drawLibrary();}"),
  ("page==='galleri'?drawGallery():drawLibrary();",
   "page==='galleri'?drawGallery():page==='serier'?drawShows():page==='show'?drawShow():page==='godnat'?drawGodnat():drawLibrary();"),
- ("    case 'serie':go('serie');break;\n", "    case 'serie':go('serie');break;\n    case 'serier':go('serier');break;\n    case 'show':go('show');break;\n    case 'godnat':go('godnat');break;\n"),
+ ("    case 'serie':go('serie');break;\n", "    case 'serie':go('serie');break;\n    case 'serier':go('serier');break;\n    case 'show':if(id&&shows.some(s=>s.id===id))curShow=id;go('show');break;\n    case 'godnat':go('godnat');break;\n"),
  ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
- ("const julBanner = ", "const almaBooks = " + json.dumps(almaBooks, ensure_ascii=False) + ";\nconst almaBanner = " + json.dumps(almaBanner) + ";\nconst julBanner = "),
+ ("const julBanner = ", "const shows = " + json.dumps(shows, ensure_ascii=False) + ";\nconst almaBooks = shows.flatMap(s=>s.books);\nconst julBanner = "),
  ("||julBooks.find(b=>b.id===id);", "||julBooks.find(b=>b.id===id)||almaBooks.find(b=>b.id===id);"),
  ("function drawHome(){", ALMA_JS + "function drawHome(){"),
- ("main.innerHTML=julRow()+hero(books[featured])", "main.innerHTML=julRow()+almaRow()+hero(books[featured])"),
+ ("main.innerHTML=julRow()+hero(books[featured])", "main.innerHTML=julRow()+showRows()+hero(books[featured])"),
  ("  const others=books.filter(b=>b.id!==current.id&&!b.series);",
-  "  if(current.ep){const nx=almaBooks.find(b=>b.ep===current.ep+1);return nx?{id:nx.id,title:nx.title,series:false,ep:nx.ep}:null;}\n  const others=books.filter(b=>b.id!==current.id&&!b.series);"),
+  "  if(current.ep){const nx=nextEp(current);return nx?{id:nx.id,title:nx.title,series:false,ep:nx.ep}:null;}\n  const others=books.filter(b=>b.id!==current.id&&!b.series);"),
  ("${t.series?'Næste låge':'Næste historie'}", "${t.series?'Næste låge':t.ep?'Næste afsnit':'Næste historie'}"),
  ("(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">", "(autoPending&&autoTarget?autoCard(autoTarget):'')+(current.ep?almaEnd():'')+`<div class=\"end-badge\">"),
- ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) { music.shot('alma_outro', 0.8); return; } // miniserien: egen glad outro, ingen godnat-hilsen\n"),
- ("function introKey() {\n", "function introKey() {\n  if (current?.ep) return 'alma_intro'; // miniserien: kort, glad kendingsmelodi (ikke godnat-introen)\n"),
+ ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) { music.shot(current.show + '_outro', 0.8); return; } // miniserien: egen glad outro, ingen godnat-hilsen\n"),
+ ("function introKey() {\n", "function introKey() {\n  if (current?.ep) return current.show + '_intro'; // miniserien: kort, glad kendingsmelodi (ikke godnat-introen)\n"),
  (":over?'Slut. Godnat':", ":over?(current.ep?'Slut':'Slut. Godnat'):"),
- ("artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:", "artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:current.ep?'Alma og Skovens Hjælpeklokke · Afsnit '+current.ep:"),
+ ("artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:", "artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:current.ep?showOf(current).title+' · Afsnit '+current.ep:"),
 ]
 for a_, b_ in alma_reps:
     assert html.count(a_) == 1, ('alma', a_[:80], html.count(a_))

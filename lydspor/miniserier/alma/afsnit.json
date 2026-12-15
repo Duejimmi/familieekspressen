@@ -1,5 +1,16 @@
 {
+ "id": "alma",
  "series": "Alma og Skovens Hjælpeklokke",
+ "short": "Alma",
+ "order": 1,
+ "cover": "alma_cover.webp",
+ "sound": "skov",
+ "tema": "alma_tema.mp3",
+ "intro": [
+  0.0,
+  14.0
+ ],
+ "outro": 44.0,
  "eps": [
   {"ep": 1, "id": "alma01", "title": "Klokken i skuret", "blurb": "Alma finder en gammel messingklokke i mormors skur. Pling-plong! Og så kan hun pludselig tale med skovens dyr."},
   {"ep": 2, "id": "alma02", "title": "Ællingen der ikke turde", "blurb": "Den lille ælling Dunne tør ikke svømme. Kan Alma og Pjuske hjælpe hende med at blive modig?"},
