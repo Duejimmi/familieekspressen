@@ -1,16 +1,14 @@
-# Billedpakke 1: »Alma og Skovens Hjælpeklokke«, afsnit 1. Kopiér ind i ChatGPT.
+# Billedpakke 1: »Alma og Skovens Hjælpeklokke«, afsnit 1
 
-Sådan gør du:
-1. Start en ny samtale i ChatGPT og indsæt Trin 1.
-2. Lav figurarket (Trin 2) først. Så ser figurerne ens ud i alle billeder. Vil du prøve forskellige stilarter, så bed om 2–3 varianter af figurarket, og vælg én, før du går videre.
-3. Send derefter én linje ad gangen fra Trin 3.
-4. Til sidst beder du om en zip-fil med alle billederne og sender den til Claude.
-
-Brug den samme samtale til de næste pakker (afsnit 2–4), så stilen holdes.
+Til ChatGPT: Læs hele beskeden, før du går i gang. Sådan arbejder vi:
+1. Lav først figurarket (Trin 2) i **tre forskellige variationer** inden for den faste stil. Vent derefter, til jeg har valgt én.
+2. Brug det valgte figurark som reference for alle de andre billeder, så figurerne ser ens ud hele vejen.
+3. Lav derefter billederne i Trin 3 i den rækkefølge, de står. Lav ét billede ad gangen, og fortsæt med det næste, når jeg skriver »næste«.
+4. Når alle billeder er lavet, pakker du dem i en zip-fil med præcis de filnavne, der står her.
 
 ---
 
-## Trin 1: indsæt denne besked først (én gang)
+## Trin 1: serien, stilen og figurerne
 
 Du skal lave illustrationer til en dansk lydbogsserie for en pige på 6 år. Serien hedder »Alma og Skovens Hjælpeklokke«. Alma er på sommerferie hos sin mormor i et lille rødt hus ved skoven. I skuret finder hun en gammel messingklokke. Når hun har den, kan hun tale med skovens dyr, og klokken ringer, når et dyr har brug for hjælp. Sammen med den lille mus Pjuske hjælper hun dyrene. Samtidig leder de efter skovens forsvundne festlanterne før Måneskinsfesten.
 
@@ -31,17 +29,17 @@ STEDER:
 - **Skuret:** gammelt træskur i haven med river og spader på væggen, blomsterpotter, en grøn vandkande og støv, der danser i en solstribe.
 - **Den store eg:** et kæmpe gammelt egetræ midt i skoven med tykke rødder og et rundt hul højt oppe, hvor uglen bor.
 
-Når jeg skriver et filnavn, laver du ét billede med præcis det navn. Til sidst pakker du dem i en zip-fil med præcis de filnavne. Bekræft, at du har forstået.
+Hvert billede får præcis det filnavn, der står ud for det.
 
 ---
 
-## Trin 2: figurark (lav dette først)
+## Trin 2: figurark (lav dette først, i tre variationer)
 
 - **alma_figurer.png:** Figurark på hvid baggrund, så stilen og figurerne kan holdes ens. Alma set forfra, fra siden og glad med armene i vejret. Pjuske forfra og siddende på Almas skulder. Mormor forfra. Klokken tæt på. Ebbe og uglen hver for sig. Ingen tekst.
 
 ---
 
-## Trin 3: billederne til afsnit 1 (ét ad gangen)
+## Trin 3: billederne til afsnit 1 (ét ad gangen, i denne rækkefølge)
 
 **Starten:**
 - **alma_cover.png:** Seriens forside. Alma står på stien ved kanten af en solbeskinnet bøgeskov og holder den lille messingklokke op, så den lyser gyldent. Pjuske sidder på hendes skulder og peger ind i skoven. Mellem træerne kigger skovens dyr frem: et egern, en ælling, en grævling, en ugle og en ræveunge. Mormors røde hus kan anes i baggrunden.

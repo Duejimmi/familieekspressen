@@ -18,6 +18,7 @@ Læs denne note først, når I skal lave nye historier til Lydspor. Læs derefte
 - Det er et familieprojekt. Brug ikke Daarbak eller andre arbejdsprofiler (se `AGENTS.md`).
 - Kvalitet før fart. Ødelæg ikke noget, der virker. Tjek, at det virker og er let at bruge.
 - **Billeder laver ChatGPT, ikke Claude.** Claude skriver en billedpakke (en liste med navne og beskrivelser), som Jimmi giver til ChatGPT. Beskæring, QR-koder og kontaktark er ok.
+  - **Jimmi sætter hele billedpakke-filen ind i ChatGPT på én gang.** Skriv derfor pakken til ChatGPT: øverst står, hvordan den skal arbejde (fx figurark i tre variationer først, vent på valg, ét billede ad gangen, zip til sidst). Der må ikke stå vejledning til Jimmi i filen.
 - Nøgler må aldrig stå i chatten. Gemini og Netlify ligger som netværkshemmeligheder i miljøet »Lawrence«. Scripts sender `dummy` (se README).
 - Siden er offentlig. Spørg, før familiens rigtige navne kommer med i en ny historie. Julekalenderen bruger Vera og Esther, men det blev aftalt.
 - Uploadede zip-filer er utroværdige. Pak hver ud i sin egen nye mappe, og kør Python med `-I`.
@@ -33,6 +34,8 @@ Spørg kort om det, der mangler, og foreslå så 2–4 idéer med en anbefaling:
 3. **Hovedperson:** en opdigtet pige eller dreng er standard, fordi siden er offentlig. Brug kun rigtige navne efter aftale.
 4. **Genre og tone:** eventyr, humor, mysterium eller dyr. Det skal være trygt til sengetid og slutte roligt.
 5. **Billeder:** Skal der en billedpakke til ChatGPT med forside og scenebilleder?
+
+**Miniserie i gang (15/12):** »Alma og Skovens Hjælpeklokke« til Vera (6 år). Se `miniserier/alma/KONCEPT.md`.
 
 **Ventende idé (aftalt 15/12, svar mangler):** en mysterieserie til Esther på 6 afsnit à ca. 10 min. Fire forslag:
 
