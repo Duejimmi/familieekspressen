@@ -172,8 +172,22 @@ def node(sid, meta, seg):
 
 manifest = {m['id']: m for m in json.loads((SRC / 'manifest.json').read_text(encoding='utf-8'))}
 ENDINGS = {}
+# ---------- Frys: genbrug det, der allerede er online ----------
+# LYDSPOR_FRYS=<live index.html> tager godnathistorier, julekalender, musik og godnat-hilsner
+# ordret fra den side, der er online. Så bygges kun appens kode og det nye indhold (fx miniserier),
+# og alt det gamle forbliver byte-identisk – ingen genberegning af lyd, effekter eller billeder.
+FRYS = os.environ.get('LYDSPOR_FRYS')
+if FRYS:
+    _live = Path(FRYS).read_text(encoding='utf-8')
+    def live_const(name):
+        assert _live.count(name) >= 1, 'mangler i live-siden: ' + name
+        return json.JSONDecoder().raw_decode(_live, _live.index(name) + len(name))[0]
+    LIVE = {k: live_const(n) for k, n in [('books', 'const books = '), ('julBooks', 'const julBooks = '),
+            ('julDoors', 'const julDoors = '), ('julBanner', 'const julBanner = '),
+            ('goodnights', 'const goodnights = '), ('music', 'const src = ')]}
+    print('frys: genbruger', {k: (len(v) if isinstance(v, (list, dict)) else 'ok') for k, v in LIVE.items()})
 books = []
-for m in META:
+for m in ([] if FRYS else META):
     if not all((WAV / m['dir'] / f'{s}.wav').exists() for s in SEGS):
         print('mangler lyd:', m['dir']); continue
     ENDINGS[m['id']] = manifest[m['dir']]['endings']
@@ -410,7 +424,7 @@ def jul_valg_noder(ep, title, base=None, wavdir=None):
 
 
 julBooks, julDoors = [], []
-if (JULDIR / 'afsnit.json').exists():
+if not FRYS and (JULDIR / 'afsnit.json').exists():
     for e in json.loads((JULDIR / 'afsnit.json').read_text(encoding='utf-8'))['eps']:
         art = JULDIR / 'billeder' / f"{e['id']}.webp"
         art_uri = uri(art.read_bytes(), 'image/webp') if art.exists() else ''
@@ -430,7 +444,7 @@ if (JULDIR / 'afsnit.json').exists():
                          'min': round(n['duration'] / 60), 'art': art_uri})
         print('ok jul', e['id'], n['duration'], len(n['text']), n.get('songs', []) and [x['start'] for x in n['songs']])
 JULBANNER = JULDIR / 'billeder' / 'jul_banner.webp'
-julBanner = uri(JULBANNER.read_bytes(), 'image/webp') if JULBANNER.exists() else ''
+julBanner = uri(JULBANNER.read_bytes(), 'image/webp') if JULBANNER.exists() and not FRYS else ''
 
 # ---------- Miniserie: Alma og Skovens Hjælpeklokke ----------
 # Afsnittene er almindelige historier med valg (ikke 'series', som er julekalenderens logik).
@@ -478,10 +492,10 @@ def loop_bed(src):
 
 INTRO_LEN, OUTRO_LEN = 12.0, 12.0
 mus = {'intro': '', 'outro': '', 'bed': ''}
-if (RAW / 'intro_raw.mp3').exists():
+if not FRYS and (RAW / 'intro_raw.mp3').exists():
     mus['intro'] = music_file('intro', ['-i', str(RAW / 'intro_raw.mp3'), '-t', str(INTRO_LEN),
                                         '-af', f'afade=t=in:d=0.4,afade=t=out:st={INTRO_LEN - 3.5}:d=3.5'], 128)
-if (RAW / 'outro_raw.mp3').exists():
+if not FRYS and (RAW / 'outro_raw.mp3').exists():
     D = duration(RAW / 'outro_raw.mp3'); st = max(0, D - OUTRO_LEN)
     mus['outro'] = music_file('outro', ['-ss', f'{st:.2f}', '-i', str(RAW / 'outro_raw.mp3'),
                                         '-af', f'afade=t=in:d=1.5,afade=t=out:st={OUTRO_LEN - 2.5}:d=2.5'], 128)
@@ -496,9 +510,10 @@ JUL_CLIPS = {  # (fil, start, slut, fade ind, fade ud)
     'alma_intro': ('alma_tema.mp3', 0.0, 14.0, 0.05, 1.5),              # Alma: glad dagmusik, ikke godnat
     'alma_outro': ('alma_tema.mp3', 44.0, None, 1.0, 0),                # Alma: slutningen af temaet
 }
+if FRYS: mus = dict(LIVE['music'])  # al gammel musik ordret fra live
 for k, (f, a, b, fi, fo) in JUL_CLIPS.items():
     src = MUSIK / f
-    if not src.exists(): continue
+    if not src.exists() or (FRYS and k in mus): continue
     D = duration(src)
     if a is None: a = max(0, D - 22)
     end = b if b is not None else D
@@ -508,7 +523,7 @@ for k, (f, a, b, fi, fo) in JUL_CLIPS.items():
 
 godnat = []
 GN = HERE / 'godnat'
-for i in range(10):
+for i in ([] if FRYS else range(10)):
     pair = [GN / f'godnat_{i}_{o}.wav' for o in (0, 1)]
     if not all(f.exists() for f in pair):  # repoet har hilsnerne som mp3 i godnat/
         pair = [HERE.parent / 'godnat' / f'godnat_{i}_{o}.mp3' for o in (0, 1)]
@@ -520,6 +535,8 @@ for i in range(10):
                         '-ac', '1', '-ar', '24000', '-b:a', '64k', str(out)], check=True)
         row.append({'src': uri(out.read_bytes(), 'audio/mpeg'), 'dur': round(duration(out), 2)})
     godnat.append(row)
+if FRYS:
+    books, julBooks, julDoors, julBanner, godnat = LIVE['books'], LIVE['julBooks'], LIVE['julDoors'], LIVE['julBanner'], LIVE['goodnights']
 print('godnat-hilsner:', len(godnat), 'musik:', [k for k, v in mus.items() if v])
 
 html = ORIG.read_text(encoding='utf-8')

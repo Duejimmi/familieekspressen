@@ -19,6 +19,7 @@ STYLE = ("Du er en dansk skuespiller, der læser et afsnit af en eventyrlig lydb
  "Afsnittet begynder med en glad velkomst og en kort opsummering ('Sidst …'); læs den i et lidt hurtigere, fortroligt tempo, og hold så en tydelig pause, før historien begynder. "
  "Er teksten et kort spørgsmål til barnet med to muligheder, så læs det nysgerrigt og indbydende med en tydelig pause før hver mulighed. "
  "Navne: Alma udtales AL-ma, Pjuske udtales PJUS-ke, Ebbe udtales EB-be, Dunne udtales DUN-ne, Gustav udtales GU-stav, Inger udtales ING-er.")
+STYLE += (' ' + os.environ['EKSTRA_STIL']) if os.environ.get('EKSTRA_STIL') else ''  # ekstra instrukser, fx til Lite-modellen
 env = dict(os.environ, GEMINI_API_KEY='dummy')
 
 def chunks(text, maxw=350):
