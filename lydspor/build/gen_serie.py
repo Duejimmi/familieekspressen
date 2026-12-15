@@ -94,7 +94,7 @@ def voice(text, d, ep):
     """Indtal en tekst i bidder i mappen d. Returnerer planen: bidder og sange i rækkefølge."""
     # <sang navn> deler afsnittet; sangen sættes ind i appen-bygningen (build.py), ikke her
     # <billede navn> og <lyd navn> markerer billedskift og lydeffekter; de læses ikke op og påvirker ikke bidderne
-    text = re.sub(r'\n\n<(?:billede|lyd) [\w-]+>[ \t]*(?=\n)', '', text)
+    text = re.sub(r'\n\n<(?:billede|lyd|husk|stjerne) [\w -]+>[ \t]*(?=\n)', '', text)
     sections = re.split(r'\n\s*<sang ([\w-]+)>\s*\n', text)
     plan, i = [], 0
     for k, sec in enumerate(sections):
@@ -107,11 +107,17 @@ def voice(text, d, ep):
     return plan
 
 
-for f in sorted(SRC.glob(os.environ.get('SERIE_GLOB', '*.txt'))):
-    ep = f.stem
-    if only and ep not in only: continue
+VARIANT = re.compile(r'\{([^|{}]*)\|([^|{}]*)\}')
+def varianter(ep, raw):
+    """{a|b} i manus (fx føllets navn): afsnittet indtales i to udgaver, ep (a) og ep_2 (b). Appen vælger ud fra lytterens valg."""
+    if not VARIANT.search(raw): return [(ep, raw)]
+    return [(ep, VARIANT.sub(lambda m: m.group(1), raw)), (ep + '_2', VARIANT.sub(lambda m: m.group(2), raw))]
+
+
+for f, ep, raw in [(f, e, r) for f in sorted(SRC.glob(os.environ.get('SERIE_GLOB', '*.txt')))
+                   for e, r in varianter(f.stem, f.read_text(encoding='utf-8'))]:
+    if only and ep not in only and f.stem not in only: continue
     d = OUT/ep; d.mkdir(exist_ok=True)
-    raw = f.read_text(encoding='utf-8')
     noder = jul_noder(raw)
     if noder is None:
         plan = voice(raw, d, ep)

@@ -78,11 +78,14 @@ Lytteren er Majas makker og bestemmer med. **Valgene tæller hele vejen:** Det f
    - **Flest tålmodigheds-stjerner:** Morfar giver Maja føllet. »Det er dit nu. For altid.«
    - **Lige mange:** Den store fest på Æblegården, hvor alle får en rosette, selv Pjok.
 
-## Teknik (skal bygges, før afsnit 2)
+## Teknik (bygget 15/12)
 
-- **Varianter i manus:** `{Kanel|Stjerne}` i teksten. `gen_serie.py` indtaler bidder med navnet i to udgaver, og appen afspiller den, der passer til lytterens valg fra afsnit 1.
-- **Hukommelse:** Ny localStorage-nøgle `lydspor.serier.v1` med valget af føl og stjernerne pr. afsnit. De eksisterende nøgler røres ikke.
-- **Stjerner:** Hver slutning i `afsnit.json`/manus får et mærke (`<stjerne omsorg>`). Afsnit 20 vælger selv slutningen ud fra tavlen, men lytteren kan stadig vælge undervejs.
+- **Varianter i manus:** `{Kanel|Stjerne}`, `{han|hun}` osv. Afsnittet indtales i to udgaver (`aebleNN` og `aebleNN_2`), og appen afspiller den, der passer til valget fra afsnit 1. Uden valg spilles Kanel-udgaven.
+- **Billeder med føllet:** samme navn med `_{k|s}` (fx `aeble02_c_{k|s}` → `aeble02_c_k` / `aeble02_c_s`).
+- **Hukommelse:** localStorage-nøglen `lydspor.serier.v1` gemmer føl og stjerner pr. afsnit. De gamle nøgler røres ikke.
+- **Markeringer:** `<husk foel kanel>` i del `kanel` (afsnit 1) og `<stjerne omsorg|mod|taalmodighed>` i hver slutning. Fordelingen i afsnit 1–5 er 7 tålmodighed, 7 omsorg og 6 mod.
+- **Afsnit 20:** skal vælge slutning ud fra tavlen. Det kræver en lille udvidelse: en del, der afspilles automatisk efter flest stjerner. Den bygges, når vi når dertil.
+- **Stemme:** Laomedeia. **Tema:** `musik/aeble_tema.mp3` (intro 0–15 s, outro fra 46 s).
 
 ## Billeder
 

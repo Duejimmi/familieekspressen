@@ -2,15 +2,22 @@
   "id": "aeble",
   "series": "Æblegårdens Stutteri",
   "short": "Æblegården",
+  "voice": "Laomedeia",
+  "valg": {
+    "foel": [
+      "kanel",
+      "stjerne"
+    ]
+  },
   "order": 5,
   "cover": "aeble_cover.webp",
   "sound": "skov",
   "tema": "aeble_tema.mp3",
   "intro": [
     0.0,
-    14.0
+    15.0
   ],
-  "outro": 44.0,
+  "outro": 46.0,
   "eps": [
     {
       "ep": 1,

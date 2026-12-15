@@ -14,6 +14,12 @@ PIECES = {
  'agent_tema': COMMON + "Series: a secret spy school for kids hidden under an old candy shop. "
    "Cheeky retro spy theme: walking upright bass, muted trumpet, snappy brushed drums, pizzicato strings, a sly baritone guitar riff "
    "and a tick-tock woodblock, playful and mysterious, with a little 'ta-daa' sting at the end. Fun, never scary.",
+ 'aeble_tema': COMMON + "Series: a cosy, sunny horse series on a small Danish apple farm with a little stud farm, a girl of nine and her newborn foal. "
+   "Warm, joyful Nordic folk theme: lively fiddle melody, fingerpicked acoustic guitar, a little accordion, light hand-claps "
+   "and a gentle trotting-hooves rhythm on woodblocks, bright spring morning feeling, apple blossoms and sunshine, heart-warming and cheerful.",
+ 'aeble_tema_b': COMMON + "Series: a cosy, sunny horse series on a small Danish apple farm, a girl and her foal. "
+   "Heart-warming pastoral folk theme in a gentle canter rhythm (3/4 or 6/8): sweet violin and flute melody, acoustic guitar and harp, "
+   "soft brushed percussion like hoofbeats in the grass, warm strings swelling in the middle, sunny, happy and tender, like a summer day in the meadow.",
  'doer_tema': COMMON + "Series: a magical thirteenth door in an old apartment stairwell that appears when the tower clock strikes nine. "
    "Enchanting, slightly mysterious fairytale theme: celesta and music-box melody over warm strings and harp, a soft ticking clock rhythm, "
    "a deep single bell chime at the start and the end, wondering and magical, cosy-mysterious, never frightening.",

@@ -37,6 +37,13 @@ Spørg kort om det, der mangler, og foreslå så 2–4 idéer med en anbefaling:
 
 **Miniserie udgivet (15/12):** »Alma og Skovens Hjælpeklokke« til Vera (6 år), 4 afsnit. Appen har nu menuen Forside / Serier / Godnat / Mit bibliotek. Se `miniserier/alma/KONCEPT.md`.
 
+**Stemmer (15/12):** Øen = Sulafat, Agentskolen = Fenrir, Døren = Achernar, Æblegården = Laomedeia (feltet `voice` i `afsnit.json`). Alma = Aoede. Afsnit 1 af de tre serier er indtalt rent. Billedpakkerne er sendt; venter på zip-filer fra ChatGPT.
+
+**Æblegårdens Stutteri (15/12), 6–9 år, `miniserier/aeblegaarden/`:** Hyggelig hesteserie, ikke godnat. Sæson 1 = 20 afsnit; manus til 1–5 er skrevet. Billedpakke: `miniserier/billeder-pakke-aeblegaarden.md`. Nyt i manus og app:
+- `{a|b}` i manus = to udgaver (her Kanel|Stjerne, han|hun). `gen_serie.py` indtaler afsnittet som `<id>` og `<id>_2`; `build.py` lægger udgave 2 i bogens `vars`, og appen vælger ud fra lytterens valg (`valg` i `afsnit.json`). Indtal begge: `indtal_rent.py ... aeble02 aeble02_2`.
+- `<husk foel kanel>` i en del gemmer et valg; `<stjerne omsorg|mod|taalmodighed>` i en slutning giver en stjerne. Begge læses ikke op.
+- Appen gemmer valg og stjerner i den nye nøgle `lydspor.serier.v1` (de tre gamle nøgler er urørte) og viser »Din stald« på seriesiden.
+
 **Nye serier i gang (15/12), 6–8 år:** »Øen uden voksne« (`miniserier/oeen/`), »Agentskolen« (`miniserier/agentskolen/`) og »Den trettende dør« (`miniserier/doer13/`). Hver har en `SERIEBIBEL.md` med figurer, regler og masterplan for sæson 1 (6 afsnit, 2 valg og 4 slutninger, ca. 6–7 min pr. vej). Serierne er åbne for nye sæsoner. Figurark, forsider og faste steder er bestilt i `miniserier/billeder-pakke-nye-serier.md`. Næste skridt: manus til afsnit 1 af hver serie. `build.py` henter nu alle miniserier automatisk: én mappe pr. serie i `miniserier/<navn>/` med `afsnit.json` (id, titel, kort navn, rækkefølge, forside, tema og afsnit med `season`). Lyd ligger i `LYDSPOR_SERIEWAV/<afsnit-id>/`. En serie vises først, når mindst ét afsnit har lyd. Afsnits-id'er må aldrig ændres, for det gemte fremskridt hænger på dem.
 
 **Ventende idé (aftalt 15/12, svar mangler):** en mysterieserie til Esther på 6 afsnit à ca. 10 min. Fire forslag:
