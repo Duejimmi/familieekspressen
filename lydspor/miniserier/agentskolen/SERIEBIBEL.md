@@ -55,6 +55,14 @@ Malou løser koden på bagsiden af en mælkekarton og bliver hentet en mørk tir
 - **Sæson 3 »Udvekslingen«:** Agenter fra en skole i Norge kommer på besøg. Er de venner eller fjender?
 - Enkeltstående »mission-afsnit« kan altid lægges ind mellem sæsonerne.
 
+## Samling: »Agentmærker« (ny)
+
+- Hver slutning giver ét **mærke**: `kode` (Kodemærket), `gadget` (Skruenøglen), `hukommelse` (Fotografens øje), `mod` (Løvemærket), `list` (Skyggemærket, sjælden: bag de snedigste valg).
+- **Rang** efter antal mærker i alt: 0 Kadet, 3 Spejder, 6 Agent, 10 Specialagent, alle Mesteragent. Appen viser »Din rang: Spejder · x af y mærker«.
+- Kodeordet i slutningen af hvert afsnit bevares og står i appen under mærkerne.
+- Ep1: følg katten giver `mod`/`list`, tæl krukkerne giver `kode`/`hukommelse`.
+- Planlagt for ep2–5: 2 Første dag (`hukommelse`, `mod`, `gadget`, `list`), 3 Usynligt blæk (`kode`, `gadget`, `hukommelse`, `list`), 4 Museet (`mod`, `list`, `kode`, `gadget`), 5 Forræderen (`hukommelse`, `kode`, `list`, `mod`).
+
 ## Billeder
 
 Se den samlede billedpakke: `miniserier/billeder-pakke-nye-serier.md`. Prefix: `agent_`.

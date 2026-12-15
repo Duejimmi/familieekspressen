@@ -56,6 +56,13 @@ Theo får hjælp af nabopigen Asta, der har boet i opgangen hele sit liv, og af 
 - **Hver verden kan bruges igen** i nye eventyr (fx tilbage til Papirbyen i en vinterudgave).
 - Enkeltstående »én nat, én dør«-afsnit kan altid lægges ind.
 
+## Samling: »Nøgleringen« (ny)
+
+- Hver verden giver én **nøgle** til Theos nøglering. Nøglen afhænger af vejen: `messing`, `glas`, `papir`, `soelv`, `jern`, og den sjældne `guld` bag de modigste valg (fx at blive til sidste klokkeslag).
+- Appen viser »Nøgleringen: x af y nøgler«. Hr. Holm siger i ep6, at nøglerne passer til »de andre døre« (krog til sæson 2).
+- Ep1: den hviskende bog giver `glas`/`papir`, bogstigen giver `messing`/`guld`.
+- Planlagt for ep2–5: 2 Papirbyen (`papir`, `glas`, `soelv`, `guld`), 3 Havet på loftet (`soelv`, `glas`, `jern`, `messing`), 4 Uret der gik baglæns (`messing`, `jern`, `guld`, `papir`), 5 Skyggernes marked (`jern`, `soelv`, `glas`, `guld`).
+
 ## Billeder
 
 Se den samlede billedpakke: `miniserier/billeder-pakke-nye-serier.md`. Prefix: `doer_`.

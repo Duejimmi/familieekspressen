@@ -148,3 +148,7 @@ TTS_BATCH=1 python3 -I build/gen_serie.py miniserier/alma/afsnit <wavmappe> alma
 - Udgiv på Netlify med `Authorization: Bearer dummy` (se README). Tjek bagefter, at den live `index.html` er identisk med bygningen. Netlify tilføjer kun sit badge-script til sidst.
 - Netlify-mærket »Powered by Netlify« må ikke skjules.
 - Commit og push til repoet bagefter, og opdatér README/PLAN.
+
+## Samlinger i de tre nye serier (planlagt, dec 2026)
+
+Øen = »Idas notesbog« (fund), Agentskolen = »Agentmærker« (mærker og rang), Døren = »Nøgleringen« (nøgler). Detaljer står i hver SERIEBIBEL under »Samling«. Teknik: samme `<stjerne slags>`-tag som Æblegården, men med labels og titel fra en `samling`-blok i afsnit.json. `stald()` i build.py skal gøres generel. Ep2–5 er endnu ikke skrevet.

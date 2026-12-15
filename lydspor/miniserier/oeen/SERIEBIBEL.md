@@ -54,6 +54,14 @@ Børnene må klare sig selv: finde vand, mad og ly og lave et signal. Undervejs 
 - **Sæson 3 »Vinterøen«:** Isvinter, frossen bugt og et skibsvrag.
 - Hver ø kan være en ny sæson. Nye børn kan komme til (fx Bastians storebror).
 
+## Samling: »Idas notesbog« (ny)
+
+- Hver slutning giver ét **fund**, som Ida tegner ind i sin notesbog. Afsnittets skat (rebet, flasken osv.) får man på alle veje. Fundet afhænger af vejen.
+- Fund-slags (tag `<stjerne slags>`): `rav` (ravsten), `fjer` (Kaptajnens fjer), `glas` (havglas), `sneglehus`, `kort` (en ny bid af Idas ø-kort), `signe` (en løs side fra Signes dagbog, sjælden og bag modige valg).
+- Ep1: start→lejr giver `rav`/`sneglehus`, klit giver `kort`/`fjer`.
+- Appen viser »Idas notesbog: x af y fund« på seriesiden. Alle veje giver noget, men ikke det samme. Lyt igen for at fylde bogen.
+- Planlagt for ep2–5: 2 Vand (`glas`, `fjer`, `kort`, `rav`), 3 Fyrtårnet (`signe`, `kort`, `sneglehus`, `glas`), 4 Lysene i vandet (`signe`, `rav`, `fjer`, `glas`), 5 Signalet (`kort`, `signe`, `sneglehus`, `fjer`).
+
 ## Billeder
 
 Se den samlede billedpakke: `miniserier/billeder-pakke-nye-serier.md`. Prefix: `oe_`.
