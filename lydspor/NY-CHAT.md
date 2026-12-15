@@ -35,7 +35,7 @@ Spørg kort om det, der mangler, og foreslå så 2–4 idéer med en anbefaling:
 4. **Genre og tone:** eventyr, humor, mysterium eller dyr. Det skal være trygt til sengetid og slutte roligt.
 5. **Billeder:** Skal der en billedpakke til ChatGPT med forside og scenebilleder?
 
-**Miniserie i gang (15/12):** »Alma og Skovens Hjælpeklokke« til Vera (6 år). Se `miniserier/alma/KONCEPT.md`.
+**Miniserie udgivet (15/12):** »Alma og Skovens Hjælpeklokke« til Vera (6 år), 4 afsnit. Appen har nu menuen Forside / Serier / Godnat / Mit bibliotek. Se `miniserier/alma/KONCEPT.md`.
 
 **Ventende idé (aftalt 15/12, svar mangler):** en mysterieserie til Esther på 6 afsnit à ca. 10 min. Fire forslag:
 

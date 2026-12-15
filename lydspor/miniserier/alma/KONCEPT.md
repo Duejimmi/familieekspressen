@@ -45,3 +45,5 @@ Alma (6 år, opdigtet) er på sommerferie hos mormor i et lille rødt hus ved sk
 - 15/12: figurark valgt (variant 3). Manus til afsnit 2–4 og billedpakke 2–4 skrevet. Hver vej varer ca. 5–5,5 min.
 - Bemærk: Gustavs historie er ændret i forhold til planen. Han tabte selv lanternen, og ingen stjal den. Gaverne er fløjtenød, andefjer og glimtesten, og alle bruges i afsnit 3–4. Mormor hed »lille Inger«, og hendes musveninde Pjuskine var Pjuskes oldemor.
 - Næste skridt: Jimmi læser manus og laver billederne. Derefter indtaling, ny serie-sektion i `build.py` (på samme mønster som `julBooks`, julekalenderen røres ikke), test og udgivelse.
+- 15/12: **Udgivet.** Alle 4 afsnit er online under Serier → Alma → Sæson 1 med 59 billeder fra ChatGPT. Afsnit 1 er indtalt med den fulde model, afsnit 2–4 med Lite (Jimmis valg). Alle bidder er lyttet igennem af Gemini: 10/10, intet mangler. Lyd-backup ligger i `lyd/`.
+- Senere: Afsnit 2–4 kan tages om med den fulde model via Batch (`TTS_BATCH=1`). En første Batch-prøve havde dog fejl i 4 af 33 bidder, bl.a. hvor instruksen blev læst op. Lyt efter med `tjek_lyd.py`, før de tages i brug.
