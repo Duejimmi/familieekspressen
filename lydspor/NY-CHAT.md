@@ -70,8 +70,38 @@ Det er også uafklaret, om hovedpersonen skal være opdigtet eller Esther selv. 
   - valg via `=== del ===`, `<valg>`, `* tekst -> del`, `</valg>` og `<videre del>`
 - Indtal med `build/gen_jul.py`. Sange laves med `build/gen_jul_sange.py` (Lyria 3 Pro). Effekter er CC0-lyde i `musik/effekter/`, med kilder i `KILDER.md`.
 - En ny serie kræver nye felter i `build.py`. I dag er `julBooks`/`julDoors` skrevet til julekalenderen. Byg en ny serie på samme mønster, og lad julekalenderen være, som den er.
+- Miniserier (fx Alma, `miniserier/alma/`) indtales med `build/gen_serie.py` og bygges som `almaBooks`. De er ikke godnat: ingen godnat-hilsen og ingen sange midt i. Kun et kort tema (`musik/alma_tema.mp3`) før og efter.
 
 **Tjek oplæsningen før bygning:** Lyt hver bid igennem mod manus. Det blev gjort med Gemini (»mangler/ekstra/engelsk/kvalitet«) og Whisper. Tag bidder med sprungne replikker om.
+
+## Standard fremover: frys det, der er online (fra 15/12)
+
+Byg aldrig godnathistorier, julekalender, musik eller godnat-hilsner om, når du kun tilføjer nyt eller ændrer appens kode. Hent dem ordret fra den side, der er online. Så forbliver alt det gamle byte-identisk, og du slipper for wav-filer, effekt-tider og 1 times genberegning.
+
+```
+python3 -I build/hent_live.py <tmp>                      # live.html + livefiles.json
+LYDSPOR_FRYS=<tmp>/live.html LYDSPOR_ASSETS=<site> LYDSPOR_ALMAWAV=<almawav> \
+  python3 -I build/build.py build/app-skabelon.html tekster <tom> <tom> <site>/index.html
+python3 -I build/pwa.py <site>
+python3 -I build/udgiv_frys.py <site> <tmp>/livefiles.json          # prøvekørsel: viser nye/ændrede filer
+python3 -I build/udgiv_frys.py <site> <tmp>/livefiles.json --kør    # udgiver; ingen filer online forsvinder
+```
+
+- Tjek efter bygning, at `books`, `julBooks`, `julDoors`, `julBanner`, `goodnights` og al gammel musik er identiske med live (scriptet printer `frys: genbruger …`).
+- Ved test lokalt: hent de gamle `filer/` fra siden ned i en kopi, ellers får testen 404 på gammel lyd.
+- Den fulde byg-vej herunder bruges kun, hvis noget gammelt selv skal ændres.
+
+## Indtaling via Batch API (fra 15/12)
+
+Gemini Batch API går uden om dagsgrænsen på 100 oplæsninger og koster det halve. Den er testet med `gemini-3.8-flash-tts`: direkte kald gav 429, men Batch virkede.
+
+```
+TTS_BATCH=1 python3 -I build/gen_serie.py miniserier/alma/afsnit <wavmappe> alma02 alma03
+```
+
+- Instruksen sendes som `### DIRECTOR'S NOTES` + `### TRANSCRIPT`. Ellers læser modellen instruksen højt (testet).
+- Svartid ca. 2–10 min. Færdige bidder springes over ved genkørsel.
+- `EKSTRA_STIL="…"` lægger ekstra instrukser til stilen (fx mere levende eller blødere).
 
 ## Bygning fra repoet
 

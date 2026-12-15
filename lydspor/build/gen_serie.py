@@ -33,7 +33,11 @@ def chunks(text, maxw=350):
     if cur: out.append(cur)
     return out
 
+BATCH = os.environ.get('TTS_BATCH')  # 1 = send alle bidder via Gemini Batch API (uden om dagsgrænsen, halv pris)
+JOBS = []
+
 def tts(text, wav):
+    if BATCH: JOBS.append((text, wav)); return
     tmp = wav.with_suffix('.txt'); tmp.write_text(text, encoding='utf-8')
     for _ in range(30):
         r = subprocess.run([sys.executable,'-X','utf8',str(TTS),'generate','--file',str(tmp),'--voice',VOICE,
@@ -77,8 +81,8 @@ def voice_one(c, w, label):
     m = w.with_suffix('.model'); have = m.read_text().strip() if m.exists() else 'gemini-3.8-flash-tts'
     stale = os.environ.get('FORCE_MODEL_MATCH') and have != MODEL  # erstat midlertidige lite-bidder
     if stale or not (w.exists() and t.exists() and t.read_text(encoding='utf-8') == c):
-        w.unlink(missing_ok=True); tts(c, w); time.sleep(1)
-        print(f'ok {label} ({len(c.split())} ord)', flush=True)
+        w.unlink(missing_ok=True); tts(c, w); time.sleep(0 if BATCH else 1)
+        print(f'{"kø" if BATCH else "ok"} {label} ({len(c.split())} ord)', flush=True)
 
 
 def voice(text, d, ep):
@@ -122,3 +126,40 @@ for f in sorted(SRC.glob(os.environ.get('SERIE_GLOB', 'alma*.txt'))):
         res[name] = r
     (d/'plan.json').write_text(json.dumps({'nodes': res}, ensure_ascii=False), encoding='utf-8')
     print(f'FÆRDIG {ep}: dele {", ".join(f"{k} ({len([p for p in v["plan"] if "wav" in p])})" for k, v in res.items())}', flush=True)
+
+
+def run_batch(jobs, size=8):
+    """Gemini Batch API: instruksen står som DIRECTOR'S NOTES, så den ikke læses op (testet 15/12)."""
+    import base64, requests
+    api = 'https://generativelanguage.googleapis.com/v1beta'
+    hdr = {'x-goog-api-key': 'dummy', 'Content-Type': 'application/json'}
+    gc = {'responseModalities': ['AUDIO'], 'speechConfig': {'voiceConfig': {'prebuiltVoiceConfig': {'voiceName': VOICE}}}}
+    groups = [jobs[i:i + size] for i in range(0, len(jobs), size)]
+    names = []
+    for g in groups:
+        reqs = [{'request': {'contents': [{'parts': [{'text': "### DIRECTOR'S NOTES\n" + STYLE + "\n\n### TRANSCRIPT\n" + t}]}],
+                             'generationConfig': gc}, 'metadata': {'key': str(k)}} for k, (t, w) in enumerate(g)]
+        r = requests.post(f'{api}/models/{MODEL}:batchGenerateContent', headers=hdr, timeout=120,
+                          json={'batch': {'display_name': 'lydspor-serie', 'input_config': {'requests': {'requests': reqs}}}})
+        r.raise_for_status(); names.append(r.json()['name']); print('batch sendt', names[-1], len(g), 'bidder', flush=True)
+    failed = 0
+    for name, g in zip(names, groups):
+        while True:
+            d = requests.get(f'{api}/{name}', headers=hdr, timeout=300).json()
+            st = d['metadata']['state']
+            if st not in ('BATCH_STATE_PENDING', 'BATCH_STATE_RUNNING'): break
+            time.sleep(20)
+        out = d.get('response', {}).get('inlinedResponses', {}).get('inlinedResponses', [])
+        for x in out:
+            t, w = g[int(x['metadata']['key'])]
+            try:
+                raw = base64.b64decode(x['response']['candidates'][0]['content']['parts'][0]['inlineData']['data'])
+            except (KeyError, IndexError):
+                failed += 1; print('FEJL', w, x.get('error'), flush=True); continue
+            w.write_bytes(raw); w.with_suffix('.txt').write_text(t, encoding='utf-8'); w.with_suffix('.model').write_text(MODEL)
+            print('ok', w.parent.name + '/' + w.name, flush=True)
+        if st != 'BATCH_STATE_SUCCEEDED' or len(out) < len(g): failed += len(g) - len(out); print('batch', name, st, flush=True)
+    if failed: sys.exit(f'{failed} bidder fejlede – kør scriptet igen (færdige bidder springes over)')
+
+
+if JOBS: run_batch(JOBS)
