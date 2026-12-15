@@ -37,6 +37,8 @@ Spørg kort om det, der mangler, og foreslå så 2–4 idéer med en anbefaling:
 
 **Miniserie udgivet (15/12):** »Alma og Skovens Hjælpeklokke« til Vera (6 år), 4 afsnit. Appen har nu menuen Forside / Serier / Godnat / Mit bibliotek. Se `miniserier/alma/KONCEPT.md`.
 
+**Nye serier i gang (15/12), 6–8 år:** »Øen uden voksne« (`miniserier/oeen/`), »Agentskolen« (`miniserier/agentskolen/`) og »Den trettende dør« (`miniserier/doer13/`). Hver har en `SERIEBIBEL.md` med figurer, regler og masterplan for sæson 1 (6 afsnit, 2 valg og 4 slutninger, ca. 6–7 min pr. vej). Serierne er åbne for nye sæsoner. Figurark, forsider og faste steder er bestilt i `miniserier/billeder-pakke-nye-serier.md`. Næste skridt: manus til afsnit 1 af hver serie. Byg-sektionen i `build.py` skal gøres generisk (én loader for alle miniserier) i stedet for kun Alma.
+
 **Ventende idé (aftalt 15/12, svar mangler):** en mysterieserie til Esther på 6 afsnit à ca. 10 min. Fire forslag:
 
 - »Kodebogen« (anbefalet)
