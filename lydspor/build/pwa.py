@@ -33,7 +33,7 @@ def icon(size):
 for n in (180, 192, 512):
     icon(n).save(D / f'ikon-{n}.png')
 (D / 'manifest.webmanifest').write_text(json.dumps({
-    'name': 'Lydspor · Godnathistorier', 'short_name': 'Lydspor', 'lang': 'da',
+    'name': 'Lydspor', 'short_name': 'Lydspor', 'lang': 'da',
     'start_url': './', 'scope': './', 'display': 'standalone', 'orientation': 'any',
     'background_color': '#0c142a', 'theme_color': '#0c142a',
     'icons': [{'src': 'ikon-192.png', 'sizes': '192x192', 'type': 'image/png'},

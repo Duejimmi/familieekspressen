@@ -73,7 +73,7 @@ Nu lå bladbåden ved bredden. Dunne sad helt stille og kiggede ud over vandet. 
 
 »Hvordan kommer vi derud?« spurgte Pjuske.
 
-Skal de puste båden ud over søen? Eller skal Alma trække den med et langt græsstrå?
+Hvordan skal båden komme ud på søen? Skal de puste den ud over vandet? Eller skal Alma trække den med et langt græsstrå?
 
 <valg>
 * Puste båden ud -> puste
