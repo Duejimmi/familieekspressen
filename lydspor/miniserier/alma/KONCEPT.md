@@ -17,7 +17,7 @@ Alma (6 år, opdigtet) er på sommerferie hos mormor i et lille rødt hus ved sk
 - 4 afsnit. Hver vej igennem et afsnit varer 5–6 min (ca. 800 ord).
 - Hvert afsnit: start → **valg 1** → 2 veje → **valg 2** → 4 slutninger → fælles afslutning (`<videre slut>`). Den røde tråd hænger derfor sammen, uanset hvad man vælger.
 - Fortæller: Aoede, med samme stil som julekalenderen, men lidt mere livlig.
-- Billeder: forside + ca. 15 pr. afsnit. Hver vej viser ca. 9–10 billeder. I alt ca. 60, fordelt på 4 pakker.
+- Billeder: 15 pr. afsnit (afsnit 1 har også seriens forside), og hver vej viser ca. 9 billeder. I alt 59 plus figurark, fordelt på 4 pakker. Stil: figurark variant 3 »gyldent lys« (`billeder/alma_figurer.png`).
 - Manus i samme format som julekalenderen (`=== del ===`, `<valg>`, `<videre>`, `<billede>`).
 
 ## Afsnit
@@ -26,15 +26,22 @@ Alma (6 år, opdigtet) er på sommerferie hos mormor i et lille rødt hus ved sk
    - Valg 1: spørg dyrene / Pjuske snuser.
    - Valg 2: sten eller stub / bakke eller bæk.
    - Gave: en fløjtenød. Uglen fortæller om den forsvundne lanterne.
-2. **Ællingen der ikke turde:** En lille ælling tør ikke svømme med de andre. Alma fortæller, at hun selv er bange for mørke.
-   - Valg: hvordan de hjælper (en bladbåd eller et lille vandløb at øve i).
-   - Gave: en fjer. Ved søen finder de et spor efter lanternen.
-3. **Grævlingens briller:** Den gamle grævling virker sur, men han er ked af det, fordi hans briller er gået i stykker.
-   - Valg: lav nye briller / hjælp ham at se på anden måde.
-   - Gave: et glimtende stykke glas. Han har set, hvem der tog lanternen.
-4. **Måneskinsfesten:** De finder lanternen og tænder den (ildfluer eller månen i søen). Der er fire forskellige fester. Mormor kommer med, og hendes hemmelighed bliver afsløret.
+2. **Ællingen der ikke turde** ✍️ (`afsnit/alma02.txt`): Ællingen Dunne tør ikke svømme. Alma fortæller, at hun selv er bange for mørke.
+   - Valg 1: bladbåd / vandhul.
+   - Valg 2: puste eller trække med græsstrå / frøens svømmetime eller Alma vader ud.
+   - Gave: en andefjer. Ved søen finder de grævlingespor og et stykke rødt glas fra lanternen.
+3. **Grævlingens briller** ✍️ (`afsnit/alma03.txt`): Den gamle grævling Gustav virker sur, men han er ked af det. Hans briller er gået i stykker, og han tabte selv lanternen.
+   - Valg 1: lav nye briller / vær hans øjne.
+   - Valg 2: mormors skur (mormor giver sine gamle briller, et hint) eller dugdråber / Ebbes fløjtenød eller andefjeren.
+   - Gave: en glimtesten. Lanternen er fundet, men skal tændes med noget, der lyser af sig selv.
+4. **Måneskinsfesten** ✍️ (`afsnit/alma04.txt`): Mormor går med i skoven.
+   - Valg 1: ildfluer / månens lys.
+   - Valg 2: synge eller glimtestenen / sejle på søen eller op i det højeste træ.
+   - Fire forskellige fester. Uglen genkender »lille Inger«, og mormors hemmelighed bliver afsløret.
 
 ## Status
 
 - 15/12: koncept, manus til afsnit 1 og billedpakke 1 skrevet. Venter på Jimmis rettelser og billeder fra ChatGPT.
-- Når afsnit 1 er godkendt: afsnit 2–4 og pakke 2–4. Derefter indtaling, ny serie-sektion i `build.py` (på samme mønster som `julBooks`, julekalenderen røres ikke), test og udgivelse.
+- 15/12: figurark valgt (variant 3). Manus til afsnit 2–4 og billedpakke 2–4 skrevet. Hver vej varer ca. 5–5,5 min.
+- Bemærk: Gustavs historie er ændret i forhold til planen. Han tabte selv lanternen, og ingen stjal den. Gaverne er fløjtenød, andefjer og glimtesten, og alle bruges i afsnit 3–4. Mormor hed »lille Inger«, og hendes musveninde Pjuskine var Pjuskes oldemor.
+- Næste skridt: Jimmi læser manus og laver billederne. Derefter indtaling, ny serie-sektion i `build.py` (på samme mønster som `julBooks`, julekalenderen røres ikke), test og udgivelse.

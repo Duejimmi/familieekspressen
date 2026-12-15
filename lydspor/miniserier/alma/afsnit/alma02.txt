@@ -1,0 +1,210 @@
+=== start ===
+
+Velkommen til Alma og Skovens Hjælpeklokke. Andet afsnit. Ællingen der ikke turde.
+
+<short pause>
+
+Sidst fandt Alma en gammel messingklokke i mormors skur. Hun mødte den lille mus Pjuske, og hun hjalp egernet Ebbe med at finde sine nødder. Ebbe gav hende en lille fløjtenød. Og den gamle ugle fortalte, at skovens festlanterne er forsvundet. Om to dage er der Måneskinsfest.
+
+<short pause>
+
+<billede alma02_b>
+
+Næste morgen sad Alma ved mormors køkkenbord og spiste havregrød med rosiner. Pjuske sad gemt i hendes frakkelomme og fik også en rosin. Han spiste den, så det knasede.
+
+Pling-plong!
+
+Klokken ringede inde i lommen.
+
+»Hvad var det?« spurgte mormor.
+
+»Ingenting,« sagde Alma hurtigt. »Det var bare … min mave.«
+
+Mormor smilede. »Så må du hellere løbe ud og lege, skat.«
+
+<short pause>
+
+<billede alma02_c>
+
+Klokken førte dem ned til søen. Vandet glimtede i solen, og på søen svømmede en andemor med fem små ællinger efter sig. En, to, tre, fire. Og den femte?
+
+Den femte sad på bredden. Den var lille og gul og dunet, og den kiggede ned i vandet med store øjne.
+
+»Det er Dunne,« hviskede Pjuske. »Hun tør ikke svømme.«
+
+»Rap,« sagde Dunne stille. »Vandet er så stort. Og så vådt. Og hvad nu, hvis jeg synker?«
+
+<short pause>
+
+<billede alma02_d>
+
+Alma satte sig ved siden af hende i græsset.
+
+»Ved du hvad,« sagde hun. »Jeg er bange for mørke. Når mormor slukker lyset om aftenen, kniber jeg øjnene helt i. Så det er helt i orden at være bange.«
+
+Dunne kiggede op på hende. »Er du?«
+
+»Ja. Men man kan godt være bange og modig på samme tid,« sagde Alma. »Man skal bare starte med noget lille.«
+
+Pjuske nikkede så ivrigt, at hans agernhat faldt af. »Noget lille! Det er en god plan.«
+
+Hvordan skal de hjælpe Dunne? Skal de lave en båd af et stort åkandeblad, så hun kan sejle først? Eller skal de finde et lille, lavt vandhul, hvor hun kan øve sig?
+
+<valg>
+* Lav en bladbåd -> baad
+* Find et lille vandhul -> vandhul
+</valg>
+
+=== baad ===
+
+<billede alma02_baad_a>
+
+Alma vadede lidt ud i sine gummistøvler og hentede det største åkandeblad, hun kunne finde. Det var rundt og grønt og stort som en tallerken.
+
+»Værsgo,« sagde hun. »Din helt egen båd.«
+
+Dunne kravlede forsigtigt op på bladet. Det vippede lidt. Men det holdt. Pjuske hoppede op ved siden af hende. »Kaptajn Pjuske melder klar,« sagde han og gjorde honnør med sin lille pote.
+
+<short pause>
+
+<billede alma02_baad_b>
+
+Nu lå bladbåden ved bredden. Dunne sad helt stille og kiggede ud over vandet. Hendes søskende svømmede ude på søen og råbte: »Kom nu, Dunne!«
+
+»Hvordan kommer vi derud?« spurgte Pjuske.
+
+Skal de puste båden ud over søen? Eller skal Alma trække den med et langt græsstrå?
+
+<valg>
+* Puste båden ud -> puste
+* Trække med et græsstrå -> straa
+</valg>
+
+=== puste ===
+
+<billede alma02_puste>
+
+Alma lagde sig på maven på bredden. Hun tog en dyb indånding. Og så pustede hun. Fuuuuh!
+
+Bladbåden gled ud på søen. Pjuske jublede. Men så kom der en lille bølge. Båden vippede. Og plask! Dunne faldt i vandet.
+
+Alle holdt vejret.
+
+Men Dunne sank ikke. Hun flød. Lige så let som en lille gul fjer.
+
+»Jeg flyder!« råbte hun. »Jeg flyder jo af mig selv!« Og så begyndte hendes små fødder at padle helt af sig selv. Pjuske sad tilbage på bladet og var den eneste, der var våd.
+
+<videre slut>
+
+=== straa ===
+
+<billede alma02_straa>
+
+Alma fandt et langt, stærkt græsstrå. Hun bandt det fast i bladets stilk og trak båden langsomt langs bredden. Langsomt, langsomt.
+
+»Det går godt,« sagde Dunne. »Det går rigtig godt!«
+
+Så knækkede græsstrået. Snip.
+
+Men Dunne opdagede det slet ikke. Hun var så optaget af at kigge på fiskene i vandet, at hun stak fødderne ud over kanten og padlede. Båden sejlede videre. Helt af sig selv. Eller rettere: helt af Dunne selv.
+
+»Dunne,« sagde Alma. »Kig ned. Det er dig, der svømmer.«
+
+<videre slut>
+
+=== vandhul ===
+
+<billede alma02_vandhul_a>
+
+Lidt længere oppe ad bækken fandt de et lille vandhul. Det var så lavt, at vandet kun nåede op til Pjuskes knæ. Solen varmede det, så det var dejligt lunt.
+
+»Her kan ingen synke,« sagde Alma. »Ikke engang en mus.«
+
+Pjuske stak en tå i vandet. »Det kan jeg bekræfte,« sagde han.
+
+<short pause>
+
+<billede alma02_vandhul_b>
+
+Dunne stod på kanten af vandhullet og vippede frem og tilbage. Så hørte de et »kvæk« inde fra sivene. En lille, grøn frø kiggede frem.
+
+»Skal nogen lære at svømme?« spurgte frøen. »Jeg er skovens bedste svømmelærer.«
+
+Alma kiggede på sine gummistøvler. Hun kunne også selv vade ud først.
+
+Hvem skal hjælpe Dunne ud i vandet? Skal frøen give hende en svømmetime? Eller skal Alma tage støvlerne af og vade ud først?
+
+<valg>
+* Frøen giver svømmetime -> froe
+* Alma vader ud først -> vade
+</valg>
+
+=== froe ===
+
+<billede alma02_froe>
+
+»Svømmetime nummer et,« sagde frøen strengt. »Man sparker med benene. Sådan her.« Og så sparkede han med sine lange, grønne frøben. Splash, splash!
+
+Dunne prøvede at sparke som en frø. Men en ælling har ikke frøben. Hun drejede rundt i ring. Rundt og rundt og rundt.
+
+Alma og Pjuske grinede så meget, at de måtte holde sig på maven. Og så grinede Dunne også. Og mens hun grinede, glemte hun at være bange. Hendes små fødder padlede på ællingevis. Og hun svømmede. Lige ud.
+
+»Det var ikke min metode,« sagde frøen. »Men jeg giver dig et tolvtal alligevel.«
+
+<videre slut>
+
+=== vade ===
+
+<billede alma02_vade>
+
+Alma satte sig på en sten og trak støvlerne af. Så tog hun strømperne af. Så vadede hun ud i vandhullet.
+
+»Uh! Det kilder!« råbte hun. Mudderet kildede mellem hendes tæer, og en lille fisk svømmede forbi hendes ankel.
+
+Dunne kiggede. Alma vinkede. »Kom bare. Jeg står lige her.«
+
+Og Dunne tog et skridt. Og et til. Og så flød hun. Hun padlede rundt om Almas ben. Først én gang. Så to gange. Så ti gange.
+
+»Jeg svømmer!« rappede hun. »Alma, jeg svømmer!«
+
+<videre slut>
+
+=== slut ===
+
+<billede alma02_e>
+
+Lidt efter svømmede Dunne ude på den store sø sammen med sine søskende. Hun svømmede forlæns. Hun svømmede baglæns. Hun dykkede med hovedet ned og halen i vejret, så kun en lille gul dunbusk stak op af vandet.
+
+»Se mig!« råbte hun. »Alma, se mig!«
+
+»Jeg ser dig!« råbte Alma tilbage og vinkede med begge arme. Pjuske vinkede også. Så meget, at han nær var faldet i søen.
+
+Andemor svømmede hen til bredden og bukkede for Alma.
+
+»Tak,« sagde hun. »Dunne har siddet på bredden i en hel uge. Her. Tag den her som tak.«
+
+Det var en lille, hvid fjer. Blød som en sky.
+
+»En andefjer kan flyde på vand,« sagde andemor. »Og den kan vise, hvor vinden blæser hen.«
+
+<short pause>
+
+<billede alma02_f>
+
+Da Alma og Pjuske gik hjem langs bredden, stoppede Pjuske pludselig.
+
+»Se!« sagde han.
+
+I det bløde mudder ved søen var der spor. Store, brede spor med fem lange kløer. Og ved siden af sporene lå der noget, der glimtede. Alma samlede det op. Det var et lille stykke rødt glas.
+
+»Det er fra festlanternen,« hviskede Pjuske. »Lanternen har røde ruder.«
+
+Alma kiggede på sporene. »Hvem har sådan nogle store fødder?«
+
+»Det har kun én i hele skoven,« sagde Pjuske. »Den gamle grævling. Og han er den sureste af dem alle sammen.«
+
+Hjemme i haven stod mormor og hængte vasketøj op. Hun kiggede på Almas våde ærmer.
+
+»Var vandet koldt?« spurgte hun bare. Og så smilede hun det der lille, hemmelige smil igen.
+
+Næste gang: Grævlingens briller.
