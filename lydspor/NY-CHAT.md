@@ -152,3 +152,5 @@ TTS_BATCH=1 python3 -I build/gen_serie.py miniserier/alma/afsnit <wavmappe> alma
 ## Samlinger i de tre nye serier (planlagt, dec 2026)
 
 Øen = »Idas notesbog« (fund), Agentskolen = »Agentmærker« (mærker og rang), Døren = »Nøgleringen« (nøgler). Detaljer står i hver SERIEBIBEL under »Samling«. Teknik: samme `<stjerne slags>`-tag som Æblegården, men med labels og titel fra en `samling`-blok i afsnit.json. `stald()` i build.py skal gøres generel. Ep2–5 er endnu ikke skrevet.
+
+**Status 15/12 kl. 21:40:** Bygget og testet, men IKKE udgivet: samlinger (Idas notesbog, agentmærker, nøglering) + fund i afsnit 1, og doer01-billeder. Netlify svarer 403 »Account credit usage exceeded - new deploys are blocked until credits are added«. Når der er credits igen: byg som i »frys«-afsnittet (LYDSPOR_SERIEWAV med alma01–04, oe01, agent01, doer01; Æblegården holdes ude til der er afsnitsbilleder) og kør `udgiv_frys.py --kør`.
