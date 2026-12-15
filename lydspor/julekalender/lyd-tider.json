@@ -1,48 +1,55 @@
 {
  "jul01": {
-  "5a9ab478163f8794|»Hvad er der, Pippi?« hviskede Vera.": {
+  "1ae1172b4fbc4707|Og denne jul, netop denne jul, skulle han få brug for hjælp.": {
    "ok": true,
-   "cut": 20.484,
-   "speech": 20.634,
-   "pause": 1.08,
+   "cut": 86.64,
+   "speech": 86.79,
+   "pause": 1.33,
    "db": -38,
-   "foer": "et sultent piv et nysgerrigt piv",
-   "efter": "hvad er der pippi hviskede vera",
-   "forventet_foer": "et sultent piv et nysgerrigt piv",
-   "forventet_efter": "hvad er der pippi hviskede vera"
+   "foer": "pen på et lillebitte stykke papir",
+   "efter": "og denne jul netop denne jul",
+   "forventet_foer": "pen på et lillebitte stykke papir",
+   "forventet_efter": "og denne jul netop denne jul",
+   "runde": 2
   },
-  "5a9ab478163f8794|Ding.": {
+  "10811111c7085ab5|»Hvad er der, Pippi?« hviskede Vera.": {
+   "ok": false,
+   "grund": "ord genkendes ikke (0 før, 0 efter)"
+  },
+  "10811111c7085ab5|Ding.": {
    "ok": true,
-   "cut": 41.625,
-   "speech": 41.775,
-   "pause": 0.93,
+   "cut": 42.926,
+   "speech": 43.076,
+   "pause": 1.16,
    "db": -38,
    "foer": "snuse og så hørte de det",
-   "efter": "ding en lille lille bitte klokkelyd",
+   "efter": "ding en lille lille bideklokkelede som",
    "forventet_foer": "snuse og så hørte de det",
    "forventet_efter": "ding en lille lillebitte klokkelyd som"
   },
-  "19f599be1bd22db7|Vera holdt det helt tæt op til lampen og læste langsomt højt": {
+  "64e531d87e32ec77|Vera holdt det helt tæt op til lampen og læste langsomt højt": {
    "ok": true,
-   "cut": 27.009,
-   "speech": 27.159,
-   "pause": 1.09,
+   "cut": 25.048,
+   "speech": 25.198,
+   "pause": 1.25,
    "db": -38,
    "foer": "var bange for at vælte frem",
-   "efter": "vera holdte helt tæt op til",
+   "efter": "vera holdt det helt ætt op",
    "forventet_foer": "var bange for at vælte frem",
-   "forventet_efter": "vera holdt det helt tæt op"
+   "forventet_efter": "vera holdt det helt tæt op",
+   "runde": 2
   },
-  "fa0130b0c3aae37d|Først kom der en næse. En rund, rød næse. Så en hue, en grå ": {
+  "2b10a853c7907cf4|Først kom der en næse. En rund, rød næse. Så en hue, en grå ": {
    "ok": true,
-   "cut": 19.401,
-   "speech": 19.551,
-   "pause": 1.07,
+   "cut": 21.296,
+   "speech": 21.446,
+   "pause": 0.89,
    "db": -38,
    "foer": "gik døren langsomt op på klem",
    "efter": "først kom der en næse en",
    "forventet_foer": "gik døren langsomt op på klem",
-   "forventet_efter": "først kom der en næse en"
+   "forventet_efter": "først kom der en næse en",
+   "runde": 2
   }
  },
  "jul02": {
@@ -193,6 +200,18 @@
   }
  },
  "jul07": {
+  "842fa50986583da0|»Godmorgen,« sagde han som altid.": {
+   "ok": true,
+   "cut": 27.696,
+   "speech": 27.846,
+   "pause": 0.95,
+   "db": -38,
+   "foer": "en lille plasticnissemand dinglende fra spejlet",
+   "efter": "godmorgen sagde han som altid og",
+   "forventet_foer": "en lille plasticnissemand dinglende fra spejlet",
+   "forventet_efter": "godmorgen sagde han som altid og",
+   "runde": 2
+  },
   "76140b418555d788|Den anden var, at Vera fortalte Noller om dåsen. Den blå dås": {
    "ok": true,
    "cut": 11.532,
@@ -207,14 +226,14 @@
   }
  },
  "jul08": {
-  "ec8ac32ef5620620|»Ja?« sagde Frøken Glimmer. »Hvad vil I? Jeg køber ikke jule": {
+  "33d004030e9c785a|»Ja?« sagde Frøken Glimmer. »Hvad vil I? Jeg køber ikke jule": {
    "ok": true,
-   "cut": 129.32,
-   "speech": 129.47,
-   "pause": 1.21,
+   "cut": 117.903,
+   "speech": 118.053,
+   "pause": 1.3,
    "db": -38,
-   "foer": "øjne der glemtede som våd knapper",
-   "efter": "ja sagde frøen glimmer hvad vil",
+   "foer": "øjne der glimtede som vode knapper",
+   "efter": "ja sagde fryken glimmer hvad ved",
    "forventet_foer": "øjne der glimtede som våde knapper",
    "forventet_efter": "ja sagde frøken glimmer hvad vil"
   },
@@ -235,7 +254,7 @@
    "ok": false,
    "grund": "ordene lige ved skiftet genkendes ikke (før -3, efter 2)"
   },
-  "50872a2fb40b36e2|Pigerne fortalte ikke Noller om huen. De vidste ikke hvorfor": {
+  "3f69ff63133751d2|Pigerne fortalte ikke Noller om huen. De vidste ikke hvorfor": {
    "ok": false,
    "grund": "ord genkendes ikke (0 før, 0 efter)"
   }
@@ -253,35 +272,35 @@
    "forventet_efter": "pigerne prøvede veras bogstaver væltede esthers",
    "runde": 2
   },
-  "ef0e5139af9c225f|Om aftenen ringede klokken under trappen, og det niende lys ": {
+  "5692ee2f3781c94f|Om aftenen ringede klokken under trappen, og det niende lys ": {
    "ok": true,
-   "cut": 51.553,
-   "speech": 51.703,
-   "pause": 0.85,
+   "cut": 54.159,
+   "speech": 54.309,
+   "pause": 1.1,
    "db": -38,
-   "foer": "en lille ind som et nys",
-   "efter": "om aftenen ringede klokken under trappen",
+   "foer": "en lille en som et nys",
+   "efter": "om aften ringede klokken under trappen",
    "forventet_foer": "en lille én som et nys",
    "forventet_efter": "om aftenen ringede klokken under trappen"
   }
  },
  "jul11": {
-  "9af9ca23b51eb840|Edith sang for ham. En gammel godnatsang. Hun kunne alle ord": {
+  "ff9b38bc785a3c9c|Edith sang for ham. En gammel godnatsang. Hun kunne alle ord": {
    "ok": true,
-   "cut": 68.916,
-   "speech": 69.066,
-   "pause": 0.78,
+   "cut": 64.807,
+   "speech": 64.957,
+   "pause": 1.05,
    "db": -38,
-   "foer": "som en lille motor midt i",
-   "efter": "sang for ham en gammel kunatsang",
+   "foer": "en lille motor midt i stuen",
+   "efter": "sang for ham en gammel gonadsang",
    "forventet_foer": "en lille motor midt i stuen",
    "forventet_efter": "edith sang for ham en gammel"
   },
-  "34d58a56c1bf1003|Men Noller sad ikke ved sit skrivebord. Han stod midt på gul": {
+  "393aa87876a5a5e1|Men Noller sad ikke ved sit skrivebord. Han stod midt på gul": {
    "ok": true,
-   "cut": 6.403,
-   "speech": 6.553,
-   "pause": 0.95,
+   "cut": 5.69,
+   "speech": 5.84,
+   "pause": 0.47,
    "db": -38,
    "foer": "tiende lys blussede op på ønsketavlen",
    "efter": "men noller sad ikke ved sit",
@@ -290,64 +309,187 @@
   }
  },
  "jul12": {
-  "c70c8f181b64b438|Observation nummer to. Kontoret er ryddet. Næsten. Hjælperne": {
+  "9ad6f0f0247f972b|Observation nummer to. Kontoret er ryddet. Næsten. Hjælperne": {
    "ok": true,
-   "cut": 34.962,
-   "speech": 35.112,
-   "pause": 1.01,
+   "cut": 38.86,
+   "speech": 39.01,
+   "pause": 1.07,
    "db": -38,
-   "foer": "nage og gav den til vera",
-   "efter": "observation nummer to kontoret og ryget",
+   "foer": "af og gav den til vera",
+   "efter": "observation nummer to kontoret er rydet",
    "forventet_foer": "af og gav den til vera",
    "forventet_efter": "observation nummer to kontoret er ryddet"
   },
-  "c70c8f181b64b438|Den nat ringede klokken under trappen, og det ellevte lys bl": {
+  "9ad6f0f0247f972b|Den nat ringede klokken under trappen, og det ellevte lys bl": {
    "ok": true,
-   "cut": 90.016,
-   "speech": 90.166,
-   "pause": 1.1,
+   "cut": 96.288,
+   "speech": 96.438,
+   "pause": 1.16,
    "db": -38,
    "foer": "det lød som en lille sav",
-   "efter": "den nat ringede klokken under trappen",
+   "efter": "den natt ringede klokken under trappen",
    "forventet_foer": "det lød som en lille sav",
    "forventet_efter": "den nat ringede klokken under trappen"
   }
  },
  "jul13": {
-  "2ba4b4502c506062|Hun kom ned ad trappen om morgenen, og på det tredje trin, d": {
+  "09a37162cf44a897|Hun kom ned ad trappen om morgenen, og på det tredje trin, d": {
    "ok": true,
-   "cut": 33.568,
-   "speech": 33.718,
-   "pause": 0.75,
+   "cut": 31.869,
+   "speech": 32.019,
+   "pause": 0.76,
    "db": -38,
    "foer": "det var vera der opdagede det",
-   "efter": "hun kom ned og trappen om",
+   "efter": "hun kom ned og trappede mig",
    "forventet_foer": "det var vera der opdagede det",
    "forventet_efter": "hun kom ned ad trappen om"
   },
-  "e1d477e65e9896b1|Hjemme ringede klokken under trappen. Det tolvte lys blussed": {
+  "23b3cad695b9ae71|Hjemme ringede klokken under trappen. Det tolvte lys blussed": {
    "ok": true,
-   "cut": 32.138,
-   "speech": 32.288,
-   "pause": 0.81,
+   "cut": 32.998,
+   "speech": 33.148,
+   "pause": 0.82,
    "db": -38,
-   "foer": "og tørrede sig om næsen med",
+   "foer": "tørrede sig om næsen med ærmet",
    "efter": "hjemme ringede klokken under trappen det",
    "forventet_foer": "tørrede sig om næsen med ærmet",
-   "forventet_efter": "hjemme ringede klokken under trappen det"
+   "forventet_efter": "hjemme ringede klokken under trappen det",
+   "runde": 2
   }
  },
  "jul14": {
-  "33345da95666bb9a|Han nøs ikke. Ikke én eneste gang.": {
+  "b1210b61d1168f4a|Han nøs ikke. Ikke én eneste gang.": {
    "ok": true,
-   "cut": 105.469,
-   "speech": 105.619,
+   "cut": 110.089,
+   "speech": 110.239,
    "pause": 0.91,
    "db": -38,
-   "foer": "ding det 13 lys blusede op",
-   "efter": "han nøds ikke ikke en eneste",
+   "foer": "ding det trettende lys blussede op",
+   "efter": "han nødes ikke én eneste gang",
    "forventet_foer": "ding det trettende lys blussede op",
-   "forventet_efter": "han nøs ikke ikke én eneste"
+   "forventet_efter": "han nøs ikke ikke én eneste",
+   "runde": 2
+  }
+ },
+ "jul15": {
+  "d498dc45defb0a22|Det skulle hun ikke have gjort. For døren sprang op med et s": {
+   "ok": true,
+   "cut": 77.358,
+   "speech": 77.508,
+   "pause": 1.18,
+   "db": -38,
+   "foer": "svarade så bankede æster forsigtigt på",
+   "efter": "det skulle hun ikke have gjort",
+   "forventet_foer": "svarede så bankede esther forsigtigt på",
+   "forventet_efter": "det skulle hun ikke have gjort"
+  },
+  "d498dc45defb0a22|Pigerne sad på knæ i et hav af breve. Det knitrede og rasled": {
+   "ok": true,
+   "cut": 95.429,
+   "speech": 95.579,
+   "pause": 0.71,
+   "db": -38,
+   "foer": "over guldet og helt ud i",
+   "efter": "sad på knæ et hav af",
+   "forventet_foer": "gulvet og helt ud i entréen",
+   "forventet_efter": "pigerne sad på knæ i et"
+  },
+  "f5730ff11f67e957|Pippi kom løbende med sin røde nissehue på skrå. Hun snusede": {
+   "ok": false,
+   "grund": "ord genkendes ikke (0 før, 0 efter)"
+  },
+  "fc0706b6cdd95ef6|Det første var skrevet med store, vaklende bogstaver med grø": {
+   "ok": true,
+   "cut": 53.836,
+   "speech": 53.986,
+   "pause": 0.97,
+   "db": -38,
+   "foer": "nålder pillede dem forsigtigt fra hinanden",
+   "efter": "det første var skrevet med store",
+   "forventet_foer": "noller pillede dem forsigtigt fra hinanden",
+   "forventet_efter": "det første var skrevet med store"
+  },
+  "30cfc522d03e1750|»Hey!« råbte Yusuf og løb efter. Asta løb med. De løb i ring": {
+   "ok": true,
+   "cut": 44.995,
+   "speech": 45.145,
+   "pause": 0.32,
+   "db": -38,
+   "foer": "snuppede yusufs blå hue og løb",
+   "efter": "hey råbte yusuf og løb efter",
+   "forventet_foer": "snuppede yusufs blå hue og løb",
+   "forventet_efter": "hey råbte yusuf og løb efter",
+   "runde": 2
+  },
+  "30cfc522d03e1750|Og så susede de ned ad bakken på den røde kælk, Asta foran o": {
+   "ok": true,
+   "cut": 69.931,
+   "speech": 70.081,
+   "pause": 0.84,
+   "db": -38,
+   "foer": "jusuf kun hvis vi kører sammen",
+   "efter": "og så susede de ned af",
+   "forventet_foer": "yusuf kun hvis vi kører sammen",
+   "forventet_efter": "og så susede de ned ad"
+  },
+  "30cfc522d03e1750|Da pigerne kom hjem og åbnede den lille røde dør, ringede kl": {
+   "ok": true,
+   "cut": 93.259,
+   "speech": 93.409,
+   "pause": 1.01,
+   "db": -38,
+   "foer": "et rystende bokstav og to gange",
+   "efter": "pigerne kom hjem og åbnet den",
+   "forventet_foer": "lidt rystende bogstaver to gange forbilledligt",
+   "forventet_efter": "da pigerne kom hjem og åbnede"
+  },
+  "9f17addcce31476b|Atju!": {
+   "ok": true,
+   "cut": 28.707,
+   "speech": 28.857,
+   "pause": 0.52,
+   "db": -38,
+   "foer": "gammel post og så nøs han",
+   "efter": "atju pigerne kiggede på hinanden for",
+   "forventet_foer": "gammel post og så nøs han",
+   "forventet_efter": "atju pigerne kiggede på hinanden for",
+   "runde": 2
+  }
+ },
+ "jul16": {
+  "2919c94704e40a71|»Atju!«": {
+   "ok": true,
+   "cut": 43.835,
+   "speech": 43.985,
+   "pause": 0.81,
+   "db": -38,
+   "foer": "ikke syg det har de aldrig",
+   "efter": "esther gav ham et lommetørklede fra",
+   "forventet_foer": "ikke syge det har de aldrig",
+   "forventet_efter": "atju esther gav ham et lommetørklæde"
+  },
+  "3fc4da114d0c2874|»Hvad gør vi uden Noller?« sagde Vera.": {
+   "ok": true,
+   "cut": 55.704,
+   "speech": 55.854,
+   "pause": 0.6,
+   "db": -38,
+   "foer": "på det tredje trin det knirkede",
+   "efter": "hvad gør vi uden noller sagde",
+   "forventet_foer": "på det tredje trin det knirkede",
+   "forventet_efter": "hvad gør vi uden noller sagde"
+  },
+  "fbbf0b7ca42a37f2|Da de kom hjem, sad Pertentlig ved Nollers seng med sin skri": {
+   "ok": true,
+   "cut": 28.619,
+   "speech": 28.769,
+   "pause": 0.57,
+   "db": -38,
+   "foer": "vi ved det hviskede esther tilbage",
+   "efter": "da de kom hjem sad pertentlig",
+   "forventet_foer": "vi ved det hviskede esther tilbage",
+   "forventet_efter": "da de kom hjem sad pertentlig",
+   "runde": 2
   }
  }
 }

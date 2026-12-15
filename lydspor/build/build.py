@@ -230,6 +230,11 @@ def jul_episode(ep, title):
         if m: pend.append(m.group(1)); continue
         if re.fullmatch(r'<billede [\w-]+>', p) or p == '<short pause>' or p.startswith('<sang'): continue
         if pend: lyde.append((p, pend)); pend = []
+    # en effekt uden lydfil (fx ikke fundet endnu) springes over, så afsnittet bygges uden den
+    for p, names in lyde:
+        for nm in [n for n in names if not (d / f'{n}.mp3').exists()]:
+            print('  ! effekt mangler fil, springes over', ep, nm); names.remove(nm)
+    lyde = [(p, names) for p, names in lyde if names]
     if os.environ.get('LYDSPOR_UDEN_EFFEKTER'): lyde = []  # nødbremse: byg uden lydeffekter
     li = 0
     sfx_dur = {}
