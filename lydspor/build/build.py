@@ -450,6 +450,7 @@ ALMABANNER = ALMADIR / 'billeder' / 'alma_cover.webp'
 almaBanner = uri(ALMABANNER.read_bytes(), 'image/webp') if ALMABANNER.exists() else ''
 
 RAW = HERE / 'lyria'
+if not (RAW / 'intro_raw.mp3').exists(): RAW = HERE.parent / 'musik'  # repoet har råfilerne i musik/
 
 
 def music_file(name, args, kbps):
@@ -507,6 +508,8 @@ godnat = []
 GN = HERE / 'godnat'
 for i in range(10):
     pair = [GN / f'godnat_{i}_{o}.wav' for o in (0, 1)]
+    if not all(f.exists() for f in pair):  # repoet har hilsnerne som mp3 i godnat/
+        pair = [HERE.parent / 'godnat' / f'godnat_{i}_{o}.mp3' for o in (0, 1)]
     if not all(f.exists() for f in pair): break
     row = []
     for f in pair:
@@ -1323,7 +1326,8 @@ alma_reps = [
   "  if(current.ep){const nx=almaBooks.find(b=>b.ep===current.ep+1);return nx?{id:nx.id,title:nx.title,series:false,ep:nx.ep}:null;}\n  const others=books.filter(b=>b.id!==current.id&&!b.series);"),
  ("${t.series?'Næste låge':'Næste historie'}", "${t.series?'Næste låge':t.ep?'Næste afsnit':'Næste historie'}"),
  ("(autoPending&&autoTarget?autoCard(autoTarget):'')+`<div class=\"end-badge\">", "(autoPending&&autoTarget?autoCard(autoTarget):'')+(current.ep?almaEnd():'')+`<div class=\"end-badge\">"),
- ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) { music.shot('outro', 0.8); return; } // miniserien er til dagtimerne: ingen godnat-hilsen\n"),
+ ("function sayGoodnight() {\n  music.unlock();\n", "function sayGoodnight() {\n  music.unlock();\n  if (current?.ep) return; // miniserien er til dagtimerne: ingen godnat-hilsen og ingen godnat-outro\n"),
+ ("function introKey() {\n", "function introKey() {\n  if (current?.ep) return 'ingen'; // miniserien: ingen godnat-intro, fortælleren starter med det samme\n"),
  (":over?'Slut. Godnat':", ":over?(current.ep?'Slut':'Slut. Godnat'):"),
  ("artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:", "artist:current.series?'Nollers hemmelige julepost · Låge '+current.day:current.ep?'Alma og Skovens Hjælpeklokke · Afsnit '+current.ep:"),
 ]
