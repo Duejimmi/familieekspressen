@@ -1,0 +1,156 @@
+{
+  "id": "aeble",
+  "series": "Æblegårdens Stutteri",
+  "short": "Æblegården",
+  "order": 5,
+  "cover": "aeble_cover.webp",
+  "sound": "skov",
+  "tema": "aeble_tema.mp3",
+  "intro": [
+    0.0,
+    14.0
+  ],
+  "outro": 44.0,
+  "eps": [
+    {
+      "ep": 1,
+      "season": 1,
+      "id": "aeble01",
+      "title": "To føl i april",
+      "blurb": "Maja flytter ind hos morfar på Æblegården. Næste morgen er der født to føl, og hun må vælge ét, der skal være hendes."
+    },
+    {
+      "ep": 2,
+      "season": 1,
+      "id": "aeble02",
+      "title": "Første tur ud på marken",
+      "blurb": "Føllet ser græs for første gang og danser af glæde. Men så åbner Pjok lågen og stikker af mod gulerødderne."
+    },
+    {
+      "ep": 3,
+      "season": 1,
+      "id": "aeble03",
+      "title": "Grimen",
+      "blurb": "En lille rød grime skal på. Det kræver snilde, tålmodighed og en pony, der ikke spiser sin egen."
+    },
+    {
+      "ep": 4,
+      "season": 1,
+      "id": "aeble04",
+      "title": "Hr. Hansens hemmelighed",
+      "blurb": "Hver dag klokken tre forsvinder den gamle hest ind i den blomstrende plantage. Hvor går han hen?"
+    },
+    {
+      "ep": 5,
+      "season": 1,
+      "id": "aeble05",
+      "title": "Æbleblomstfesten",
+      "blurb": "Gården pyntes til fest, og Maja møder Nora, der rider stævner og har vundet fire rosetter."
+    },
+    {
+      "ep": 6,
+      "season": 1,
+      "id": "aeble06",
+      "title": "Til stranden",
+      "blurb": "Hestene skal bade i havet for første gang."
+    },
+    {
+      "ep": 7,
+      "season": 1,
+      "id": "aeble07",
+      "title": "Pjok og æbletyven",
+      "blurb": "Nogen spiser de nedfaldne æbler. Hvem mon?"
+    },
+    {
+      "ep": 8,
+      "season": 1,
+      "id": "aeble08",
+      "title": "Smeden kommer",
+      "blurb": "Hove og hestesko. Føllet er nervøst."
+    },
+    {
+      "ep": 9,
+      "season": 1,
+      "id": "aeble09",
+      "title": "Natten i høloftet",
+      "blurb": "Maja og Nora sover i høloftet og lytter til hestene."
+    },
+    {
+      "ep": 10,
+      "season": 1,
+      "id": "aeble10",
+      "title": "Sommerstævnet",
+      "blurb": "Nora rider stævne, og Maja og føllet ser på og drømmer."
+    },
+    {
+      "ep": 11,
+      "season": 1,
+      "id": "aeble11",
+      "title": "Æblehøst",
+      "blurb": "Hele gården plukker æbler, og hestene trækker vognen."
+    },
+    {
+      "ep": 12,
+      "season": 1,
+      "id": "aeble12",
+      "title": "Stormen",
+      "blurb": "Hestene skal ind i en fart, før stormen kommer."
+    },
+    {
+      "ep": 13,
+      "season": 1,
+      "id": "aeble13",
+      "title": "Den lille trailer",
+      "blurb": "Føllet skal lære at gå ind i en trailer."
+    },
+    {
+      "ep": 14,
+      "season": 1,
+      "id": "aeble14",
+      "title": "Bella er ked af det",
+      "blurb": "Føllene skal vænnes fra deres mødre."
+    },
+    {
+      "ep": 15,
+      "season": 1,
+      "id": "aeble15",
+      "title": "Høstmarkedet",
+      "blurb": "En tur til byens høstmarked med vogn og heste."
+    },
+    {
+      "ep": 16,
+      "season": 1,
+      "id": "aeble16",
+      "title": "Første sne",
+      "blurb": "Føllet ser sne for første gang."
+    },
+    {
+      "ep": 17,
+      "season": 1,
+      "id": "aeble17",
+      "title": "Kanefart",
+      "blurb": "Hr. Hansen trækker kanen, og Pjok vil med."
+    },
+    {
+      "ep": 18,
+      "season": 1,
+      "id": "aeble18",
+      "title": "Jul i stalden",
+      "blurb": "Gaver til hestene."
+    },
+    {
+      "ep": 19,
+      "season": 1,
+      "id": "aeble19",
+      "title": "Det kolde vand",
+      "blurb": "Vandkarret fryser til is."
+    },
+    {
+      "ep": 20,
+      "season": 1,
+      "id": "aeble20",
+      "title": "Forårsstævnet",
+      "blurb": "Et år er gået. Hvordan ender det?"
+    }
+  ]
+}

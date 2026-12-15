@@ -1,0 +1,190 @@
+=== start ===
+
+Velkommen til Æblegårdens Stutteri. Fjerde afsnit. Hr. Hansens hemmelighed.
+
+<short pause>
+
+Sidst på Æblegården lærte {Kanel|Stjerne} at gå med grime. Og Pjok prøvede at spise sin egen.
+
+<short pause>
+
+<billede aeble04_b>
+
+Nu var det maj, og æbletræerne var sprunget ud. Hele plantagen var lyserød og hvid, og når vinden blæste, dalede blomsterbladene ned over græsset som sne, der duftede af honning. Bierne summede så højt, at man kunne høre dem helt inde fra køkkenet.
+
+Om morgenen spiste Maja og morfar rugbrød med honning fra deres egne bistader. Den var gylden og tyk og smagte af æbleblomster.
+
+»Bierne og æbletræerne hjælper hinanden,« sagde morfar. »Bierne får honning. Og træerne får æbler. Uden bier ingen æbler.«
+
+Maja havde fået sin egen opgave. Hver eftermiddag skulle hun tælle hestene ude på den store fold. Du kan tælle med. Én: Rosa. To: Bella. Tre og fire: {Kanel og Stjerne|Stjerne og Kanel}. Fem: Pjok. Og seks: Hr. Hansen.
+
+Men hver eftermiddag nåede Maja kun til fem. Hr. Hansen var væk.
+
+»Hvor bliver han af?« spurgte hun morfar.
+
+Morfar kløede sig i skægget og så lidt hemmelighedsfuld ud. »Det må du selv finde ud af,« sagde han.
+
+<short pause>
+
+<billede aeble04_c>
+
+Så næste eftermiddag holdt Maja øje. Hun sad på hegnet med en gulerod i hver hånd og lod, som om hun bare sad der.
+
+Lige da kirkeklokken i landsbyen slog tre, løftede Hr. Hansen hovedet. Han kiggede sig omkring. Så gik han langsomt hen til hullet i hegnet bagerst på folden, hvor et bræt var faldet ned. Han trådte forsigtigt igennem, ét ben ad gangen. Og forsvandt ind mellem æbletræerne.
+
+Maja kiggede på {Kanel|Stjerne}, der stod ved hegnet ved siden af hende.
+
+»Skal vi følge efter ham?« hviskede hun.
+
+{Kanel spidsede ører og pustede, som om han allerede var klar|Stjerne kiggede på hende med sine kloge øjne, som om hun forstod hvert eneste ord}.
+
+Hvordan skal Maja følge efter den gamle hest? Skal hun liste efter ham alene, stille som en mus? Eller skal hun tage {Kanel|Stjerne} med i grimen?
+
+<valg>
+* List alene -> alene
+* Tag {Kanel|Stjerne} med -> sammen
+</valg>
+
+=== alene ===
+
+<billede aeble04_alene>
+
+Maja listede ind mellem æbletræerne. Hun gik på tæer i græsset og gemte sig bag de tykke stammer, én efter én. Bamse luntede bag hende, men han var heldigvis god til at være stille. Han logrede bare lidt for meget.
+
+Foran hende gik Hr. Hansen. Han vidste præcis, hvor han skulle hen. Forbi det lille skur, forbi bistaderne og ned ad den smalle sti, hvor græsset var højt og fuldt af kløver.
+
+Og der, helt nede for enden af plantagen, stod et æbletræ, der var større end alle de andre. Det var så gammelt, at stammen var knudret som en bedstemors hænder, og grenene hang helt ned til jorden, tunge af blomster.
+
+Hr. Hansen gik ind under grenene. Og så lagde han sig ned.
+
+Maja havde aldrig set ham ligge ned før. Store, gamle heste sover tit stående, fortalte morfar. De lægger sig kun ned, når de føler sig helt trygge.
+
+Hvad skal Maja gøre? Skal hun blive gemt bag træet og se, hvad der sker? Eller skal hun gå forsigtigt hen til ham under træet?
+
+<valg>
+* Bliv gemt og se -> gemt
+* Gå hen til ham -> hentil
+</valg>
+
+=== gemt ===
+
+<billede aeble04_gemt>
+
+Maja blev siddende bag en stamme med Bamse ved siden af sig. Hun ventede. Og ventede.
+
+Hr. Hansen lå bare og hvilede. Blomsterbladene dalede ned på hans sorte ryg, så han blev prikket med lyserødt. Han lukkede øjnene og sukkede et langt, dybt suk.
+
+Og så kom de. Først en solsort, der hoppede rundt om hans hove. Så to små mejser, der sad på en gren lige over hans hoved og sang. Og til sidst et rødt egern, der løb ned ad stammen og satte sig på Hr. Hansens ryg, som om det var den naturligste ting i verden. Hr. Hansen rørte sig ikke. Han lå bare der, midt i det hele, som en gammel, rolig konge.
+
+Maja holdt sig for munden for ikke at fnise. Bamse logrede så hårdt, at hele hans bagende rystede, men han blev liggende.
+
+Maja tænkte, at hun aldrig havde set noget så fredeligt.
+
+Og fordi du hjalp Maja med at vente stille, så hun fik det hele at se, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== hentil ===
+
+<billede aeble04_hentil>
+
+Maja gik forsigtigt ind under grenene. Hr. Hansen åbnede øjnene og kiggede på hende. Så pustede han ud. Prrrr. Det var helt i orden.
+
+Hun satte sig i græsset ved siden af ham. Det var som at sidde i et lyserødt telt. Lyset var blødt, blomsterne duftede, og bierne summede over hovedet.
+
+Hr. Hansen lagde sit store hoved i hendes skød. Det var tungt og varmt, og hans mule var blød som fløjl.
+
+»Er det her dit hemmelige sted?« hviskede Maja.
+
+Han svarede selvfølgelig ikke. Men han lukkede øjnene igen, og Maja kløede ham bag ørerne, sådan som gamle heste godt kan lide det. Hun blev siddende, til solen stod lavt, og Bamse var faldet i søvn med hovedet på hendes gummistøvle.
+
+Og fordi du hjalp Maja med at være så god ved den gamle hest, får du en stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slut>
+
+=== sammen ===
+
+<billede aeble04_sammen_{k|s}>
+
+Maja hentede den røde grime og satte den på {Kanel|Stjerne}. Klik. Nu kunne de det helt af sig selv.
+
+Sammen gik de gennem hullet i hegnet og ind mellem æbletræerne. {Kanel ville gerne løbe foran, og Maja måtte holde godt fast i grimeskaftet|Stjerne gik tæt ved Majas skulder og kiggede forsigtigt på hver eneste busk}. Blomsterbladene dalede ned over dem og blev hængende i {hans|hendes} man som små, lyserøde sløjfer.
+
+Undervejs kom de forbi Pjoks fold. Pjok stak hovedet over lågen og vrinskede fornærmet, fordi han ikke måtte komme med.
+
+»Næste gang,« lovede Maja.
+
+Det tog Pjok ikke pænt. Han vendte numsen til dem og begyndte at spise græs, som om de slet ikke fandtes.
+
+Sporet efter Hr. Hansen var let at følge. Han havde trådt en sti i det høje græs. Den førte forbi bistaderne og ned mod det allerstørste æbletræ. Men lige ved bistaderne stoppede {Kanel|Stjerne}. Der summede bier overalt, og en af dem fløj lige forbi {hans|hendes} øre.
+
+Hvad skal Maja gøre? Skal hun gå uden om bistaderne ad den lange vej gennem det høje græs? Eller skal hun gå roligt forbi og vise {Kanel|Stjerne}, at der ikke er noget at være bange for?
+
+<valg>
+* Den lange vej -> lang
+* Roligt forbi bierne -> bier
+</valg>
+
+=== lang ===
+
+<billede aeble04_lang_{k|s}>
+
+De gik den lange vej. Græsset var så højt, at det nåede Maja til livet og {Kanel|Stjerne} helt op til ørerne. Det tog lang tid. Maja fik brændenælder på benet, og grimeskaftet blev viklet ind i en tornebusk to gange. Men hver gang stod {Kanel|Stjerne} stille og ventede, mens hun fik det løs.
+
+Men de kom frem. Og under det største, ældste æbletræ i hele plantagen, hvor grenene hang helt ned til jorden, lå Hr. Hansen i græsset og hvilede.
+
+Han løftede hovedet, da de kom. Så rejste han sig, gik hen til {Kanel|Stjerne} og pustede {ham|hende} mildt i panden. Ligesom en bedstefar, der siger: Nå, der er du.
+
+Og fordi du hjalp Maja med at tage den lange vej uden at skynde på, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== bier ===
+
+<billede aeble04_bier_{k|s}>
+
+»Bierne vil os ikke noget,« sagde Maja roligt. »De har travlt med blomsterne. Husk, hvad morfar sagde. Uden bier ingen æbler.«
+
+Hun gik et skridt frem. Så et til. Hun gik helt roligt, ikke for hurtigt og ikke for langsomt, og hun snakkede hele tiden med {Kanel|Stjerne}. Bierne summede omkring dem, men ingen af dem stak. De fløj bare videre fra blomst til blomst med gule pollenbukser på benene.
+
+{Kanel|Stjerne} fulgte efter hende. Først stiv som en pind. Så lidt mere blødt. Og på den anden side af bistaderne rystede {han|hun} hele kroppen, som om {han|hun} rystede alle bierne af sig.
+
+Og der, under det største æbletræ, lå Hr. Hansen og ventede, som om han havde vidst, at de ville komme.
+
+Og fordi du hjalp Maja med at være modig, får du en stjerne for mod.
+
+<stjerne mod>
+
+<videre slut>
+
+=== slut ===
+
+<billede aeble04_e>
+
+Den aften sad Maja og morfar på bænken uden for stalden. Himlen var lyserød ligesom æbletræerne, og svalerne fløj lavt over gården.
+
+»Jeg har fundet Hr. Hansens hemmelige sted,« sagde Maja. »Under det store æbletræ.«
+
+Morfar nikkede langsomt, som om han havde ventet på, at hun skulle sige det. »Ved du, hvorfor han går derned?« spurgte han. »Det var der, han blev født. For tyve år siden. Hans mor gik derned en forårsnat, og om morgenen lå han i græsset under blomsterne. Jeg var der selv. Han var lige så lille som {Kanel|Stjerne}.«
+
+»Så han går hjem,« sagde Maja stille. »Hver dag.«
+
+»Hver dag,« sagde morfar.
+
+Maja tænkte på mor og far, langt væk i Grønland. Hun savnede dem lidt, sådan som man gør. Men her på bænken, med morfar og hestene og duften af æbleblomster, føltes det også som at være hjemme. Måske kan man godt have to steder, man hører til, tænkte hun. Ligesom Hr. Hansen havde sin stald og sit træ.
+
+Maja kiggede over på folden. Der stod Hr. Hansen, stor og sort og rolig. Og tæt ved siden af ham, så tæt, at de næsten rørte hinanden, stod {Kanel|Stjerne}.
+
+<billede aeble04_f_{k|s}>
+
+»Tror du, at {han|hun} også får et hemmeligt sted?« spurgte Maja.
+
+»Det har {han|hun} allerede,« sagde morfar. »Det er der, hvor du er.«
+
+Næste gang: Æbleblomstfesten.

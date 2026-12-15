@@ -1,19 +1,59 @@
 {
- "id": "doer",
- "series": "Den trettende dør",
- "short": "Døren",
- "order": 4,
- "cover": "doer_cover.webp",
- "sound": "drage",
- "tema": "doer_tema.mp3",
- "intro": [0.0, 13.0],
- "outro": 48.0,
- "eps": [
-  {"ep": 1, "season": 1, "id": "doer01", "title": "Døren der ikke var der", "blurb": "Når tårnuret slår ni, dukker en trettende dør op i Theos nye opgang. Bag den hvisker tusind bøger."},
-  {"ep": 2, "season": 1, "id": "doer02", "title": "Papirbyen", "blurb": "En hel by foldet af papir, og her må man ikke blive våd. Så begynder det at regne."},
-  {"ep": 3, "season": 1, "id": "doer03", "title": "Havet på loftet", "blurb": "Gulvet er et stille hav, og man må ikke råbe. Ellers vågner bølgerne."},
-  {"ep": 4, "season": 1, "id": "doer04", "title": "Uret der gik baglæns", "blurb": "I en by, hvor alting går baglæns, finder Theo og Asta et spor efter Edith."},
-  {"ep": 5, "season": 1, "id": "doer05", "title": "Skyggernes marked", "blurb": "Her handler man med skygger i stedet for penge. Men giv aldrig hele din skygge væk."},
-  {"ep": 6, "season": 1, "id": "doer06", "title": "Hjem til nummer 13", "blurb": "Døren åbner kun for to. Og hr. Holm må gå med for at hente sin søster hjem."}
- ]
+  "id": "doer",
+  "series": "Den trettende dør",
+  "short": "Døren",
+  "voice": "Achernar",
+  "order": 4,
+  "cover": "doer_cover.webp",
+  "sound": "drage",
+  "tema": "doer_tema.mp3",
+  "intro": [
+    0.0,
+    13.0
+  ],
+  "outro": 48.0,
+  "eps": [
+    {
+      "ep": 1,
+      "season": 1,
+      "id": "doer01",
+      "title": "Døren der ikke var der",
+      "blurb": "Når tårnuret slår ni, dukker en trettende dør op i Theos nye opgang. Bag den hvisker tusind bøger."
+    },
+    {
+      "ep": 2,
+      "season": 1,
+      "id": "doer02",
+      "title": "Papirbyen",
+      "blurb": "En hel by foldet af papir, og her må man ikke blive våd. Så begynder det at regne."
+    },
+    {
+      "ep": 3,
+      "season": 1,
+      "id": "doer03",
+      "title": "Havet på loftet",
+      "blurb": "Gulvet er et stille hav, og man må ikke råbe. Ellers vågner bølgerne."
+    },
+    {
+      "ep": 4,
+      "season": 1,
+      "id": "doer04",
+      "title": "Uret der gik baglæns",
+      "blurb": "I en by, hvor alting går baglæns, finder Theo og Asta et spor efter Edith."
+    },
+    {
+      "ep": 5,
+      "season": 1,
+      "id": "doer05",
+      "title": "Skyggernes marked",
+      "blurb": "Her handler man med skygger i stedet for penge. Men giv aldrig hele din skygge væk."
+    },
+    {
+      "ep": 6,
+      "season": 1,
+      "id": "doer06",
+      "title": "Hjem til nummer 13",
+      "blurb": "Døren åbner kun for to. Og hr. Holm må gå med for at hente sin søster hjem."
+    }
+  ]
 }

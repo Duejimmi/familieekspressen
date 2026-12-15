@@ -1,0 +1,208 @@
+=== start ===
+
+Velkommen til Æblegårdens Stutteri. Femte afsnit. Æbleblomstfesten.
+
+<short pause>
+
+Sidst på Æblegården fandt Maja Hr. Hansens hemmelige sted under det største æbletræ. Det var der, han blev født.
+
+<short pause>
+
+<billede aeble05_b>
+
+Hvert år, når æbletræerne stod i fuldt flor, holdt Æblegården fest. Det havde morfar gjort, siden han var en lille dreng, og hans far før ham. Naboerne kom med kager. Der blev hængt lyskæder op i træerne. Og der var fiskedam og sækkeløb og kaffe i store termokander.
+
+Maja havde travlt fra morgenstunden. Først bagte hun æblekage med morfar. Hun skrællede æbler, og morfar spiste skrællerne. Køkkenet duftede af kanel og smør, og Bamse sad under bordet og håbede på, at der faldt noget ned.
+
+Så bandt hun sløjfer i Pjoks pandelok. Pjok spiste den første. Så bandt hun en ny. Han spiste også den. Den tredje fik lov at sidde.
+
+Til sidst børstede hun {Kanel|Stjerne}, til pelsen skinnede som {en blank kastanje|sølv}. Hun børstede manken. Hun børstede halen. Hun tørrede selv de små hove af med en klud.
+
+»{Han|Hun} er den fineste på hele gården,« sagde hun.
+
+Hr. Hansen kiggede på hende over lågen. Han så lidt fornærmet ud.
+
+»Næstfineste,« sagde Maja hurtigt og gav ham en gulerod.
+
+<short pause>
+
+<billede aeble05_c>
+
+Ved middagstid kom gæsterne. Og blandt de første var en pige på Majas alder, på en flot, grå hest med flettet manke.
+
+»Det er Nora,« sagde morfar. »Hun bor på gården på den anden side af bakken. Hun rider stævner.«
+
+Nora gled ned af sin hest. Hun havde ridehjelm, blanke ridestøvler og en blå rosette i lommen, som hun lod hænge lidt ud, så man kunne se den.
+
+»Er du den nye?« spurgte hun. »Kan du ride?«
+
+»Lidt,« sagde Maja. Det var ikke helt sandt. Hun havde redet tre gange. På Pjok.
+
+»Jeg har vundet fire stævner,« sagde Nora. »Og min hest hedder Måneskin.«
+
+Maja kunne mærke, at hun blev lidt lille indeni. Som en ballon, der lige har mistet lidt luft.
+
+Hvad skal Maja gøre? Skal hun vise Nora sit eget føl, {Kanel|Stjerne}? Eller skal hun spørge, om Nora vil hjælpe med at pynte festens store vogn?
+
+<valg>
+* Vis Nora {Kanel|Stjerne} -> foel
+* Pynt vognen sammen -> vognen
+</valg>
+
+=== foel ===
+
+<billede aeble05_foel_{k|s}>
+
+»Vil du se mit føl?« spurgte Maja.
+
+Nora trak på skuldrene. Men hun fulgte med.
+
+Ude på folden stod {Kanel|Stjerne}. Da {han|hun} så Maja, kom {han|hun} travende hen til hegnet med halen i vejret og stak mulen lige ned i hendes vestelomme, hvor gulerødderne var.
+
+Nora sagde ingenting i lang tid. Så sagde hun stille: »Hvor er {han|hun} fin.«
+
+»Jeg har passet {ham|hende}, siden {han|hun} blev født,« sagde Maja. »Jeg har lært {ham|hende} at drikke af vandkarret og at gå med grime.«
+
+»Det har jeg aldrig prøvet,« sagde Nora. »Måneskin var voksen, da vi fik ham.« Hun kiggede på Maja med helt nye øjne. »Må jeg klappe {ham|hende}?«
+
+Hvad skal Maja sige? Skal hun vise Nora, hvordan man hilser på et føl, så {han|hun} ikke bliver bange? Eller skal de lade {Kanel|Stjerne} selv bestemme, om {han|hun} vil hilse?
+
+<valg>
+* Vis Nora hvordan -> vise
+* Lad føllet bestemme -> bestemme
+</valg>
+
+=== vise ===
+
+<billede aeble05_vise_{k|s}>
+
+»Man skal række hånden frem,« sagde Maja. »Med håndfladen opad. Og så venter man. Man må ikke klappe på hovedet. Man klør under manken. Der kan de bedst lide det.«
+
+Nora gjorde præcis, som Maja sagde. Og {Kanel|Stjerne} snusede til hendes hånd, pustede hende varmt på fingrene og lod hende klø.
+
+»Prrrr,« sagde {Kanel|Stjerne}.
+
+»Det betyder, at {han|hun} kan lide dig,« sagde Maja.
+
+»Du er god til det her,« sagde Nora. »Bedre end mig.«
+
+Maja kunne mærke, at ballonen indeni blev pustet op igen. Helt op til normal størrelse. Måske lidt mere.
+
+Og fordi du hjalp Maja med at passe på både {Kanel|Stjerne} og sin nye ven, får du en stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slut>
+
+=== bestemme ===
+
+<billede aeble05_bestemme_{k|s}>
+
+»Vi venter og ser, om {han|hun} vil,« sagde Maja. »En hest kan ikke skyndes. Det siger min morfar.«
+
+De stod helt stille ved hegnet, begge to. Nora var ikke vant til at vente. Hun trippede lidt og kiggede på sit ur. Men hun blev stående.
+
+Og så kom {Kanel|Stjerne}. {Han gik direkte hen til Nora, snusede til hendes hjelm og hev hende så legende i ridehandsken|Hun kom langsomt og forsigtigt, et skridt ad gangen, og lagde til sidst sin bløde mule i Noras hånd}.
+
+Nora lo. Det var første gang, Maja hørte hende le. Det var en god latter, høj og boblende, og den fik Maja til at le med.
+
+»Din morfar er klog,« sagde Nora.
+
+Og fordi du hjalp Maja med at vente, til føllet selv var klar, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== vognen ===
+
+<billede aeble05_vognen>
+
+»Vil du hjælpe mig med at pynte vognen?« spurgte Maja. »Hr. Hansen skal trække den rundt i plantagen.«
+
+Nora tøvede lidt. Men så sagde hun ja.
+
+Vognen stod i laden under et gammelt lagen. Da de trak lagenet af, fløj der en hel sky af støv og halm op, og to svaler susede ud gennem porten. Nora nøs fire gange i træk. Så grinede hun for første gang den dag.
+
+Det var en gammel høstvogn af træ, malet grøn. De bandt grene med æbleblomster på siderne, satte bånd på hjulene og et stort skilt foran, hvor der stod: Æblegården. Nora kunne binde de flotteste sløjfer, Maja nogensinde havde set. Hun havde lært det ved at flette manker.
+
+»Vil du lære mig det?« spurgte Maja.
+
+»Hvis du lærer mig om føl,« sagde Nora.
+
+Så kom morfar med Hr. Hansen, der skulle spændes for. Men Pjok var sluppet ud igen, og nu stod han og spiste blomsterne på vognen, lige så hurtigt som pigerne satte dem på.
+
+Hvad skal pigerne gøre? Skal de få Pjok væk fra vognen med et æble? Eller skal de give Pjok en vigtig opgave til festen?
+
+<valg>
+* Få Pjok væk -> vaek
+* Giv Pjok en opgave -> opgave
+</valg>
+
+=== vaek ===
+
+<billede aeble05_vaek>
+
+Maja tog et æble fra kurven og gik helt hen til Pjok. Han var lille, men han var stædig, og han lagde ørerne lidt tilbage, som om han ville sige: Det er mine blomster.
+
+»Det er de ikke,« sagde Maja. Hun holdt æblet frem med den ene hånd og tog fat i hans pandelok med den anden. Pjok stemte hovene i jorden. Maja stemte gummistøvlerne i jorden. Og så knasede han i æblet og gav op.
+
+Maja førte ham tilbage til hans fold og satte den ekstra krog på lågen. To gange. Imens satte Nora nye blomster på vognen.
+
+»Du er ikke bange for noget, hva?« sagde Nora.
+
+»Kun for Pjok,« sagde Maja. Og så grinede de begge to.
+
+Og fordi du hjalp Maja med at være modig over for verdens mest stædige pony, får du en stjerne for mod.
+
+<stjerne mod>
+
+<videre slut>
+
+=== opgave ===
+
+<billede aeble05_opgave>
+
+»Pjok skal ikke væk,« sagde Maja. »Han skal være med. Han skal bare have en opgave.«
+
+Hun fandt en lille kurv og spændte den fast på Pjoks ryg. I kurven lagde hun små, røde æbler fra kælderen. Sidste års æbler, til alle børnene ved festen.
+
+Og Pjok gik rundt i haven med sin kurv og sine sløjfer, og alle børnene klappede ham og tog et æble. Han var så stolt, at han helt glemte at spise blomsterne. Næsten helt.
+
+»Det er det klogeste, jeg har set længe,« sagde morfar. »Nu har Pjok endelig et job.«
+
+Og fordi du hjalp Maja med at tænke på, hvad Pjok havde brug for, får du en stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slut>
+
+=== slut ===
+
+<billede aeble05_e>
+
+Det blev en dejlig fest. Maja og Nora vandt sækkeløbet sammen, fordi de faldt over målstregen på samme tid. Morfars æblekage blev spist helt op. Og naboens lille dreng fangede en gummiand i fiskedammen og var så glad, at han græd.
+
+Sidst på eftermiddagen blev lyskæderne tændt i æbletræerne. Hr. Hansen trak den grønne vogn langsomt gennem plantagen, med morfar ved tøjlerne og Maja og Nora bagi, mellem blomster og bånd. Alle naboerne gik bagefter og sang.
+
+Ovre på folden stod {Kanel|Stjerne} og {Rosa|Bella} og kiggede på dem med ørerne fremme.
+
+<billede aeble05_f_{k|s}>
+
+Da Nora skulle hjem, satte hun sig op på Måneskin og kiggede ned på Maja.
+
+»Kommer du over til mig på lørdag?« spurgte hun. »Du kan låne min gamle ridehjelm.«
+
+»Gerne,« sagde Maja. Og hun mente det.
+
+Bagefter gik hun ud på folden. {Kanel|Stjerne} kom hen til hende og pustede hende varmt i håret.
+
+»Det var en god fest,« sagde Maja. »Og nu har jeg en veninde.«
+
+Så gik hun ind og satte sig ved køkkenbordet og skrev et langt brev til mor og far i Grønland. Hun skrev om {Kanel|Stjerne}. Om Pjok og sløjferne. Om Hr. Hansens hemmelige træ og om Nora, der var lidt kæphøj i starten, men slet ikke bagefter. Og nederst på brevet tegnede hun alle sine stjerner.
+
+Hvor mange stjerner har du fået indtil nu? Dem kan du se i din stald.
+
+Sådan var foråret på Æblegården. Snart kom sommeren. Og med sommeren kom havet.
+
+Næste gang: Til stranden.

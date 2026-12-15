@@ -1,19 +1,59 @@
 {
- "id": "oe",
- "series": "Øen uden voksne",
- "short": "Øen",
- "order": 2,
- "cover": "oe_cover.webp",
- "sound": "hav",
- "tema": "oe_tema.mp3",
- "intro": [0.0, 12.5],
- "outro": 48.5,
- "eps": [
-  {"ep": 1, "season": 1, "id": "oe01", "title": "Løs i natten", "blurb": "En storm river sejlbåden løs med tre børn om bord. Om morgenen strander de på en ø, hvor der ikke er en eneste voksen."},
-  {"ep": 2, "season": 1, "id": "oe02", "title": "Vand", "blurb": "Kiksene er der nok af, men vandet er sluppet op. Måge Kaptajnen ved måske, hvor der er mere."},
-  {"ep": 3, "season": 1, "id": "oe03", "title": "Fyrtårnet", "blurb": "Døren til det gamle fyrtårn er låst. Indenfor venter en dagbog, som ingen har læst i hundrede år."},
-  {"ep": 4, "season": 1, "id": "oe04", "title": "Lysene i vandet", "blurb": "Om natten gløder havet. Er det spøgelser? Bastian må møde det, han er allermest bange for."},
-  {"ep": 5, "season": 1, "id": "oe05", "title": "Signalet", "blurb": "Der er en båd ude i horisonten. Nu skal de lave et signal, der kan ses langt væk fra."},
-  {"ep": 6, "season": 1, "id": "oe06", "title": "Lyset tændes", "blurb": "Signes dagbog viser vejen op til fyrlampen. Kan tre børn tænde et fyrtårn, der har været slukket i hundrede år?"}
- ]
+  "id": "oe",
+  "series": "Øen uden voksne",
+  "short": "Øen",
+  "voice": "Sulafat",
+  "order": 2,
+  "cover": "oe_cover.webp",
+  "sound": "hav",
+  "tema": "oe_tema.mp3",
+  "intro": [
+    0.0,
+    12.5
+  ],
+  "outro": 48.5,
+  "eps": [
+    {
+      "ep": 1,
+      "season": 1,
+      "id": "oe01",
+      "title": "Løs i natten",
+      "blurb": "En storm river sejlbåden løs med tre børn om bord. Om morgenen strander de på en ø, hvor der ikke er en eneste voksen."
+    },
+    {
+      "ep": 2,
+      "season": 1,
+      "id": "oe02",
+      "title": "Vand",
+      "blurb": "Kiksene er der nok af, men vandet er sluppet op. Måge Kaptajnen ved måske, hvor der er mere."
+    },
+    {
+      "ep": 3,
+      "season": 1,
+      "id": "oe03",
+      "title": "Fyrtårnet",
+      "blurb": "Døren til det gamle fyrtårn er låst. Indenfor venter en dagbog, som ingen har læst i hundrede år."
+    },
+    {
+      "ep": 4,
+      "season": 1,
+      "id": "oe04",
+      "title": "Lysene i vandet",
+      "blurb": "Om natten gløder havet. Er det spøgelser? Bastian må møde det, han er allermest bange for."
+    },
+    {
+      "ep": 5,
+      "season": 1,
+      "id": "oe05",
+      "title": "Signalet",
+      "blurb": "Der er en båd ude i horisonten. Nu skal de lave et signal, der kan ses langt væk fra."
+    },
+    {
+      "ep": 6,
+      "season": 1,
+      "id": "oe06",
+      "title": "Lyset tændes",
+      "blurb": "Signes dagbog viser vejen op til fyrlampen. Kan tre børn tænde et fyrtårn, der har været slukket i hundrede år?"
+    }
+  ]
 }
