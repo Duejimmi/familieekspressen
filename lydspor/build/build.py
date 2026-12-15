@@ -470,7 +470,7 @@ for af in sorted(SERIEROOT.glob('*/afsnit.json')):
         if VARIANT.search(raw):  # {a|b}: to udgaver (fx Kanel/Stjerne); appen vælger ud fra lytterens valg (meta['valg'])
             if not (SERIEWAV / (e['id'] + '_2') / 'plan.json').exists(): print('  ! serie mangler lyd', e['id'] + '_2'); continue
             vb = TMP / 'varianter' / sid; (vb / 'afsnit').mkdir(parents=True, exist_ok=True)
-            if not (vb / 'billeder').exists(): (vb / 'billeder').symlink_to((D / 'billeder').resolve())
+            if not (vb / 'billeder').is_symlink(): (vb / 'billeder').symlink_to((D / 'billeder').resolve())
             (vb / 'afsnit' / f"{e['id']}.txt").write_text(VARIANT.sub(lambda m: m.group(1), raw), encoding='utf-8')
             (vb / 'afsnit' / f"{e['id']}_2.txt").write_text(VARIANT.sub(lambda m: m.group(2), raw), encoding='utf-8')
             nodes, count, ends, exp = jul_valg_noder(e['id'], e['title'], base=vb, wavdir=SERIEWAV)
@@ -1404,7 +1404,7 @@ alma_reps = [
  ("page==='galleri'?drawGallery():drawLibrary();",
   "page==='galleri'?drawGallery():page==='serier'?drawShows():page==='show'?drawShow():page==='godnat'?drawGodnat():drawLibrary();"),
  ("    case 'serie':go('serie');break;\n", "    case 'serie':go('serie');break;\n    case 'serier':go('serier');break;\n    case 'show':if(id&&shows.some(s=>s.id===id))curShow=id;go('show');break;\n    case 'godnat':go('godnat');break;\n"),
- ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-stars{display:flex;gap:18px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:16px}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
+ ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-stars{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:15px;white-space:nowrap}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
  ("const julBanner = ", "const shows = " + json.dumps(shows, ensure_ascii=False) + ";\nconst almaBooks = shows.flatMap(s=>s.books);\nconst julBanner = "),
  ("||julBooks.find(b=>b.id===id);", "||julBooks.find(b=>b.id===id)||almaBooks.find(b=>b.id===id);"),
  ("function drawHome(){", ALMA_JS + "function drawHome(){"),
