@@ -14,7 +14,7 @@ Selvstændig app (én HTML-fil) med 8 interaktive godnathistorier. Hver historie
 - `godnat/` – 4 godnat-hilsner til Vera og Esther, hver i begge rækkefølger (`build/gen_godnat.py`). Appen skifter rækkefølge og hilsen hver gang (localStorage-nøglen `lydspor.godnat.v1`).
 - `billeder/` – illustrationer fra ChatGPT (`<id>_cover` og `<id>_1`–`_4`). Huset, Viggo, Ulven og Månens scener mangler.
 
-App-skabelonen (`Lydspor-Boern.html`, ca. 40 MB med de gamle historier) og den færdige app (ca. 63 MB) ligger ikke i repoet, fordi de er for store. Lydfilerne her laves om til WAV (`ffmpeg -i x.mp3 x.wav`) i `wav/<mappe>/`, før `build.py` køres.
+App-skabelonen ligger i repoet som `build/app-skabelon.html` (app-koden uden de gamle historiedata; giver samme resultat som den store `Lydspor-Boern.html`). Den færdige app ligger ikke i repoet, fordi den er for stor. Lydfilerne her laves om til WAV (`ffmpeg -i x.mp3 x.wav`) i `wav/<mappe>/`, før `build.py` køres.
 
 ## Opsætning (cloud-miljøet "Lawrence")
 - Skill'en `okooo5km/gemini-tts` installeres af miljøets opsætningsscript i `/root/.agents/skills/gemini-tts`.
