@@ -3,6 +3,17 @@
   "series": "Æblegårdens Stutteri",
   "short": "Æblegården",
   "voice": "Laomedeia",
+  "samling": {
+    "titel": "Din stald",
+    "enhed": "stjerner",
+    "tegn": "★",
+    "fundet": "Du fik en stjerne",
+    "slags": {
+      "omsorg": "★ Omsorg",
+      "mod": "★ Mod",
+      "taalmodighed": "★ Tålmodighed"
+    }
+  },
   "valg": {
     "foel": [
       "kanel",

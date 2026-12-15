@@ -100,6 +100,8 @@ Klik. Døren gled til side.
 
 Bag hende kom katten listende ned ad trappen. Den gik forbi hende med halen højt, som om den havde gjort det tusind gange.
 
+<stjerne mod>
+
 <videre slut>
 
 === rist ===
@@ -117,6 +119,8 @@ Malou smilede. Så de kunne se hende. Og så kunne hun lige så godt vise dem no
 Hun bankede på risten. Tre hurtige og tre langsomme. Som en hilsen. Der blev helt stille dernede. Så bankede nogen tilbage. Tre hurtige, tre langsomme.
 
 Lemmen i gulvet gik op af sig selv. Malou lo og gik ned ad trappen.
+
+<stjerne list>
 
 <videre slut>
 
@@ -161,6 +165,8 @@ Nederst stod en dreng med runde briller og sorte krøller. Han havde et værktø
 
 Drengen slugte. »Oskar,« sagde han og rakte hånden frem. »Du er den nye. Kom, de venter.«
 
+<stjerne kode>
+
 <videre slut>
 
 === traad ===
@@ -178,6 +184,8 @@ Hun gik forsigtigt uden om. Langs væggen. Helt stille.
 Bag hende begyndte nogen at klappe. En pige med lang, sort fletning og rød hættetrøje stod i døren.
 
 »Ingen har nogensinde set den streg før,« sagde hun. »Jeg hedder Yasmin. Velkommen.«
+
+<stjerne hukommelse>
 
 <videre slut>
 

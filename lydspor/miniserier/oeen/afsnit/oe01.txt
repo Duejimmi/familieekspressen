@@ -108,6 +108,8 @@ Lilje grinede så meget, at hun faldt om i tangen. Og Ida skrev i notesbogen: Ly
 
 »Det så jeg godt,« sagde Bastian.
 
+<stjerne sneglehus>
+
 <videre slut>
 
 === grotte ===
@@ -127,6 +129,8 @@ I lygtens lys lå en sæl. En stor, grå sæl med lange knurhår og blanke, sort
 »Han bor her,« sagde Lilje. »Vi kan ikke tage hans hus.«
 
 Så byggede de deres lejr lige uden for grotten i stedet. Med sælen som nabo.
+
+<stjerne rav>
 
 <videre slut>
 
@@ -177,6 +181,8 @@ Bastian lod armene falde. Ida skrev: Skibe set: 1. Skibe, der så os: 0.
 
 »Næste gang,« sagde hun. »Næste gang skal vi have et signal. Noget, de kan se langt væk fra.«
 
+<stjerne kort>
+
 <videre slut>
 
 === maage ===
@@ -194,6 +200,8 @@ Bag bænken var der en smal sti med flade sten. Den førte op mod klippen. Op mo
 »Den sti har nogen lagt,« sagde Bastian. »For længe siden.«
 
 Kaptajnen skræppede tilfreds, som om han ville sige: Hvad sagde jeg? Og så stjal han alligevel en kiks fra Bastians lomme.
+
+<stjerne fjer>
 
 <videre slut>
 

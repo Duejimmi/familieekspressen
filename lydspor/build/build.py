@@ -488,7 +488,7 @@ for af in sorted(SERIEROOT.glob('*/afsnit.json')):
         print('ok serie', e['id'], 'scener', list(nodes), 'count', count, 'ends', ends, 'ca.', round(exp), 's')
     if not eps: continue
     cover = D / 'billeder' / meta.get('cover', f'{sid}_cover.webp')
-    shows.append({**({'valg': meta['valg']} if meta.get('valg') else {}), 'id': sid, 'title': meta['series'], 'short': meta.get('short', meta['series']), 'order': meta.get('order', 99),
+    shows.append({**({'valg': meta['valg']} if meta.get('valg') else {}), **({'samling': meta['samling']} if meta.get('samling') else {}), 'id': sid, 'title': meta['series'], 'short': meta.get('short', meta['series']), 'order': meta.get('order', 99),
                   'banner': uri(cover.read_bytes(), 'image/webp') if cover.exists() else '', 'books': eps})
     if meta.get('tema'):  # kort kendingsmelodi før og efter (ikke godnat-musikken)
         a0, a1 = meta.get('intro', [0.0, 14.0])
@@ -1330,7 +1330,7 @@ function drawShow(){
   const row=b=>{
     const h=state.history[b.id],done=complete(b),go=started(b)&&!done,w=go?wholeTime(b,h):null;
     const found=h?.found?.length||0;
-    const sv=s.valg?` · ★ ${starsGot(s,b).length} af ${starsIn(b).length}`:'';
+    const sv=s.samling?` · ${s.samling.tegn||'★'} ${starsGot(s,b).length} af ${starsIn(b).length}`:'';
     const st=done?`${icon('check',15)}Hørt · ${found} af ${b.ends} slutninger fundet${sv}`:go?`${icon('wave',15)}${seconds(w.left)} tilbage`:`${icon('clock',15)}Ca. ${b.min} min · ${b.ends} slutninger`;
     const img=b.art?`<img class="cover" src="${b.art}" alt="" draggable="false">`:`<span class="cover jul-ph" data-day=""></span>`;
     const acts=`<button class="ep-play" data-act="${done?'fromstart':'open'}" data-id="${b.id}">${icon(done?'reset':'play',17)}${done?'Hør igen':go?'Fortsæt':'Start'}</button>`
@@ -1379,22 +1379,31 @@ function serieMark(b,n){
 const starsIn=b=>[...new Set(Object.values(b.nodes).map(n=>n.star).filter(Boolean))];
 const starsGot=(s,b)=>[].concat(serieMem[s.id]?.stjerner?.[b.id]||[]);
 function stald(s){
-  if(!s.valg)return '';
+  const c=s.samling;if(!c)return '';
   const m=serieMem[s.id]||{valg:{},stjerner:{}};
-  const [key]=Object.keys(s.valg),v=m.valg[key];
-  const name=v?v[0].toUpperCase()+v.slice(1):'';
   const all=Object.values(m.stjerner).flat(),cnt=k=>all.filter(x=>x===k).length;
   const total=s.books.reduce((a,b)=>a+starsIn(b).length,0);
-  const kinds=[['omsorg','Omsorg'],['mod','Mod'],['taalmodighed','Tålmodighed']];
-  return `<section class="stald"><h2>Din stald</h2><p>${name?`${key==='foel'?'Dit føl':'Dit valg'}: <b>${esc(name)}</b>`:'Du vælger dit føl i afsnit 1.'}</p>
-    <p class="stald-sum">${all.length} af ${total} stjerner fundet${all.length&&all.length<total?'. Lyt igen og vælg en anden vej for at finde flere.':''}</p>
-    <div class="stald-stars">${kinds.map(([k,l])=>`<span class="stald-star"><span class="stald-n">${cnt(k)}</span> ★ ${l}</span>`).join('')}</div></section>`;
+  let top='';
+  if(s.valg){const [key]=Object.keys(s.valg),v=m.valg[key],name=v?v[0].toUpperCase()+v.slice(1):'';
+    top=`<p>${name?`${key==='foel'?'Dit føl':'Dit valg'}: <b>${esc(name)}</b>`:'Du vælger dit føl i afsnit 1.'}</p>`;}
+  else if(c.tekst)top=`<p>${esc(c.tekst)}</p>`;
+  let rang='';
+  if(c.rang){let r=c.rang[0][1];for(const [n,l] of c.rang)if(all.length>=n||(n==='alle'&&all.length>=total&&total))r=l;rang=`<p class="stald-rang">Din rang: <b>${esc(r)}</b></p>`;}
+  return `<section class="stald"><h2>${esc(c.titel)}</h2>${top}${rang}
+    <p class="stald-sum">${all.length} af ${total} ${esc(c.enhed)} fundet${all.length<total?(all.length?'. Lyt igen og vælg en anden vej for at finde flere.':'. Hver slutning giver noget nyt.'):''}</p>
+    <div class="stald-stars">${Object.entries(c.slags).map(([k,l])=>`<span class="stald-star${cnt(k)?'':' stald-tom'}"><span class="stald-n">${cnt(k)}</span> ${esc(l)}</span>`).join('')}</div></section>`;
+}
+function fundKort(){
+  const s=showOf(current),n=node();
+  if(!s?.samling||!n?.star)return '';
+  const l=s.samling.slags[n.star]||n.star;
+  return `<div class="fund-kort">${esc(s.samling.fundet||'Du fandt')}: <b>${esc(l)}</b><span>${esc(s.samling.titel)}</span></div>`;
 }
 const nextEp=b=>{const s=showOf(b),i=s.books.indexOf(s.books.find(x=>x.id===b.id));return s.books[i+1]||null;};
 function almaEnd(){
-  const nx=nextEp(current);
-  if(!nx||(autoPending&&autoTarget))return '';
-  return `<button class="answer" data-act="open" data-id="${nx.id}">${icon('play')}Næste afsnit: ${esc(nx.title)}${icon('arrow')}</button>`;
+  const nx=nextEp(current),f=fundKort();
+  if(!nx||(autoPending&&autoTarget))return f;
+  return f+`<button class="answer" data-act="open" data-id="${nx.id}">${icon('play')}Næste afsnit: ${esc(nx.title)}${icon('arrow')}</button>`;
 }
 """
 alma_reps = [
@@ -1410,7 +1419,7 @@ alma_reps = [
  ("page==='galleri'?drawGallery():drawLibrary();",
   "page==='galleri'?drawGallery():page==='serier'?drawShows():page==='show'?drawShow():page==='godnat'?drawGodnat():drawLibrary();"),
  ("    case 'serie':go('serie');break;\n", "    case 'serie':go('serie');break;\n    case 'serier':go('serier');break;\n    case 'show':if(id&&shows.some(s=>s.id===id))curShow=id;go('show');break;\n    case 'godnat':go('godnat');break;\n"),
- ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-sum{margin-top:6px!important;opacity:.8;font-size:14px}.stald-stars{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:15px;white-space:nowrap}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
+ ("</style>", ".show-list{display:grid;gap:18px;margin-bottom:24px}.show-card{cursor:pointer}.alma-hero{cursor:pointer}.season-head{margin:26px 0 12px}.stald{margin:22px 0 6px;padding:16px 20px;border-radius:18px;background:rgba(255,255,255,.07)}.stald h2{margin:0 0 4px;font-size:20px}.stald p{margin:0}.stald-sum{margin-top:6px!important;opacity:.8;font-size:14px}.stald-stars{display:flex;gap:6px 14px;flex-wrap:wrap;margin-top:10px}.stald-star{font-size:15px;white-space:nowrap}.stald-n{font-weight:700;font-size:20px;color:#ffd36b}.stald-tom{opacity:.45}.stald-rang{margin-top:4px!important}.fund-kort{margin:0 0 12px;padding:12px 16px;border-radius:14px;background:rgba(255,211,107,.14);border:1px solid rgba(255,211,107,.35);font-size:16px}.fund-kort b{color:#ffd36b}.fund-kort span{display:block;font-size:13px;opacity:.75;margin-top:2px}\n@media(max-width:720px){nav{gap:18px}}@media(max-width:370px){nav{gap:13px}nav button{font-size:13px}}\n</style>"),
  ("const julBanner = ", "const shows = " + json.dumps(shows, ensure_ascii=False) + ";\nconst almaBooks = shows.flatMap(s=>s.books);\nconst julBanner = "),
  ("||julBooks.find(b=>b.id===id);", "||julBooks.find(b=>b.id===id)||almaBooks.find(b=>b.id===id);"),
  ("function drawHome(){", ALMA_JS + "function drawHome(){"),

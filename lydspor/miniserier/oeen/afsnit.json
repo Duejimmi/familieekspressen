@@ -3,6 +3,21 @@
   "series": "Øen uden voksne",
   "short": "Øen",
   "voice": "Sulafat",
+  "samling": {
+    "titel": "Idas notesbog",
+    "enhed": "fund",
+    "tegn": "🐚",
+    "fundet": "Ida tegner det ind i notesbogen",
+    "tekst": "Alt, I finder på øen, tegner Ida ind i sin notesbog.",
+    "slags": {
+      "rav": "🟠 Ravsten",
+      "fjer": "🪶 Kaptajnens fjer",
+      "glas": "💎 Havglas",
+      "sneglehus": "🐚 Sneglehus",
+      "kort": "🗺️ Bid af økortet",
+      "signe": "📜 Side fra Signes dagbog"
+    }
+  },
   "order": 2,
   "cover": "oe_cover.webp",
   "sound": "hav",

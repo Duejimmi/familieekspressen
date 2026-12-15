@@ -3,6 +3,21 @@
   "series": "Den trettende dør",
   "short": "Døren",
   "voice": "Achernar",
+  "samling": {
+    "titel": "Nøgleringen",
+    "enhed": "nøgler",
+    "tegn": "🗝️",
+    "fundet": "En ny nøgle til nøgleringen",
+    "tekst": "Hver verden giver en nøgle. Måske passer de til andre døre.",
+    "slags": {
+      "messing": "🗝️ Messingnøglen",
+      "glas": "🔹 Glasnøglen",
+      "papir": "📄 Papirnøglen",
+      "soelv": "⚪ Sølvnøglen",
+      "jern": "⚫ Jernnøglen",
+      "guld": "✨ Guldnøglen"
+    }
+  },
   "order": 4,
   "cover": "doer_cover.webp",
   "sound": "drage",

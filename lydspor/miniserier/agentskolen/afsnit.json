@@ -3,6 +3,42 @@
   "series": "Agentskolen",
   "short": "Agentskolen",
   "voice": "Fenrir",
+  "samling": {
+    "titel": "Dine agentmærker",
+    "enhed": "mærker",
+    "tegn": "🎖️",
+    "fundet": "Nyt agentmærke",
+    "tekst": "Hver mission giver et mærke. Saml mærker og stig i rang.",
+    "rang": [
+      [
+        0,
+        "Kadet"
+      ],
+      [
+        3,
+        "Spejder"
+      ],
+      [
+        6,
+        "Agent"
+      ],
+      [
+        10,
+        "Specialagent"
+      ],
+      [
+        "alle",
+        "Mesteragent"
+      ]
+    ],
+    "slags": {
+      "kode": "🔐 Kodemærket",
+      "gadget": "🔧 Skruenøglen",
+      "hukommelse": "📷 Fotografens øje",
+      "mod": "🦁 Løvemærket",
+      "list": "🕶️ Skyggemærket"
+    }
+  },
   "order": 3,
   "cover": "agent_cover.webp",
   "sound": "pejs",
