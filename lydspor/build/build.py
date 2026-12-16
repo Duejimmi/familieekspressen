@@ -1407,6 +1407,13 @@ function almaEnd(){
 }
 """
 alma_reps = [
+ ("  if(state.volume)ambience.start(current.sound||current.id,state.volume);\n}\n",
+  "  if(state.volume)ambience.start(current.sound||current.id,state.volume);\n  playWatch(seq);\n}\n"
+  "// Vagthund (iPhone): hvis fortællingen ikke kommer i gang, prøv igen; ellers stop skovlyden og bed om et tryk på afspil.\n"
+  "let watchT=0;\nfunction playWatch(seq){\n  clearTimeout(watchT);audio.muted=false;const t0=audio.currentTime;\n"
+  "  const stuck=()=>current&&seq===loadNumber&&!audio.paused&&!record().ended&&audio.currentTime<=t0+.05;\n"
+  "  watchT=setTimeout(()=>{if(!stuck())return;audio.pause();audio.play().catch(()=>{});\n"
+  "    watchT=setTimeout(()=>{if(!stuck())return;audio.pause();ambience.stop();updatePlay();notify('Tryk på afspil for at høre historien.');},7000);},7000);\n}\n"),
  ('<nav aria-label="Hovedmenu"><button data-act="home" id="homeTab">Historier</button><button data-act="library" id="libTab">Mit bibliotek</button></nav>',
   '<nav aria-label="Hovedmenu"><button data-act="home" id="homeTab">Forside</button><button data-act="serier" id="showsTab">Serier</button><button data-act="godnat" id="godnatTab">Godnat</button><button data-act="library" id="libTab">Mit bibliotek</button></nav>'),
  ("  for(const [id,key] of [['#homeTab','home'],['#libTab','library']]){\n    if(page===key) $(id).setAttribute('aria-current','page');\n    else $(id).removeAttribute('aria-current');\n  }\n  document.title=page==='player'?current.title+' · Lydspor':page==='library'?'Mit bibliotek · Lydspor':'Lydspor · Godnathistorier';",
