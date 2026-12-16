@@ -1,0 +1,190 @@
+=== start ===
+
+Velkommen til Æblegårdens Stutteri. Tredje afsnit. Grimen.
+
+<short pause>
+
+Sidst på Æblegården kom {Kanel|Stjerne} ud på marken for første gang. Og Pjok stak af til gulerødderne. Igen.
+
+<short pause>
+
+<billede aeble03_b>
+
+Det havde regnet hele natten. Om morgenen dryppede det fra tagrenden, og hele gården duftede af våd jord og nyslået græs. Vandpytterne i gården spejlede den blå himmel, og Maja hoppede i hver eneste af dem på vej over til stalden.
+
+Inde i stalden var det tørt og lunt. Maja havde fået sin egen lille møggreb, og hun var blevet rigtig god til at muge ud. Det våde strå i trillebøren, frisk, gyldent halm i boksen. Hestene kiggede på hende, mens hun arbejdede, og Hr. Hansen puffede hende i ryggen, når hun var for langsom med havren.
+
+Da hun var færdig, kom morfar med noget i hånden. Det var en lille grime af blødt, rødt læder, og den var så lille, at den kunne passe til en hund.
+
+»Det er en føllegrime,« sagde morfar. »Den skal {Kanel|Stjerne} lære at gå med. Så kan vi føre {ham|hende} rundt, når {han|hun} bliver større. Til smeden. Til dyrlægen. Og ud på store eventyr.«
+
+Han pegede på Hr. Hansen, der stod i sin boks med en gammel, brun grime på. »Han har gået med grime, siden han var lige så lille. Alle heste skal lære det.«
+
+»Kan {han|hun} ikke bare lære det i dag?« spurgte Maja.
+
+Morfar smilede ind i skægget. »Hvad siger jeg altid?«
+
+Maja sukkede. »En hest kan ikke skyndes.«
+
+Hvis du selv skulle vælge en grime til dit føl, hvilken farve skulle den så have? Blå som himlen? Gul som en smørblomst? Maja havde valgt rød. Rød som et æble.
+
+<short pause>
+
+<billede aeble03_c_{k|s}>
+
+Inde i boksen stod {Kanel|Stjerne} ved sin mor. {Han|Hun} var vokset. Benene var ikke så vaklende længere, pelsen skinnede, og den lille hale svippede fra side til side.
+
+Maja holdt grimen frem. {Kanel snusede straks til den, tog den i munden og trak, som om det var et legetøj|Stjerne kiggede på grimen og trådte et skridt tilbage, helt ind til sin mor}.
+
+»{Han|Hun} ved ikke, hvad det er,« sagde morfar. »Alt nyt er lidt mærkeligt, når man er tre uger gammel. Det er det også, når man er niogtres.«
+
+Hvordan skal Maja lære {Kanel|Stjerne} grimen at kende? Skal hun gøre det til en leg? Eller skal hun hænge grimen op på lågen, så {han|hun} kan vænne sig til den i ro og mag?
+
+<valg>
+* Gør det til en leg -> leg
+* Hæng grimen på lågen -> haenge
+</valg>
+
+=== leg ===
+
+<billede aeble03_leg_{k|s}>
+
+Maja fandt på en leg. Hun gemte en lille bid gulerod i den ene hånd og holdt grimen i den anden. Så holdt hun begge hænder frem.
+
+»Hvor er guleroden?« sagde hun. »Find den!«
+
+{Kanel|Stjerne} snusede. Først til den tomme hånd. Så til den anden. Og hver gang {han|hun} fandt guleroden, rørte grimen lige ved {hans|hendes} mule. Lidt. Kun et øjeblik.
+
+De legede det igen og igen. {Kanel blev hurtigere og hurtigere og puffede utålmodigt til hendes hænder|Stjerne blev modigere og modigere og lod til sidst grimen ligge på mulen, mens hun tyggede}. Snart var grimen ikke mærkelig længere. Den var bare den ting, der kom sammen med gulerødder.
+
+»Du er en snu en,« sagde morfar. »Men nu kommer det svære. Den skal over hovedet.«
+
+Hvad skal Maja gøre nu? Skal hun prøve at få grimen på, mens legen går godt? Eller skal hun stoppe, mens det er sjovt, og prøve igen i morgen?
+
+<valg>
+* Prøv nu -> nu
+* Prøv igen i morgen -> imorgen
+</valg>
+
+=== nu ===
+
+<billede aeble03_nu_{k|s}>
+
+Maja holdt grimen helt åben, som en lille ring. Så holdt hun guleroden på den anden side.
+
+For at nå guleroden måtte {Kanel|Stjerne} stikke mulen igennem grimen. {Han|Hun} tøvede. Maja holdt vejret. {Rosa|Bella} kiggede på dem. Og så stak {han|hun} mulen igennem og snuppede guleroden.
+
+Hurtigt, men roligt, lagde Maja remmen bag {hans|hendes} ører og lukkede spændet. Klik.
+
+{Kanel|Stjerne} rystede på hovedet. {Han|Hun} gik et par skridt baglæns og så meget overrasket ud. Men så kiggede {han|hun} på Maja, som om {han|hun} ville sige: Nå. Var det bare det?
+
+»Det var modigt gjort,« sagde morfar. »Af jer begge to. Det første klik er altid det sværeste.«
+
+Og fordi du hjalp Maja med at være modig, får du en stjerne for mod.
+
+<stjerne mod>
+
+<videre slut>
+
+=== imorgen ===
+
+<billede aeble03_imorgen_{k|s}>
+
+»I morgen,« sagde Maja. »Nu har vi det sjovt. Det skal vi huske.«
+
+Hun gav {Kanel|Stjerne} den sidste bid gulerod og kløede {ham|hende} under manken. Morfar nikkede langsomt, som om hun havde sagt noget meget klogt.
+
+Og næste morgen, da Maja kom ned i stalden, stod {Kanel|Stjerne} ved lågen og ventede på hende. {Han|Hun} snusede straks efter guleroden. Og efter grimen. Det var nemt. Næsten for nemt. Mulen igennem, remmen bag ørerne, klik.
+
+»Det er det, jeg mener,« sagde morfar. »Hvis man stopper, mens det er sjovt, så glæder de sig til næste gang.«
+
+Og fordi du hjalp Maja med at vente til i morgen, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== haenge ===
+
+<billede aeble03_haenge_{k|s}>
+
+Maja hængte grimen på lågen til boksen. Lavt nede, så {Kanel|Stjerne} kunne nå den.
+
+Hele dagen kiggede hun til den. Om morgenen havde {Kanel|Stjerne} ikke rørt den. Ved middagstid havde {han|hun} snuset til den. Og om eftermiddagen stod {han|hun} og nussede den med mulen, som om det var en gammel ven.
+
+»{Han|Hun} har vænnet sig til den,« sagde morfar. »Helt af sig selv. Nu er den ikke farlig længere.«
+
+Pludselig hørte de et knas fra den anden boks. Pjok havde stukket hovedet over væggen og var i fuld gang med at tygge på en anden grime. Sin egen.
+
+»Pjok!« råbte Maja og morfar på samme tid.
+
+Hvad skal Maja gøre nu? Skal hun redde Pjoks grime først? Eller skal hun blive hos {Kanel|Stjerne} og prøve den lille grime på?
+
+<valg>
+* Red Pjoks grime -> redpjok
+* Prøv grimen på -> paa
+</valg>
+
+=== redpjok ===
+
+<billede aeble03_redpjok>
+
+Maja løb hen til Pjoks boks. Pjok holdt grimen fast med tænderne og trak, og Maja trak i den anden ende.
+
+»Slip, Pjok!« Det blev til en tovtrækning. Pjok var lille, men han var stærk. Og han syntes, det var den sjoveste leg i verden.
+
+Maja holdt fast. Hun satte gummistøvlerne i halmen og trak alt, hvad hun kunne, og hun gav ikke op. Og så, med ét, slap Pjok. Maja satte sig på numsen i halmen med grimen i hænderne og halm i håret.
+
+Pjok kiggede ned på hende og prustede. Prrrr. Han havde det tydeligvis meget godt.
+
+Grimen var lidt våd og havde tandmærker. Men den var hel. Maja hængte den højt op, hvor ingen ponyer kunne nå den.
+
+Da hun kom tilbage til {Kanel|Stjerne}, stod {han|hun} og ventede. Og den lille grime gled på uden problemer, som om {han|hun} havde gået med den hele sit liv.
+
+Og fordi du hjalp Maja med at være modig over for verdens mest stædige pony, får du en stjerne for mod.
+
+<stjerne mod>
+
+<videre slut>
+
+=== paa ===
+
+<billede aeble03_paa_{k|s}>
+
+Maja lod morfar klare Pjok. Hun tog den lille, røde grime ned og gik ind til {Kanel|Stjerne}.
+
+Hun gjorde det langsomt. Hun snakkede stille hele tiden, om æbletræer og om sommer og om alt det, de skulle opleve sammen. Hun lod {ham|hende} snuse til grimen. Så lagde hun den om mulen. Så op bag ørerne. Klik.
+
+{Kanel|Stjerne} stod helt stille og lyttede til hendes stemme. Det var, som om {han|hun} slet ikke opdagede grimen.
+
+»Sådan,« sagde morfar henne fra Pjoks boks. Han havde en tygget grime i hånden og hø i skægget. »Det var det fineste, jeg har set længe.«
+
+Og fordi du hjalp Maja med at være så rolig og blid, får du en stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slut>
+
+=== slut ===
+
+<billede aeble03_e_{k|s}>
+
+Om eftermiddagen gik Maja den første tur med {Kanel|Stjerne} i grime. Ikke langt. Kun fra boksen og ud til marken. Morfar gik ved siden af og førte {Rosa|Bella}, så {Kanel|Stjerne} kunne se sin mor hele vejen.
+
+Et skridt ad gangen. Maja med grimeskaftet i hånden. {Kanel|Stjerne} ved siden af hende, med ørerne fremme og den røde grime på. Én gang stoppede {han|hun} op for at kigge på en vandpyt. Én gang ville {han|hun} hellere spise en mælkebøtte. Men Maja ventede, og så gik de videre.
+
+Postbudet standsede sin cykel ude på vejen og vinkede.
+
+»Godt gået, I to!« råbte han.
+
+Maja vinkede igen. Hun var lige ved at revne af stolthed.
+
+Da de nåede marken, tog hun grimen af igen. {Kanel|Stjerne} rystede sig, så manken stod ud til alle sider, og løb så hen til sin mor for at fortælle det hele. Det lød i hvert fald sådan. Et lille, lyst vrinsk.
+
+Om aftenen hængte Maja den lille, røde grime op i sadelrummet, hvor alle gårdens grimer og trenser hang på række. Morfar havde skruet en ny krog op til den. Den sad lavere end alle de andre, så Maja selv kunne nå. Og over krogen havde han skåret et lille bogstav med sin lommekniv. {K for Kanel|S for Stjerne}.
+
+»Nu har {han|hun} sin egen plads,« sagde morfar. »Ligesom de store.«
+
+Den aften tegnede Maja en lille, rød grime i sin dagbog. Og under den skrev hun: Vi gik sammen. Hele vejen.
+
+Næste gang: Hr. Hansens hemmelighed.

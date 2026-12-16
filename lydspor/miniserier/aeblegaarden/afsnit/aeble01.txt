@@ -1,0 +1,248 @@
+=== start ===
+
+Velkommen til Æblegårdens Stutteri. Første afsnit. To føl i april.
+
+<short pause>
+
+<billede aeble01_b>
+
+Bilen kørte op ad den lange grusvej, og Maja trykkede næsen mod ruden. Der lå den. Æblegården. Et gammelt, hvidt stuehus med stråtag, en rød stald og bag den rækker på rækker af æbletræer, der ventede på at blomstre.
+
+Majas mor og far skulle arbejde i Grønland et helt år. Og Maja skulle bo her. Hos morfar Aksel. Hos hestene.
+
+Morfar stod allerede i gården. Han var stor som en dør, havde gråt skæg og sin gamle, grønne kasket på. Ved siden af ham logrede en gylden hund så hårdt, at hele bagenden svingede med.
+
+»Det er Bamse,« sagde morfar. »Han har glædet sig i en uge. Det har jeg også.«
+
+Maja krammede dem begge to. Bamse fik det længste kram.
+
+<short pause>
+
+<billede aeble01_c>
+
+Inde i stalden duftede der af hø og heste og noget sødt. Æbler, sagde morfar. Der stod altid en kasse æbler fra sidste år.
+
+Forrest stod Hr. Hansen, en stor, sort hest med gråt mule. Han var den ældste på gården. Han stak hovedet ud over lågen og pustede Maja varmt i håret.
+
+»Han siger goddag,« sagde morfar. »Og han siger, at du er velkommen.«
+
+Men fra den næste boks lød der en lille, fræk lyd. Knas. Knas. En tyk, lille shetlandspony med en kæmpe pandelok havde stukket mulen ned i Majas jakkelomme og fundet et æble, som hun ikke engang vidste var der.
+
+»Det er Pjok,« sukkede morfar. »Han stjæler. Og han åbner låger. Og han fortryder aldrig noget.«
+
+Maja grinede så meget, at hun måtte sætte sig på en høballe.
+
+<short pause>
+
+Til sidst viste morfar hende de to store bokse bagerst. I den ene stod Rosa, en rolig, rødbrun hoppe. I den anden stod Bella, lys og gylden som honning. Begge to havde store, runde maver.
+
+»De venter føl,« sagde morfar. »Hvilken dag som helst nu. Og ved du hvad, Maja? En hest kan ikke skyndes.«
+
+<short pause>
+
+<billede aeble01_d>
+
+Næste morgen, lige da solen kom op, bankede det på Majas dør.
+
+»Maja,« sagde morfar. »Tag dine gummistøvler på. Der er sket noget.«
+
+Hun løb over gården i nattøj og gummistøvler. Duggen glimtede på græsset. Og inde i stalden stod morfar og smilede helt op til kasketten.
+
+I Rosas boks stod et lille, kastanjebrunt føl på fire lange, vaklende ben. Det havde fire hvide sokker, som om det havde trådt i en spand mælk.
+
+Og i Bellas boks lå et lille, gråt føl i halmen. Midt i panden havde det en hvid stjerne.
+
+»Begge to i nat,« sagde morfar. »Det er der ikke mange, der har oplevet.«
+
+Maja kunne næsten ikke trække vejret. Det var det smukkeste, hun nogensinde havde set.
+
+»Maja,« sagde morfar. »Det ene af dem skal være dit. Dit at passe, hele året. Du må vælge. Og din makker derhjemme må gerne hjælpe dig.«
+
+Han nikkede mod det kastanjebrune føl. »Ham der kalder vi Kanel. Han er modig og nysgerrig.« Så nikkede han mod det grå. »Og hende der hedder Stjerne. Hun er blid og forsigtig, og hun er klog.«
+
+Hvilket føl skal være Majas? Den modige, kastanjebrune Kanel med de fire hvide sokker? Eller den blide, grå Stjerne med stjernen i panden?
+
+<valg>
+* Kanel -> kanel
+* Stjerne -> stjerne
+</valg>
+
+=== kanel ===
+
+<husk foel kanel>
+
+<billede aeble01_kanel>
+
+»Kanel,« sagde Maja. »Det skal være Kanel.«
+
+Morfar nikkede, som om han havde vidst det hele tiden. Han åbnede lågen til Rosas boks, og Maja listede ind.
+
+Rosa løftede hovedet og kiggede på hende med store, brune øjne. Så pustede hun ud gennem næseborene, et langt, roligt pust. Det betød, at det var i orden.
+
+Kanel var ikke spor genert. Han vaklede hen mod Maja på sine lange ben, snublede over sine egne hove og stod pludselig lige foran hende. Han snusede til hendes gummistøvler. Til hendes knæ. Så tog han hendes pyjamasærme i munden og trak.
+
+»Av, din lille frækkert,« fnisede Maja.
+
+»Han er nysgerrig,« sagde morfar. »Det er godt. Men nu skal han lære dig at kende, og du skal lære ham at kende. Det første, man gør med et føl, er det vigtigste.«
+
+Hvad skal Maja gøre nu? Skal hun sætte sig helt stille i halmen og vente på, at Kanel kommer til hende? Eller skal hun hente den bløde børste og give ham hans allerførste strigling?
+
+<valg>
+* Sæt dig stille i halmen -> vente
+* Hent den bløde børste -> boerste
+</valg>
+
+=== vente ===
+
+<billede aeble01_vente>
+
+Maja satte sig i halmen med benene over kors. Hun sagde ingenting. Hun rørte sig ikke. Hun trak bare vejret, langsomt og stille.
+
+Kanel kiggede på hende. Han kiggede på sin mor. Han kiggede på Maja igen. Så tog han et skridt. Og et til. Og så stod han der, med mulen helt nede ved hendes ansigt, og pustede hende i øret. Det kildede.
+
+Han lugtede til hendes hår, til hendes kinder og til hendes hænder. Til sidst foldede han sine lange ben sammen, ligesom en klapstol, og lagde sig i halmen lige ved siden af hende.
+
+Maja turde næsten ikke smile. Men hun smilede alligevel.
+
+»Der kan du se,« sagde morfar stille fra lågen. »En hest kan ikke skyndes. Men hvis man venter, så kommer den.«
+
+Og fordi du hjalp Maja med at vente, får du din allerførste stjerne. En stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slutk>
+
+=== boerste ===
+
+<billede aeble01_boerste>
+
+Maja hentede den allerblødeste børste fra kassen. Den var lavet af gedehår og var så blød som en kattekilling.
+
+»Start ved halsen,« sagde morfar. »Med små, rolige strøg. Og aldrig bagfra.«
+
+Kanel stod helt stille, da børsten rørte ham første gang. Så rystede han hele kroppen, så Maja var lige ved at tabe den. Men hun blev ved. Små, rolige strøg ned ad halsen. Hen over ryggen. Og pludselig sænkede Kanel hovedet, lukkede øjnene halvt i og lavede en lille, sjov lyd med læberne. Blub, blub, blub.
+
+»Han nyder det,« sagde morfar. »Det gør de kun, når de stoler på en.«
+
+Rosa kiggede på dem og knasede hø, som om hun syntes, det var helt i orden, at der var kommet en barnepige.
+
+Og fordi du hjalp Maja med at passe så godt på Kanel, får du din allerførste stjerne. En stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slutk>
+
+=== stjerne ===
+
+<husk foel stjerne>
+
+<billede aeble01_stjerne>
+
+»Stjerne,« sagde Maja. »Det skal være Stjerne.«
+
+Morfar nikkede, som om han havde vidst det hele tiden. Han åbnede lågen til Bellas boks, og Maja listede ind.
+
+Bella løftede sit lyse hoved og kiggede på hende. Så pustede hun ud, et langt, roligt pust. Det betød, at det var i orden.
+
+Men Stjerne var ikke modig. Hun rejste sig på sine lange, vaklende ben og gemte sig straks bag sin mor. Kun hendes hoved stak frem, med den hvide stjerne i panden og to store, mørke øjne, der kiggede på Maja.
+
+»Hun er bange,« hviskede Maja.
+
+»Hun er forsigtig,« sagde morfar. »Det er noget andet. Forsigtige heste bliver tit de klogeste. Men du skal vise hende, at du er en ven.«
+
+Hvordan skal Maja vise Stjerne, at hun er en ven? Skal hun nynne en lille, stille melodi for hende? Eller skal hun tage mod til sig og række hånden helt frem?
+
+<valg>
+* Nyn en stille melodi -> nynne
+* Ræk hånden frem -> haand
+</valg>
+
+=== nynne ===
+
+<billede aeble01_nynne>
+
+Maja satte sig på hug i halmen. Så begyndte hun at nynne. Ikke en rigtig sang. Bare en lille melodi, som hun fandt på, mens hun nynnede den. Om en grå hest med en stjerne. Om æbletræer og grønt græs.
+
+Stjerne lyttede. Hendes ører drejede frem mod Maja, ligesom to små radarer. Hun tog et skridt frem bag sin mor. Og et til.
+
+Til sidst stod hun lige foran Maja og snusede til hendes hår. Så lagde hun sin bløde mule mod Majas kind, helt stille, som et lille kys.
+
+Bella brummede dybt nede i halsen. Det lød næsten, som om hun nynnede med.
+
+»Den melodi skal du huske,« sagde morfar. »Nu er det jeres melodi.«
+
+Og fordi du hjalp Maja med at passe så godt på Stjerne, får du din allerførste stjerne. En stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre sluts>
+
+=== haand ===
+
+<billede aeble01_haand>
+
+Maja tog en dyb indånding. Så rakte hun langsomt hånden frem, med håndfladen opad og fingrene helt stille. Hendes hjerte bankede.
+
+Stjerne kiggede på hånden længe. Hun strakte halsen frem, så langt hun kunne, uden at flytte benene. Hendes mule var blød som fløjl og kildede, da hun snusede til Majas fingre.
+
+Så skete det. Stjerne trådte frem fra sin mors skygge. Et lille skridt. Så stod hun helt fremme og lod Maja klø hende under manken, der hvor heste bedst kan lide det.
+
+»Det var modigt,« sagde morfar. »Af jer begge to.«
+
+Og fordi du hjalp Maja med at være modig, får du din allerførste stjerne. En stjerne for mod.
+
+<stjerne mod>
+
+<videre sluts>
+
+=== slutk ===
+
+<billede aeble01_e_k>
+
+Senere sad Maja og morfar ved køkkenbordet og spiste havregrød med æblemos. Bamse lå under bordet og håbede på, at noget ville falde ned.
+
+»Morfar,« sagde Maja. »Må jeg skrive hans navn på boksen?«
+
+Morfar fandt et stykke kridt. Og på den lille, sorte tavle på Rosas boks skrev Maja med sine allerpæneste bogstaver: Kanel. Og nedenunder, lidt mindre: Majas.
+
+Hele dagen gik hun frem og tilbage til stalden. Kanel drak mælk hos sin mor. Kanel sov i halmen. Kanel vågnede, prøvede at hoppe, faldt og rejste sig igen.
+
+Fra den anden boks lød der et lille knas. Pjok havde fundet endnu et æble. Ingen vidste hvordan.
+
+<short pause>
+
+<billede aeble01_f>
+
+Om aftenen stod Maja ved stuevinduet og kiggede ud over æbletræerne. Grenene var stadig bare. Men morfar sagde, at om et par uger ville hele plantagen være lyserød og hvid af blomster.
+
+Et helt år, tænkte Maja. Et helt år med Kanel.
+
+Hun hentede sin dagbog og tegnede en lille stjerne på den første side. Der skulle nok komme mange flere.
+
+Næste gang: Første tur ud på marken.
+
+=== sluts ===
+
+<billede aeble01_e_s>
+
+Senere sad Maja og morfar ved køkkenbordet og spiste havregrød med æblemos. Bamse lå under bordet og håbede på, at noget ville falde ned.
+
+»Morfar,« sagde Maja. »Må jeg skrive hendes navn på boksen?«
+
+Morfar fandt et stykke kridt. Og på den lille, sorte tavle på Bellas boks skrev Maja med sine allerpæneste bogstaver: Stjerne. Og nedenunder, lidt mindre: Majas.
+
+Hele dagen gik hun frem og tilbage til stalden. Stjerne drak mælk hos sin mor. Stjerne sov i halmen. Stjerne vågnede, kiggede efter Maja og blinkede med sine lange øjenvipper.
+
+Fra den anden boks lød der et lille knas. Pjok havde fundet endnu et æble. Ingen vidste hvordan.
+
+<short pause>
+
+<billede aeble01_f>
+
+Om aftenen stod Maja ved stuevinduet og kiggede ud over æbletræerne. Grenene var stadig bare. Men morfar sagde, at om et par uger ville hele plantagen være lyserød og hvid af blomster.
+
+Et helt år, tænkte Maja. Et helt år med Stjerne.
+
+Hun hentede sin dagbog og tegnede en lille stjerne på den første side. Der skulle nok komme mange flere.
+
+Næste gang: Første tur ud på marken.

@@ -1,0 +1,212 @@
+=== start ===
+
+Velkommen til Æblegårdens Stutteri. Andet afsnit. Første tur ud på marken.
+
+<short pause>
+
+Sidst på Æblegården blev der født to føl på én nat. Og Maja valgte {Kanel, det modige, kastanjebrune føl med de fire hvide sokker|Stjerne, det blide, grå føl med stjernen i panden}. Nu er {han|hun} en uge gammel.
+
+<short pause>
+
+<billede aeble02_b>
+
+Det var en blank, blå morgen. Solen skinnede på staldtaget, og fuglene larmede i æbletræerne, hvor de første små, lysegrønne blade var kommet frem.
+
+Det første, man gjorde hver morgen på Æblegården, var at give morgenmad. Ikke til sig selv. Til hestene. Morfar viste Maja, hvordan man rystede høet løst, så det blev luftigt og duftede af sommer. Og hvordan man gav hver hest en lille skovl havre i krybben.
+
+Hr. Hansen fik først, fordi han var den ældste. Pjok fik til sidst og mindst, fordi han var den tykkeste. Det syntes Pjok var meget uretfærdigt, og det sagde han med et højt, fornærmet vrinsk.
+
+»Hør,« sagde morfar og løftede en finger.
+
+Inde i sin boks pustede Rosa ud gennem læberne, så de blafrede. Prrrr.
+
+»Det betyder, at hun har det godt,« sagde morfar. »Heste pruster, når de er glade og afslappede.«
+
+Maja prøvede. Det kildede på læberne. Og hvis du sidder derhjemme, kan du også prøve. Gør læberne helt bløde, og pust. Prrrr. Så taler du hestesprog.
+
+<short pause>
+
+»I dag,« sagde morfar, »skal føllene ud på marken. For første gang.«
+
+Maja var så glad, at hun hoppede i gummistøvlerne. Hun havde allerede gulerødder i alle vestens lommer.
+
+Morfar førte Rosa ud af stalden, og Maja gik ved siden af med Bella. Det var ikke svært, for Bella var den roligste hest i verden. Og efter dem kom de to føl. De vidste ikke, hvad de skulle gøre af sig selv. De gik tæt ved deres mødre, med store øjne og ørerne lige i vejret.
+
+<short pause>
+
+<billede aeble02_c_{k|s}>
+
+Så åbnede morfar lågen til den store fold. Og græsset! Det var grønt og blødt og vådt af dug, og det duftede af forår.
+
+Rosa og Bella begyndte straks at spise. Men {Kanel|Stjerne} stod helt stille. {Han|Hun} sænkede hovedet og snusede til græsset. {Han|Hun} pustede til det, så duggen sprøjtede. Så tog {han|hun} en lille mundfuld, tyggede på den og lavede en sjov grimasse, som om {han|hun} ikke helt vidste, om det var mad.
+
+Og så, {med det samme|efter at have kigget længe på sin mor}, satte {han|hun} af. {Han|Hun} løb i en stor cirkel rundt om {Rosa|Bella}, med halen strittende lige op i luften, og sparkede med bagbenene, som om {han|hun} var lavet af fjedre.
+
+»Se, morfar!« råbte Maja. »{Han|Hun} danser!«
+
+»{Han|Hun} er glad,« sagde morfar. »Sådan ser glæde ud på en hest.«
+
+<short pause>
+
+<billede aeble02_d>
+
+Men så hørte de en lyd. Et lille klik. Og et knirk.
+
+Det kom fra lågen ind til gårdspladsen. Den stod åben. Og igennem den luntede en lille, tyk shetlandspony med en kæmpe pandelok. Pjok! Han havde åbnet krogen med læberne, som han altid gjorde, og nu travede han ned mod køkkenhaven, så hurtigt hans korte ben kunne bære ham.
+
+»Pjok!« råbte morfar. »Ikke gulerødderne!«
+
+Bamse gøede. Hønsene flagrede. Og ude på marken løftede {Kanel|Stjerne} hovedet og kiggede nysgerrigt efter den lille pony.
+
+Hvad skal Maja gøre? Skal hun blive på marken hos {Kanel|Stjerne}? Eller skal hun løbe efter Pjok sammen med Bamse?
+
+<valg>
+* Bliv hos {Kanel|Stjerne} -> marken
+* Løb efter Pjok -> pjok
+</valg>
+
+=== marken ===
+
+<billede aeble02_marken_{k|s}>
+
+Maja blev. Morfar kunne nok klare én lille pony. Det havde han trods alt gjort i mange år.
+
+Hun satte sig på det nederste bræt i hegnet og kiggede på {Kanel|Stjerne}, der opdagede den ene ting efter den anden. En gul sommerfugl, som {han|hun} prøvede at snuse til. En mælkebøtte, som {han|hun} spiste og spyttede ud igen. Og et vandkar, der var lige så stort som et badekar.
+
+{Kanel stak straks mulen helt ned i vandet og pustede bobler, så han fik vand op i næsen og nøs, så det sprøjtede|Stjerne gik forsigtigt hen til vandkarret, så sit eget spejlbillede i vandet og sprang et skridt tilbage}.
+
+Maja grinede. »Det er bare vand,« sagde hun. »Du skal drikke det.«
+
+Men {Kanel|Stjerne} forstod det ikke. Små føl drikker mælk hos deres mor. Vand fra et kar er noget helt nyt.
+
+Henne i hjørnet af marken stod Hr. Hansen, den gamle, sorte hest, og kiggede på dem med sine kloge øjne. Han havde set mange føl før.
+
+Hvem skal vise {Kanel|Stjerne}, hvordan man drikker? Skal Maja selv vise det med sine hænder? Eller skal hun hente den gamle, sorte hest henne i hjørnet?
+
+<valg>
+* Vis det selv -> haender
+* Hent Hr. Hansen -> hansen
+</valg>
+
+=== haender ===
+
+<billede aeble02_haender_{k|s}>
+
+Maja kravlede over hegnet og satte sig på knæ ved vandkarret. Hun dyppede hænderne i vandet. Det var iskoldt. Så formede hun dem som en skål og holdt dem frem.
+
+»Se,« sagde hun. »Sådan.«
+
+{Kanel|Stjerne} kiggede på hendes hænder. Så kom {han|hun} nærmere og stak mulen ned i den lille sø af vand. Slurp. Det kildede, og det meste løb ud mellem fingrene. Men {han|hun} prøvede igen. Og igen. Og så, pludselig, bøjede {han|hun} hovedet ned i karret og drak, helt af sig selv. Lange, små slurke, og ørerne vippede op og ned for hver tår.
+
+Maja havde våde ærmer, våde knæ og iskolde fingre. Men hun var den gladeste pige på hele Æblegården.
+
+Og fordi du hjalp Maja med at tage sig så godt af {Kanel|Stjerne}, får du en stjerne for omsorg.
+
+<stjerne omsorg>
+
+<videre slut>
+
+=== hansen ===
+
+<billede aeble02_hansen_{k|s}>
+
+Maja gik stille hen til Hr. Hansen og lagde hånden på hans store, varme hals. Han lugtede af sol og støv og hest.
+
+»Vil du hjælpe?« spurgte hun.
+
+Hr. Hansen kiggede på hende. Så luntede han langsomt over marken, med Maja ved siden af sig, og stillede sig ved vandkarret. Han sænkede sit store hoved og drak. Lange, rolige slurke. Man kunne høre vandet gå ned gennem hans hals.
+
+{Kanel|Stjerne} kiggede. Så stillede {han|hun} sig ved siden af den gamle hest, så tæt, at {han|hun} næsten stod under hans mave. Og så drak {han|hun}. Præcis som Hr. Hansen.
+
+»Hr. Hansen har lært alle føllene på Æblegården at drikke,« sagde morfar, der kom gående tilbage. »Nu har han også lært {Kanel|Stjerne} det. Godt tænkt, Maja.«
+
+Og fordi du hjalp Maja med at vente og lade den gamle hest vise vejen, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== pjok ===
+
+<billede aeble02_pjok>
+
+Maja løb. Bamse løb. Og foran dem travede Pjok gennem køkkenhaven med pandelokken flagrende som et gardin.
+
+Han nåede gulerodsbedet før dem. Han stak mulen ned i jorden og hev en lille gulerod op, med top og det hele. Det knasede, da han tyggede.
+
+»Pjok!« råbte Maja. »Det er morfars gulerødder!«
+
+Pjok kiggede på hende med sine små, kloge øjne. Så tog han en til.
+
+Morfar kom forpustet efter dem med en grime i hånden. »Han løber altid, når han ser grimen,« sagde han. »Altid. Han er den klogeste og frækkeste pony i hele Danmark.«
+
+Hvordan skal de fange Pjok? Skal Maja lokke ham med gulerødderne i sin vestelomme? Eller skal hun bede Bamse om at hjælpe med at drive ham hjem?
+
+<valg>
+* Lok med en gulerod -> gulerod
+* Spørg Bamse om hjælp -> bamse
+</valg>
+
+=== gulerod ===
+
+<billede aeble02_gulerod>
+
+Maja satte sig på hug i gangen mellem bedene. Hun tog en gulerod op af lommen og holdt den frem. Hun sagde ingenting. Hun ventede bare.
+
+Pjok kiggede på guleroden. Han kiggede på morfar med grimen. Han kiggede på guleroden igen.
+
+»Gem grimen bag ryggen, morfar,« hviskede Maja. Og det gjorde morfar.
+
+Det tog lang tid. Maja fik ondt i benene. En snegl kravlede over hendes gummistøvle. Men hun blev siddende.
+
+Til sidst kunne Pjok ikke holde det ud. Han luntede hen og tog guleroden så forsigtigt, som en pony overhovedet kan. Og mens han knasede, lagde Maja helt roligt armen om hans hals, og morfar smuttede grimen over hans hoved.
+
+»Du er god til at vente,« sagde morfar. »Bedre end mig.«
+
+Og fordi du hjalp Maja med at vente så længe, får du en stjerne for tålmodighed.
+
+<stjerne taalmodighed>
+
+<videre slut>
+
+=== bamse ===
+
+<billede aeble02_bamse>
+
+»Bamse,« sagde Maja. »Kan du hjælpe os? Bare stille og roligt.«
+
+Bamse logrede. Så gik han i en stor bue uden om Pjok, langsomt og med næsen mod jorden, som om han slet ikke var interesseret. Maja gik den anden vej. Og lige pludselig stod Pjok mellem dem, med gulerodsbedet bag sig og ingen steder at løbe hen.
+
+Maja tog mod til sig og gik helt hen til ham. Pjok var lille, men han var meget tyk og meget stædig, og han stampede med hoven, så jorden sprøjtede. Men Maja blev stående og talte roligt til ham. Så lagde hun hånden på hans pandelok.
+
+»Kom så, Pjok,« sagde hun. »Nu skal du hjem.«
+
+Og Pjok fulgte med. Med en gulerodstop hængende ud af munden, som et grønt overskæg.
+
+Og fordi du hjalp Maja med at være modig, får du en stjerne for mod.
+
+<stjerne mod>
+
+<videre slut>
+
+=== slut ===
+
+<billede aeble02_e_{k|s}>
+
+Til frokost tog morfar en kurv med ud på marken. Der var rugbrød med ost, kolde pandekager og æblemost fra sidste års æbler i en gammel flaske med patentprop. De spiste i græsset, med ryggen op ad hegnet og solen i ansigtet.
+
+Pjok stod i sin fold med en ny, ekstra krog på lågen og så meget fornærmet ud.
+
+Om eftermiddagen lå {Kanel|Stjerne} og sov i græsset, fladt på siden med benene strakt ud, som et lille tæppe. {Rosa|Bella} græssede tæt ved og løftede hovedet en gang imellem for at se, at alt var i orden.
+
+Maja sad ved siden af {Kanel|Stjerne}. Hun turde næsten ikke trække vejret, så {han|hun} ikke skulle vågne.
+
+»Morfar,« hviskede hun. »Drømmer heste?«
+
+»Det tror jeg,« sagde morfar. »Se, hvordan ørerne bevæger sig. {Han|Hun} drømmer om græs. Og måske om dig.«
+
+Så begyndte {Kanel|Stjerne}s ben at sparke, ganske lidt, som om {han|hun} løb i søvne.
+
+Maja tegnede to små hove i sin dagbog. Og en stjerne mere.
+
+Næste gang: Grimen.

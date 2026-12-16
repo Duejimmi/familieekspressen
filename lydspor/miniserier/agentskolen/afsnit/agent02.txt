@@ -1,0 +1,258 @@
+=== start ===
+
+Velkommen til Agentskolen. Andet afsnit. Første dag.
+
+<short pause>
+
+Sidst fandt Malou en hemmelig kode på bagsiden af en mælkekarton. Den førte hende til bolsjebutikken Sukkerkogeriet og ned til Akademiet, en skole for agenter under jorden. Hun mødte Oskar, der bygger gadgets, og Yasmin, der kan huske alt. Og så gik lyset ud, og nogen lagde et gråt visitkort på Fru Krages pult. Der stod kun ét ord på det. Snart.
+
+<short pause>
+
+<billede agent02>
+
+Næste morgen stod Malou igen i Sukkerkogeriet. Den rødorange kat lå på kassen, ligesom i går. Nu vidste hun, at han hed Bolsje.
+
+Hun drejede den syvende krukke, og væggen drejede sig. Men nede for enden af gangen var der kommet en ny dør. Den havde en lille lem, og bag lemmen sad et par øjne og kiggede ud.
+
+»Kodeord?« sagde en dyb stemme.
+
+Agent, kan du huske kodeordet fra sidst? Du fik det helt til sidst i første afsnit.
+
+<short pause>
+
+»Karamel,« sagde Malou.
+
+Lemmen smækkede i, og døren gik op. Bag den stod en rund, venlig mand med et kæmpe nøglebundt i bæltet. Det raslede, hver gang han trak vejret.
+
+»Vagtmester Lund,« sagde han og bukkede. »Velkommen til din første dag. Du er tre minutter for tidlig. Det kan jeg godt lide.«
+
+<short pause>
+
+<billede agent02_b>
+
+I værkstedet sad Oskar allerede og skruede. Foran ham stod en stor tragt af messing, formet som et øre. Der stak ledninger ud af den til alle sider.
+
+»Ekko-øret,« sagde Oskar hurtigt. »Min bedste opfindelse. Den kan høre en hvisken gennem tre vægge. Og en mus, der nyser, gennem fire. Jeg har ikke prøvet med en mus endnu. Men i teorien.«
+
+Yasmin himlede med øjnene. »Han har vist den til alle. Også til katten.«
+
+Så lød Fru Krages stemme fra døren. Tør og langsom. »Agenter. Prøven begynder nu.«
+
+<short pause>
+
+<billede agent02_c>
+
+Hun førte dem ind i et lille rum med et bord i midten. Over bordet lå et sort klæde.
+
+»Første del,« sagde Fru Krage. »En agent skal kunne huske. I får ti sekunder.«
+
+Hun trak klædet af. Nu skal du lytte godt efter, agent, for du er også med i prøven. På bordet lå der seks ting.
+
+En lup. En gul blyant. Et rødt æble. En gammel nøgle. En hvid fjer. Og en lille klokke.
+
+<short pause>
+
+Fru Krage lagde klædet over igen. Hun stak hånden ind under det og tog noget væk. Så trak hun klædet af en gang til.
+
+Nu lå der en lup, en gul blyant, et rødt æble, en hvid fjer og en lille klokke.
+
+Hvad mangler der? Tænk dig godt om.
+
+<short pause>
+
+»Nøglen,« sagde Yasmin og Malou på samme tid.
+
+Fru Krage løftede det ene øjenbryn. Det var næsten et smil. »Godt. Og nu den svære del.«
+
+<short pause>
+
+<billede agent02_d>
+
+Hun åbnede døren til en stor sal. Hele rummet var fyldt med røde snore, der var spændt på kryds og tværs. Nogle hang lavt, lige over gulvet. Andre sad højt oppe, som et kæmpe spindelvæv. Hver snor havde en lille klokke i enden.
+
+»Laser-salen,« sagde Fru Krage. »Snorene er af garn. Men lad, som om det er rigtige laserstråler. Hvis en klokke ringer, er I fanget. I den anden ende hænger et lille gult flag. Hent det.«
+
+Oskar slugte. »Hvad nu, hvis man er sådan en, der altid falder over ting?«
+
+»Så falder man ikke i dag,« sagde Fru Krage.
+
+Malou kiggede på snorene. Der var et hul nede ved gulvet, hvor man måske kunne kravle. Og der var et hul højere oppe, hvor man måske kunne hoppe.
+
+Hvordan skal agenterne komme gennem salen? Skal de kravle under snorene? Eller skal de hoppe hen over dem?
+
+<valg>
+* Kravl under -> under
+* Hop over -> over
+</valg>
+
+=== under ===
+
+<billede agent02_under_a>
+
+»Under,« sagde Malou. »Tæt på gulvet kan man se snorene bedst.«
+
+De lagde sig ned på maven. Gulvet var koldt og lugtede af gammelt træ. Langsomt kravlede de ind under det første kryds af røde snore. Malou først, så Yasmin og til sidst Oskar.
+
+Det gik fint. Men midt i salen stoppede Malou. Foran dem hang snorene så tæt, at hun ikke kunne se, hvor de gik hen. Nogle gik på skrå. Andre gik bagud, hen over deres ryg, hvor man slet ikke kunne se dem.
+
+<short pause>
+
+<billede agent02_under_b>
+
+»Jeg har et lommespejl,« hviskede Oskar. »Med det kan man se bagud. Jeg har bygget det om, så det kan foldes ud på en lang pind.«
+
+»Eller jeg kan klare det,« sagde Yasmin. »Hvis jeg kigger på snorene i fem sekunder, kan jeg huske dem allesammen. Så siger jeg, hvor I skal flytte jer hen.«
+
+Hvad skal agenterne bruge? Skal de bruge Oskars spejl? Eller skal Yasmin huske snorene for dem?
+
+<valg>
+* Brug Oskars spejl -> spejl
+* Yasmin husker -> husk
+</valg>
+
+=== spejl ===
+
+<billede agent02_spejl>
+
+Oskar foldede spejlet ud. Klik, klik, klik. Det blev langt som en fiskestang. Han holdt det op, og i det lille spejl kunne de se alle snorene bag deres ryg.
+
+»Venstre ben lidt ned,« hviskede Malou. »Albuen ind. Nu frem.«
+
+En snor dirrede lige over Oskars krøller. Klokken svingede. Den ringede næsten. Men kun næsten.
+
+Et minut efter lå de i den anden ende af salen. Oskar rakte armen op og tog det gule flag. Han var så stolt, at hans briller duggede.
+
+»Jeg sagde jo, at mine opfindelser virker,« sagde han.
+
+»Den ene af dem,« sagde Yasmin. Men hun smilede.
+
+Agent, det her fortjener et nyt mærke. Du får Skruenøglen. Den er for den bedste gadget.
+
+<stjerne gadget>
+
+<videre slut>
+
+=== husk ===
+
+<billede agent02_husk>
+
+Yasmin løftede hovedet og kiggede på snorene. Hun var helt stille. Hendes øjne flyttede sig hurtigt fra den ene side til den anden, som om hun læste i en bog. Så lukkede hun dem.
+
+»Okay,« hviskede hun. »Malou, højre hånd frem. Oskar, rul om på ryggen. Nu. Nu igen. Stop.«
+
+Hun gav dem besked, én ting ad gangen. Hun kiggede ikke én eneste gang. Hun huskede bare.
+
+Et minut efter lå de alle tre i den anden ende af salen. Malou tog det gule flag ned.
+
+»Hvordan gør du det?« spurgte hun.
+
+Yasmin trak på skuldrene. »Det er som at tage et billede inde i hovedet. Klik.«
+
+Agent, du var også med til at huske i dag. Derfor får du et nyt mærke: Fotografens øje.
+
+<stjerne hukommelse>
+
+<videre slut>
+
+=== over ===
+
+<billede agent02_over_a>
+
+»Over,« sagde Yasmin. »Jeg har gået til atletik i fire år.«
+
+Hun tog tilløb og sprang. Hun fløj hen over den første snor som en kat. Malou fulgte efter. Hun var ikke lige så god, men hun kom over. Oskar tog tre tilløb, før han turde. Så lukkede han øjnene og hoppede. Han landede på begge fødder og så meget overrasket ud.
+
+Men midt i salen var der et problem. Den næste snor hang højt. Meget højt. Næsten helt op til Malous hage.
+
+<short pause>
+
+<billede agent02_over_b>
+
+Så lagde Malou mærke til noget. Oppe på væggen hang der et stort ur. Hver gang den store viser rykkede, blinkede en lille lampe. Og i præcis det sekund hang den høje snor en smule lavere. Bare et øjeblik.
+
+»Vi springer nu,« sagde Yasmin. »Vi kan godt nå det.«
+
+»Eller vi kan vente,« sagde Malou. »Hvis vi venter på lampen, bliver det meget nemmere.«
+
+Hvad skal agenterne gøre? Skal de springe med det samme? Eller skal de vente på, at lampen blinker?
+
+<valg>
+* Spring nu -> spring
+* Vent på lampen -> vente
+</valg>
+
+=== spring ===
+
+<billede agent02_spring>
+
+»Nu,« sagde Yasmin. Hun tog Malous hånd, og de sprang sammen.
+
+Malou mærkede snoren strejfe hendes knæ. Klokken svingede. Den svingede igen. Men den ringede ikke.
+
+Bag dem stod Oskar og rystede lidt. »Jeg kan ikke,« sagde han.
+
+»Jo, du kan,« sagde Malou. »Du hoppede over den første. Det her er bare en lidt større første.«
+
+Oskar tog en dyb indånding. Han sprang. Han kom over. Og så landede han på numsen, lige ved siden af det gule flag.
+
+»Jeg mente at lande sådan her,« sagde han.
+
+Agent, det krævede mod at springe i dag. Derfor får du et nyt mærke: Løvemærket.
+
+<stjerne mod>
+
+<videre slut>
+
+=== vente ===
+
+<billede agent02_vente>
+
+»Vi venter,« sagde Malou. »Hold øje med lampen.«
+
+De stod helt stille. Tik. Tak. Tik. Uret var det eneste, de kunne høre. Oskar holdt vejret så længe, at han blev helt rød i hovedet.
+
+Så blinkede lampen, og snoren sænkede sig.
+
+»Nu!« hviskede Malou. De sprang alle tre på én gang og landede blødt på den anden side. Ingen klokke ringede.
+
+Yasmin kiggede på Malou. »Det havde jeg ikke set,« sagde hun. »Og jeg ser næsten alt.«
+
+Malou tog det gule flag ned. Hun var lidt varm i kinderne, men på den gode måde.
+
+Agent, den bedste agent er ikke altid den hurtigste. Nogle gange er det den, der venter. Du får et nyt mærke: Skyggemærket.
+
+<stjerne list>
+
+<videre slut>
+
+=== slut ===
+
+<billede agent02_e>
+
+Fru Krage stod ved udgangen. Hun tog det gule flag og kiggede på det, som om det var lavet af guld.
+
+»Første prøve,« sagde hun. »Bestået. Alle tre.«
+
+Oskar jublede så højt, at alle klokkerne i salen begyndte at ringe på én gang. Selv Fru Krage grinede. Bare lidt.
+
+<short pause>
+
+Men da de kom tilbage til værkstedet, stoppede Oskar i døren. Hans ansigt blev helt hvidt.
+
+Bordet var tomt. Ekko-øret var væk.
+
+<billede agent02_f>
+
+Der var ingen spor. Ingen fodspor og ingen ødelagte låse. Kun én ting lå tilbage på bordet, lige der hvor opfindelsen havde stået. En lille, grå tråd. Som fra en handske.
+
+»Grå,« hviskede Fru Krage. Hun sagde det, som om det var et navn.
+
+Malou kiggede rundt. Henne i døren stod vagtmester Lund med sit store nøglebundt. Han så lige så overrasket ud som alle de andre. Men det var ham, der havde nøglerne til alle dørene.
+
+Og oppe på hylden sad Bolsje og kiggede ned på dem. Med sine store, gule øjne.
+
+<short pause>
+
+Agent, her er dit kodeord til næste gang. Husk det godt. Det er: Lakrids.
+
+Næste gang: Usynligt blæk.

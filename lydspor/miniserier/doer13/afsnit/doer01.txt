@@ -1,0 +1,238 @@
+=== start ===
+
+Velkommen til Den trettende dør. Første afsnit. Døren der ikke var der.
+
+<short pause>
+
+Theo havde boet i Uglegade nummer 13 i præcis tre dage. Det var en gammel opgang med knirkende trapper og et gelænder af messing, der var blevet blankt af tusindvis af hænder. Væggene var mørkegrønne. På hver trappeafsats sad et buet vindue, og gennem alle vinduerne kunne man se det store tårnur på hjørnet.
+
+Han kendte ingen i byen. Hans mor arbejdede som sygeplejerske og havde aftenvagt. Så om aftenen sad Theo for det meste alene og tegnede i sin sorte skitsebog.
+
+Han havde talt dørene i opgangen. Der var tolv. Tre på hver etage.
+
+<short pause>
+
+<billede doer01_b>
+
+Den aften var han på vej ned med skraldeposen. Tårnuret begyndte at slå. Bong. Bong. Bong. Ni slag.
+
+Nede fra stuen begyndte en lille fugl at synge. Højt og lyst. Det var hr. Holms kanariefugl.
+
+Theo stoppede på afsatsen mellem tredje og fjerde sal. Der var noget, der var forkert. Han talte. En dør. To døre. Tre døre.
+
+Og en fjerde. Lige ved siden af vinduet, hvor der før kun havde været væg.
+
+Den var smal og gammel og malet dybblå. Håndtaget var af messing og formet som en nøgle. Og over døren sad der et tal. Tretten.
+
+<short pause>
+
+<billede doer01_c>
+
+»Den har du også set, hva?«
+
+Theo hoppede næsten ud af sine gummistøvler. På trappen over ham sad en pige. Hun havde kort, mørkt hår med pandehår, gul regnjakke og stribede strømpebukser. Om halsen hang et gammelt lommeur i en kæde.
+
+»Jeg hedder Asta,« sagde hun. »Jeg bor på anden. Jeg har boet her hele mit liv, og jeg har aldrig set den dør før.«
+
+»Jeg hedder Theo,« sagde Theo. »Jeg bor på fjerde. Jeg har boet her i tre dage.«
+
+Asta kiggede på døren. Så på ham. »Skal vi?«
+
+Theo tænkte på sin mor, der sagde, at han skulle passe på. Han tænkte på, at han ikke kendte nogen. Og at han nu måske kendte Asta.
+
+»Ja,« sagde han.
+
+<short pause>
+
+<billede doer01_d>
+
+Asta tog i håndtaget. Døren gik op uden en lyd.
+
+Bag den var der et bibliotek. Men ikke et almindeligt bibliotek. Reolerne gik så højt op, at de forsvandt i et mørke fuldt af stjerner. Der stod lange stiger op ad dem. Og nogle af bøgerne fløj. Langsomt. Som store, stille fugle.
+
+Og alle bøgerne hviskede.
+
+På det nederste trin sad en sort kat med én hvid pote. Den kiggede på dem med store, gyldne øjne.
+
+»Godaften,« sagde katten. »Her gælder én regel. Sig aldrig en bogs titel højt. Og husk: Når uret slår tolv, lukker døren.«
+
+Theo og Asta stirrede på hinanden. Katten talte. Og bag dem, langt væk, kunne de stadig høre tårnuret tikke.
+
+Asta kiggede på sit lommeur. »Vi har tre timer,« sagde hun.
+
+En lille rød bog fløj forbi Theos hoved og hviskede: »Kom. Kom med mig.« Men oppe på den højeste stige blinkede noget gyldent.
+
+Hvad skal de gøre? Skal de følge den hviskende røde bog? Eller skal de klatre op ad stigen mod det gyldne lys?
+
+<valg>
+* Følg den hviskende bog -> bog
+* Klatre op ad stigen -> stige
+</valg>
+
+=== bog ===
+
+<billede doer01_bog_a>
+
+De løb efter den røde bog mellem reolerne. Den fløj lavt og langsomt, som om den ville have, at de skulle følge med. Hele tiden hviskede den. »Kom. Denne vej. Kom.«
+
+Reolerne blev ældre og ældre. Bøgerne blev tykkere og mere støvede. Til sidst kom de ind i et lille, rundt rum med et skrivebord i midten og en lampe, der lyste gult.
+
+Den røde bog landede på skrivebordet og slog sig selv op.
+
+<short pause>
+
+<billede doer01_bog_b>
+
+Siderne var tomme. Men så begyndte der at komme bogstaver frem, som om nogen skrev med en usynlig pen. Der stod: Hvem er I?
+
+Theo tog en blyant fra sin skitsebog. Asta greb hans arm.
+
+»Hvad nu, hvis den vil have vores navne?« hviskede hun. »Hvad nu, hvis det er en fælde?«
+
+Theo tænkte sig om. Han kunne skrive deres navne. Eller han kunne tegne noget i stedet.
+
+Hvad skal Theo gøre? Skal han skrive deres navne i bogen? Eller skal han tegne et billede af dem i stedet?
+
+<valg>
+* Skriv navnene -> navne
+* Tegn et billede -> tegning
+</valg>
+
+=== navne ===
+
+<billede doer01_navne>
+
+Theo skrev: Theo og Asta. Fra Uglegade nummer 13.
+
+Bogen lå stille i lang tid. Så kom der nye ord frem. Langsomt, som om den, der skrev, var meget gammel.
+
+Uglegade 13. Så er døren åben igen. Der er gået så lang tid.
+
+Asta bøjede sig ind over bogen. »Hvem skriver?« spurgte hun.
+
+Men bogen klappede i. Og ud af den gled noget og dalede ned på gulvet. Et gammelt bogmærke af læder med en lille syet blomst. På bogmærket stod der et navn med sirlig skrift. Edith.
+
+<stjerne glas>
+
+<videre slut>
+
+=== tegning ===
+
+<billede doer01_tegning>
+
+Theo tegnede hurtigt. To børn foran en blå dør. En pige med lommeur og en dreng med hue. Han var god til at tegne, og det vidste han godt.
+
+Da han var færdig, begyndte tegningen at bevæge sig. De to små børn på papiret vinkede op til dem.
+
+Bogen fnisede. Det lød som papir, der raslede.
+
+Så kom der ord frem under tegningen: Endelig nogen, der tegner. Hun tegnede også.
+
+»Hvem?« spurgte Theo.
+
+Bogen klappede i. Og ud af den gled noget og dalede ned på gulvet. Et gammelt bogmærke af læder med en lille syet blomst. På bogmærket stod der et navn med sirlig skrift. Edith.
+
+<stjerne papir>
+
+<videre slut>
+
+=== stige ===
+
+<billede doer01_stige_a>
+
+Asta klatrede først. Theo kom efter. Stigen knirkede for hvert trin, og jo højere de kom, jo mere hviskede bøgerne omkring dem. Det lød som et helt klasseværelse, der snakkede på én gang.
+
+»Kig ikke ned,« sagde Asta.
+
+Theo kiggede ned. Gulvet var så langt væk, at den sorte kat lignede en lille plet blæk.
+
+»Jeg sagde, du ikke skulle kigge ned,« sagde Asta.
+
+<short pause>
+
+<billede doer01_stige_b>
+
+Øverst oppe var der en smal hylde. Og på hylden lå to ting, der skinnede gyldent i stjernelyset. En lille gylden nøgle. Og en gammel glaskugle med noget svævende inden i, som lignede en lille, lysende sommerfugl.
+
+Så hørte de det. Langt væk. Bong. Tårnuret slog ti.
+
+»Vi kan kun nå at tage én,« sagde Asta. »Og vi skal skynde os.«
+
+Hvad skal de tage med? Skal de tage den gyldne nøgle? Eller skal de tage glaskuglen med sommerfuglen?
+
+<valg>
+* Tag nøglen -> noegle
+* Tag glaskuglen -> kugle
+</valg>
+
+=== noegle ===
+
+<billede doer01_noegle>
+
+Theo tog den gyldne nøgle. Den var varm i hånden, som om nogen lige havde holdt den.
+
+I samme øjeblik åbnede en bog sig på hylden ved siden af dem. En stemme hviskede: »Den har ventet på dig. Den passer til en dør, du ikke har fundet endnu.«
+
+»Hvilken dør?« spurgte Theo.
+
+Men bogen klappede i, og ud af den gled noget og dalede ned forbi dem. Asta greb det i luften. Det var et gammelt bogmærke af læder med en lille syet blomst. På bogmærket stod der et navn med sirlig skrift. Edith.
+
+<stjerne messing>
+
+<videre slut>
+
+=== kugle ===
+
+<billede doer01_kugle>
+
+Asta tog glaskuglen. Sommerfuglen inden i flagrede op og lyste, så hele hylden blev badet i blødt, gyldent lys.
+
+I lyset kunne de pludselig læse ryggene på bøgerne. Alle bøgerne her oppe havde samme forfatter. Samme navn. Skrevet med sirlig, gammeldags skrift.
+
+»Edith,« læste Theo. Han sagde det ikke højt. Han tænkte det bare. Han huskede reglen.
+
+Mellem to af bøgerne stak der noget ud. Et gammelt bogmærke af læder med en lille syet blomst. Asta trak det ud. Der stod det samme navn. Edith.
+
+<stjerne guld>
+
+<videre slut>
+
+=== slut ===
+
+<billede doer01_e>
+
+Bong.
+
+Langt væk slog tårnuret. Elleve slag.
+
+»Vi skal hjem,« sagde Asta. »Nu.«
+
+De løb. Mellem reolerne, under de flyvende bøger, forbi alle hviskende stemmer. Den sorte kat løb ved siden af dem, let som en skygge. Bong. Bong. Det var første tolv-slag.
+
+»Hurtigere!« råbte Asta.
+
+Der var døren. Den blå dør. Den stod på klem, og bag den kunne de se den grønne trappeopgang.
+
+Theo kastede sig igennem. Asta kom lige bagefter. Bong. Døren smækkede i bag dem.
+
+Og var væk. Der var kun væg.
+
+<short pause>
+
+<billede doer01_f>
+
+De sad på trappen og pustede. Asta kiggede på sit lommeur. »Den er kun tre minutter i tolv,« sagde hun forvirret. »Det passer ikke.«
+
+»Måske går dit ur forkert,« sagde Theo.
+
+»Mit ur går aldrig forkert,« sagde Asta. Men hun rystede det alligevel.
+
+Theo åbnede hånden. Bogmærket lå der stadig. Edith.
+
+Nede fra stuen lød der en lyd. En dør, der gik op. Hr. Holm stod i døråbningen i sin brune cardigan med kanariefuglen på skulderen. Han kiggede op ad trappen. Han kiggede på bogmærket i Theos hånd.
+
+Og hans ansigt blev helt hvidt.
+
+»Hvor har du fået det fra?« hviskede han.
+
+Næste gang: Papirbyen.

@@ -1,0 +1,240 @@
+=== start ===
+
+Velkommen til Øen uden voksne. Første afsnit. Løs i natten.
+
+<short pause>
+
+Det var den sidste aften i sommerferien, og morfar Holger havde lovet dem noget helt særligt. Ida, Bastian og Lilje måtte sove ude i sejlbåden Terne. Helt alene. Den lå fortøjet ved molen lige neden for morfars sommerhus, med tre tykke reb.
+
+»Redningsvestene på,« sagde Ida. »Også når vi sover.«
+
+»Du er værre end en voksen,« sagde Bastian. Men han tog den på alligevel.
+
+Lilje lå allerede i sin sovepose og kiggede op gennem lugen. Oppe på masten sad en stor sølvmåge med kun ét øje. Den kiggede ned på hende.
+
+»Godnat, Kaptajnen,« hviskede Lilje.
+
+<short pause>
+
+<billede oe01_b>
+
+Midt om natten vågnede Ida. Båden gyngede. Ikke sådan lidt. Den vippede op og ned, op og ned, og vinden hylede i masten som en ulv.
+
+Hun kravlede op i cockpittet. Regnen piskede hende i ansigtet. Og så så hun det. Molen var væk. Lysene fra morfars hus var små, små prikker langt borte. Og det sidste reb hang løst i vandet og slæbte efter båden.
+
+»Bastian! Lilje!« råbte hun. »Vi er sejlet løs!«
+
+<short pause>
+
+<billede oe01_c>
+
+De sad tæt sammen i cockpittet hele natten og holdt hinanden i hånden. Bastian prøvede radioen. Den knitrede og sagde ingenting. Lynet lyste himlen op, og bølgerne var store og mørkegrønne. Men Terne var en god, gammel båd. Hun vippede og gyngede, men hun blev oven vande.
+
+»Morfar siger, at Terne har sejlet i værre vejr end det her,« sagde Ida. Hendes stemme rystede lidt.
+
+»Så er det jo fint,« sagde Bastian. »Så er vi bare på eventyr.«
+
+Lilje sagde ingenting. Hun kiggede op. Oppe på masten sad måge Kaptajnen stadig. Han var fløjet med.
+
+<short pause>
+
+<billede oe01_d>
+
+Da solen stod op, var stormen væk. Havet var blankt og turkis. Og lige foran dem lå en ø.
+
+Den var lille. Der var en lys sandstrand, gyldne klitter og en skov af skæve fyrretræer. Og øverst på en klippe stod et gammelt hvidt fyrtårn med et rødt bælte om maven.
+
+Med et blødt skrump gled Terne op på sandet og stod stille.
+
+Ingen af dem sagde noget i lang tid.
+
+»Hvor er vi?« hviskede Lilje.
+
+Ida tog sin gule notesbog op af lommen. Den var vandtæt, og blyanten sad bag hendes øre. Hun skrev: Dag 1. Strandet. Tre børn og en måge.
+
+»Vi ved ikke, hvor vi er,« sagde hun. »Og de voksne ved ikke, hvor vi er. Så vi må klare os selv, til de finder os.«
+
+»Det kan vi godt,« sagde Bastian. Han lød næsten sikker.
+
+Hvad skal de gøre først? Skal de bygge en lejr her ved stranden? Eller skal de gå op i klitterne og se, hvor de er?
+
+<valg>
+* Byg en lejr ved stranden -> lejr
+* Gå op i klitterne -> klit
+</valg>
+
+=== lejr ===
+
+<billede oe01_lejr_a>
+
+»Først skal vi have et sted at være,« sagde Ida. »Det står i alle bøger. Først ly, så vand, så mad.«
+
+De bar alt det ud af båden, der kunne bruges. To soveposer, en kasse med kiks, en lommelygte, morfars gamle sejl og det lange, våde reb, der havde slæbt efter dem hele natten.
+
+Bastian kiggede på det store sejl. Hans øjne begyndte at lyse.
+
+»Jeg har en idé,« sagde han.
+
+<short pause>
+
+<billede oe01_lejr_b>
+
+Men lige da hoppede Lilje op og ned og pegede. Henne for enden af stranden, hvor klipperne begyndte, var der et mørkt hul. En grotte.
+
+»Der er et hus i klippen,« sagde hun.
+
+»Det er ikke et hus,« sagde Ida. »Det er en grotte. Den kan være fuld af krabber. Eller flagermus.«
+
+Bastian holdt sejlet op i vinden. Det blafrede som et kæmpe flag.
+
+Hvor skal de bo? Skal Bastian bygge et telt af sejlet og rebet? Eller skal de undersøge grotten i klippen?
+
+<valg>
+* Byg et telt af sejlet -> telt
+* Undersøg grotten -> grotte
+</valg>
+
+=== telt ===
+
+<billede oe01_telt>
+
+Bastian var i sit es. Han bandt rebet stramt mellem to skæve fyrretræer. Han hængte sejlet over rebet. Han lagde sten på hjørnerne, så vinden ikke kunne tage det. Ida tegnede, og Lilje samlede tang til en blød bund.
+
+Efter en time stod der et telt. Det var skævt, og det blafrede lidt. Men det var deres.
+
+»Velkommen til Hotel Bastian,« sagde Bastian og bukkede. »Morgenmad serveres klokken aldrig.«
+
+Lilje grinede så meget, at hun faldt om i tangen. Og Ida skrev i notesbogen: Ly: klaret. Bastian er faktisk god til noget.
+
+»Det så jeg godt,« sagde Bastian.
+
+<stjerne sneglehus>
+
+<videre slut>
+
+=== grotte ===
+
+<billede oe01_grotte>
+
+De listede hen til grotten. Ida tændte lommelygten. Inde i hulen var der tørt sand og glatte, grå sten. Det dryppede et sted langt inde. Plip. Plip.
+
+»Det er bare vand,« sagde Ida. Men hun holdt lidt fastere på lygten.
+
+Så hørte de en lyd. En pusten. En snøften. Noget stort og vådt bevægede sig derinde.
+
+Bastian tog et skridt baglæns. Lilje tog et skridt frem.
+
+I lygtens lys lå en sæl. En stor, grå sæl med lange knurhår og blanke, sorte øjne. Den kiggede på dem. Så gabte den så stort, at de kunne se alle dens tænder, og lagde sig til at sove igen.
+
+»Han bor her,« sagde Lilje. »Vi kan ikke tage hans hus.«
+
+Så byggede de deres lejr lige uden for grotten i stedet. Med sælen som nabo.
+
+<stjerne rav>
+
+<videre slut>
+
+=== klit ===
+
+<billede oe01_klit_a>
+
+»Vi skal vide, hvor vi er,« sagde Ida. »Ellers kan vi ikke lægge en plan.«
+
+De kravlede op ad den højeste klit. Sandet var varmt og gled under fødderne, og for hvert skridt frem gled de et halvt tilbage. Bastian kom op først. Han kastede sig ned i klittens top og pustede.
+
+»Okay,« sagde han. »Det var den sidste bakke i mit liv.«
+
+<short pause>
+
+<billede oe01_klit_b>
+
+Fra toppen kunne de se hele øen. Den var ikke større end en skolegård med en skov i. Der var stranden, skoven og klippen med fyrtårnet. Og rundt om var der hav. Hav, hav og flere små øer langt ude i disen.
+
+Ingen huse. Ingen veje. Ingen mennesker.
+
+Kaptajnen landede ved siden af dem og skræppede højt. Så lettede han og fløj ind over skoven.
+
+»Han vil vise os noget,« sagde Lilje.
+
+»Han vil stjæle vores kiks,« sagde Bastian.
+
+Hvad skal de gøre heroppe? Skal de blive på klitten og holde udkig efter skibe? Eller skal de følge Kaptajnen ind over øen?
+
+<valg>
+* Hold udkig efter skibe -> skibe
+* Følg Kaptajnen -> maage
+</valg>
+
+=== skibe ===
+
+<billede oe01_skibe>
+
+De satte sig på række på toppen af klitten og kiggede ud over havet. Bastian brugte sine hænder som kikkert. Ida skrev ned, hvad de så.
+
+Klokken ti: en sæl. Klokken halv elleve: to måger, der sloges om en fisk. Klokken elleve: en sky, der lignede en kanin.
+
+Så rejste Lilje sig op. »Der!«
+
+Langt, langt ude var der et sejl. Et lille hvidt sejl. De hoppede og vinkede og råbte, så de blev helt hæse. Men sejlet blev mindre og mindre og forsvandt bag en af de andre øer.
+
+Bastian lod armene falde. Ida skrev: Skibe set: 1. Skibe, der så os: 0.
+
+»Næste gang,« sagde hun. »Næste gang skal vi have et signal. Noget, de kan se langt væk fra.«
+
+<stjerne kort>
+
+<videre slut>
+
+=== maage ===
+
+<billede oe01_maage>
+
+De løb efter Kaptajnen ned ad klitten, ind mellem de skæve fyrretræer. Det duftede af harpiks og varmt græs. Mågen fløj lavt foran dem og satte sig hele tiden og ventede.
+
+Midt i skoven landede han på en gammel, mosgroet bænk. En bænk! Med ryglæn og det hele.
+
+»Her har boet nogen,« sagde Ida.
+
+Bag bænken var der en smal sti med flade sten. Den førte op mod klippen. Op mod fyrtårnet.
+
+»Den sti har nogen lagt,« sagde Bastian. »For længe siden.«
+
+Kaptajnen skræppede tilfreds, som om han ville sige: Hvad sagde jeg? Og så stjal han alligevel en kiks fra Bastians lomme.
+
+<stjerne fjer>
+
+<videre slut>
+
+=== slut ===
+
+<billede oe01_e>
+
+Da solen gik ned, sad de tre ved et lille bål. Ida havde lært at tænde det af morfar, og de havde præcis tre tændstikker tilbage i den vandtætte dåse. Nu var der to.
+
+De spiste kiks. Bastian fortalte en vittighed om en blæksprutte, som ingen forstod, men de grinede alligevel. Lilje sad med Kaptajnen ved siden af sig. Han havde lært, at hun delte.
+
+Ida skrev i notesbogen: Ting vi har: Et sejl. Et reb. En lommelygte. Fjorten kiks. Ting vi mangler: Vand. Og en voksen.
+
+<short pause>
+
+Så knitrede det inde fra båden. Bastian sprang op. Det var radioen.
+
+»Terne … kan I … høre mig?« Det var morfars stemme. Den hakkede og forsvandt og kom igen. »Vi leder … vi finder jer … hold …«
+
+Så var den væk.
+
+Ingen sagde noget. Men Lilje smilede. Og Ida mærkede, at hun kunne trække vejret helt ned i maven igen.
+
+»De leder,« sagde hun. »Vi skal bare holde ud.«
+
+<billede oe01_f>
+
+De lagde sig til at sove. Havet hviskede. Stjernerne kom frem, flere end de nogensinde havde set.
+
+Lige før Lilje faldt i søvn, kiggede hun op mod klippen. Mod det gamle fyrtårn, der havde været slukket i hundrede år.
+
+Og øverst oppe, i det runde vindue, blinkede et lille lys. Én gang.
+
+Så blev det mørkt igen.
+
+Næste gang: Vand.

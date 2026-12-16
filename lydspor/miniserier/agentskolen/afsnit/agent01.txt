@@ -1,0 +1,224 @@
+=== start ===
+
+Velkommen til Agentskolen. Første afsnit. Koden på mælkekartonen.
+
+<short pause>
+
+Malou så mønstre overalt. I fliserne på fortovet. I nummerpladerne på bilerne. I den måde, solsortene sang på, når det begyndte at regne. Hun sagde det ikke til nogen. For når hun gjorde, kiggede folk på hende, som om hun var lidt mærkelig.
+
+En tirsdag morgen sad hun ved køkkenbordet med sin havregryn. Hun læste på mælkekartonen, ligesom hun altid gjorde. Og så stoppede hun med skeen halvvejs op til munden.
+
+På bagsiden stod der en lille historie om en ko. Men den var underlig. Sætningerne var så stive. Som om de var skrevet af en robot.
+
+<short pause>
+
+<billede agent01_b>
+
+Malou tog sin notesbog frem og skrev det første bogstav i hver sætning op. Bare for sjov.
+
+Nu skal du høre historien, og så kan du prøve med. Her er den:
+
+Bente er en ko. Om morgenen spiser hun græs. Lige efter frokost sover hun. Solen skinner på hendes ryg. Ja, hun er en glad ko. Elsker du også mælk?
+
+<short pause>
+
+Tag det første bogstav i hver sætning. Hvad står der? Tænk dig godt om.
+
+<short pause>
+
+Malou kiggede på sine bogstaver. B, O, L, S, J, E. Der stod: Bolsje.
+
+Og under historien, med helt små tal, stod der: 16.00.
+
+»Bolsje,« hviskede Malou. »Klokken fire.« Hun kendte kun én bolsjebutik i hele byen. Den gamle butik nede ved torvet. Sukkerkogeriet.
+
+<short pause>
+
+<billede agent01_c>
+
+Klokken fire stod hun foran butikken. Det regnede. Brostenene var blanke, og butiksvinduet lyste varmt og gult. Indenfor stod der hylder med glaskrukker fra gulv til loft. Røde, grønne, gule og blå bolsjer, der skinnede som ædelsten.
+
+Der var ingen bag disken. Kun en stor, rødorange kat, der lå og sov på kassen. Den havde et grønt halsbånd med en lille medaljon af messing.
+
+»Hallo?« sagde Malou.
+
+Katten åbnede ét øje. Så rejste den sig, strakte sig langsomt og hoppede ned på gulvet. Den gik hen til den bageste væg og satte sig. Og så kiggede den på Malou. Som om den ventede.
+
+<short pause>
+
+<billede agent01_d>
+
+På væggen hang der en lille tavle med kridt. Der stod: Lukket for nye kunder. Kun for dem, der kan se.
+
+Under tavlen stod en lang række glaskrukker. Malou talte dem. Der var tolv. Og på hylden ved siden af stod der et skilt med et pilesymbol og tallet syv.
+
+Katten gabte. Malou kiggede fra katten til krukkerne og tilbage igen.
+
+Hvordan skal Malou finde vej videre? Skal hun følge katten? Eller skal hun tælle krukkerne og prøve den syvende?
+
+<valg>
+* Følg katten -> kat
+* Tæl krukkerne -> krukker
+</valg>
+
+=== kat ===
+
+<billede agent01_kat_a>
+
+»Okay, kat,« sagde Malou. »Hvad ved du?«
+
+Katten rejste halen som et spørgsmålstegn og gik langs væggen. Bag disken var der en smal dør, som Malou slet ikke havde set. Den var malet i samme farve som væggen. Katten skubbede den op med hovedet og forsvandt.
+
+Malou fulgte efter. Hun kom ind i et lille baglokale med sække med sukker og store gryder af kobber. Det duftede af karamel. Katten sad midt på gulvet ved et gammelt tæppe.
+
+<short pause>
+
+<billede agent01_kat_b>
+
+Under tæppet var der en lem i gulvet med et håndtag af messing. Men ved siden af lemmen sad der også en lille rist i væggen. Fra risten kom en svag, varm luftstrøm, og Malou kunne høre stemmer et sted dernede. Børnestemmer.
+
+Katten kiggede på lemmen. Så på risten. Så på Malou. Som om den sagde: Du vælger.
+
+Hvilken vej skal Malou tage? Skal hun åbne lemmen i gulvet? Eller skal hun lytte ved risten først?
+
+<valg>
+* Åbn lemmen -> lem
+* Lyt ved risten -> rist
+</valg>
+
+=== lem ===
+
+<billede agent01_lem>
+
+Malou hev i håndtaget. Lemmen var tung, men den gik op med et suk. Under den var der en vindeltrappe af jern, der snoede sig ned i mørket. Små lamper tændte sig én efter én, mens hun gik ned.
+
+Nederst stod der en dør. Der var ingen dørhåndtag. Kun et lille panel med bogstaver.
+
+Malou tænkte sig om. Hvad var det første ord, hun havde fundet i dag? Hun trykkede B, O, L, S, J, E.
+
+Klik. Døren gled til side.
+
+Bag hende kom katten listende ned ad trappen. Den gik forbi hende med halen højt, som om den havde gjort det tusind gange.
+
+<stjerne mod>
+
+<videre slut>
+
+=== rist ===
+
+<billede agent01_rist>
+
+Malou lagde øret helt ind til risten. Stemmerne kom tydeligere frem.
+
+»Hun har været der i fire minutter,« sagde en drengestemme. »Hun finder den aldrig.«
+
+»Det gør hun,« sagde en pigestemme. »Hun løste koden på under ét minut. Jeg tog tid.«
+
+Malou smilede. Så de kunne se hende. Og så kunne hun lige så godt vise dem noget.
+
+Hun bankede på risten. Tre hurtige og tre langsomme. Som en hilsen. Der blev helt stille dernede. Så bankede nogen tilbage. Tre hurtige, tre langsomme.
+
+Lemmen i gulvet gik op af sig selv. Malou lo og gik ned ad trappen.
+
+<stjerne list>
+
+<videre slut>
+
+=== krukker ===
+
+<billede agent01_krukker_a>
+
+Malou talte krukkerne fra venstre. En, to, tre, fire, fem, seks, syv. Den syvende var fuld af grønne bolsjer, der lignede små smaragder.
+
+Hun prøvede at løfte den. Den sad fast. Hun prøvede at dreje den. Den drejede. Og med et dybt, skrabende klonk drejede hele væggen sig en halv omgang.
+
+Bag væggen var der en smal gang af røde mursten med små lamper i loftet.
+
+<short pause>
+
+<billede agent01_krukker_b>
+
+Gangen delte sig efter få meter. Til venstre gik der en trappe ned. På trappens øverste trin lå et sølvpapir fra et bolsje. Til højre gik der en lang, flad gang. Der hang en rød tråd, som om nogen havde tabt den.
+
+»Det er to spor,« mumlede Malou. »Og kun det ene er rigtigt.«
+
+Hvilken vej skal Malou gå? Skal hun følge bolsjepapiret ned ad trappen? Eller skal hun følge den røde tråd?
+
+<valg>
+* Følg bolsjepapiret -> papir
+* Følg den røde tråd -> traad
+</valg>
+
+=== papir ===
+
+<billede agent01_papir>
+
+Malou tog trappen ned. Hun fandt et bolsjepapir mere. Og et til. Og et til. Der lå et på hvert femte trin, som brødkrummer i et eventyr.
+
+»Nogen spiser rigtig mange bolsjer,« sagde hun.
+
+Nederst stod en dreng med runde briller og sorte krøller. Han havde et værktøjsbælte om livet og munden fuld af bolsjer. Han frøs, da han så hende.
+
+»Det var ikke et spor,« sagde han med fyldt mund. »Det var bare mig, der spiste.«
+
+»Det virkede alligevel,« sagde Malou.
+
+Drengen slugte. »Oskar,« sagde han og rakte hånden frem. »Du er den nye. Kom, de venter.«
+
+<stjerne kode>
+
+<videre slut>
+
+=== traad ===
+
+<billede agent01_traad>
+
+Malou fulgte den røde tråd. Den gik rundt om et hjørne og under en bue og ind i et rum, hvor lyset var dæmpet. Midt i rummet hang tråden fast i en lille klokke.
+
+Malou stoppede. Hun kiggede ned. Der var tegnet en tynd streg med kridt hen over gulvet, lige foran hendes fod.
+
+»En fælde,« hviskede hun. Hvis hun trådte over stregen, ville klokken ringe.
+
+Hun gik forsigtigt uden om. Langs væggen. Helt stille.
+
+Bag hende begyndte nogen at klappe. En pige med lang, sort fletning og rød hættetrøje stod i døren.
+
+»Ingen har nogensinde set den streg før,« sagde hun. »Jeg hedder Yasmin. Velkommen.«
+
+<stjerne hukommelse>
+
+<videre slut>
+
+=== slut ===
+
+<billede agent01_e>
+
+Til sidst stod Malou i et stort rum under jorden. Loftet var hvælvet og bygget af røde mursten. Der var gamle skolepulte, messinglamper og en kæmpe tavle med et kort over hele byen, der lyste blåt.
+
+Ved tavlen stod en høj dame i lang, sort frakke. Hendes grå hår sad i en stram knold. Hun havde en sort paraply med et håndtag formet som et kragehoved.
+
+»Malou,« sagde hun. »Jeg er Fru Krage. Og det her er Akademiet. Vi har holdt øje med dig i lang tid.«
+
+<short pause>
+
+Malou stod helt stille. »Hvorfor mig?«
+
+»Fordi du ser det, andre ikke ser,« sagde Fru Krage. »Koden på mælkekartonen blev trykt på hundrede tusind kartoner. Du var den eneste, der fandt den.«
+
+Oskar og Yasmin stod ved siden af hende og smilede.
+
+»Du er ikke optaget endnu,« sagde Fru Krage. »Først skal du bestå prøven. Det skal I alle tre. Den begynder i morgen.«
+
+<billede agent01_f>
+
+Lige da gik alle lysene ud. Det var helt mørkt i tre sekunder. Da lyset kom tilbage, var der noget på Fru Krages pult, som ikke havde været der før. Et lille, gråt visitkort.
+
+Der stod kun ét ord på det. Snart.
+
+Fru Krage tog kortet op. Hun sagde ingenting. Men Malou så, at hendes hånd rystede en lille smule.
+
+Og henne ved døren sad den rødorange kat og vaskede sin pote. Som om ingenting var sket.
+
+Agent, her er dit kodeord til næste gang. Husk det godt. Det er: Karamel.
+
+Næste gang: Første dag.

@@ -1,0 +1,206 @@
+=== start ===
+
+Velkommen til Alma og Skovens Hjælpeklokke. Første afsnit. Klokken i skuret.
+
+<short pause>
+
+Helt ude ved skoven lå et lille rødt hus. Det havde hvide vinduer, en skæv skorsten og en have fuld af æbletræer. Her boede Almas mormor. Og her skulle Alma bo en hel uge i sommerferien.
+
+Alma var seks år. Hun havde to lange fletninger, en gul regnfrakke og grønne gummistøvler med frøer på.
+
+»Vil du hente vandkanden i skuret, skat?« spurgte mormor. »Så vander vi jordbærrene.«
+
+<short pause>
+
+<billede alma01_b>
+
+Skuret var gammelt og knirkede, når man gik på gulvet. Der duftede af jord og træ. Men oppe på en hylde, bag en bunke blomsterpotter, var der noget, der skinnede.
+
+Alma stillede sig op på tæerne. Det var en gammel blikdåse med blomster på låget. Og inde i dåsen lå en lille klokke af messing med et rødt bånd i toppen.
+
+Alma løftede den forsigtigt. Og så ringede hun med den.
+
+Pling-plong!
+
+<short pause>
+
+<billede alma01_c>
+
+Noget raslede i en blomsterpotte. Så stak en lille spids snude op over kanten. Så to små runde ører. Og til sidst en lillebitte hat, lavet af et agern.
+
+Det var en mus. En lille grå markmus med en taske af et bøgeblad over skulderen.
+
+»Endelig!« sagde musen og hoppede op på kanten af potten. »Endelig er der nogen, der ringer med klokken! Jeg hedder Pjuske. Og du må være den nye hjælper.«
+
+Alma måbede. »Kan du tale?«
+
+»Selvfølgelig kan jeg tale,« sagde Pjuske og rettede på sin hat. »Når du har klokken, kan du forstå alle skovens dyr. Og de kan forstå dig.«
+
+<short pause>
+
+<billede alma01_d>
+
+Lige da ringede klokken igen. Helt af sig selv.
+
+Pling-plong!
+
+Pjuske spidsede ørerne. »Hør! Pling-plong, klokken ringer. Hvem har brug for hjælp i dag? Kom!«
+
+Alma puttede klokken i lommen, og Pjuske hoppede op på hendes skulder. Så løb de gennem haven, ud ad lågen og ind i skoven.
+
+Ved den store eg sad et lille rødt egern og græd. Hans buskede hale hang helt slapt ned.
+
+»Det er Ebbe,« hviskede Pjuske.
+
+»Mine nødder,« snøftede Ebbe. »Jeg har gemt alle mine nødder til vinteren. Men jeg kan ikke huske hvor. Jeg har gravet og gravet. Og nu er de væk!«
+
+Alma satte sig på hug ved siden af ham. »Bare rolig, Ebbe. Vi skal nok hjælpe dig.«
+
+Hvordan skal de finde Ebbes nødder? Skal de spørge skovens andre dyr, om nogen har set noget? Eller skal Pjuske bruge sin gode næse og snuse sig frem?
+
+<valg>
+* Spørg skovens dyr -> spoerg
+* Pjuske snuser sig frem -> snus
+</valg>
+
+=== spoerg ===
+
+<billede alma01_spoerg_a>
+
+»Vi spørger dyrene,« sagde Alma. »Nogen må have set noget.«
+
+Først spurgte de en snegl på en sten. Sneglen tænkte sig om. Han tænkte rigtig, rigtig længe.
+
+»Nødder?« sagde han til sidst. »Nej. Men der er en dejlig salat i mormors have.«
+
+»Tak, snegl,« sagde Alma og prøvede ikke at grine.
+
+<short pause>
+
+<billede alma01_spoerg_b>
+
+Så hørte de en lyd oppe fra et træ. Bank, bank, bank! Det var en spætte med en rød plet i nakken.
+
+»Nødder?« råbte spætten ned. »Jeg så Ebbe løbe rundt med nødder i går! Han løb hen til den store, mosgrønne sten. Eller var det den hule træstub? Hm. Jeg banker så meget, at jeg glemmer det hele.«
+
+Ebbe lagde hovedet på skrå. »Stenen eller stubben. Det kunne godt passe. Men hvilken af dem?«
+
+Hvor skal de kigge? Under den store, mosgrønne sten? Eller inde i den hule træstub?
+
+<valg>
+* Under den store sten -> sten
+* Inde i træstubben -> stub
+</valg>
+
+=== sten ===
+
+<billede alma01_sten>
+
+De løb hen til den store, mosgrønne sten. Alma tog fat i kanten og løftede den lidt op. Hun trak og trak.
+
+Og der! Under stenen lå nødderne. En hel bunke. Men oven på bunken sad en stor, brun tudse og blinkede søvnigt.
+
+»Kvæk,« sagde tudsen. »Er det jeres? Jeg troede, det var en meget knudret seng.«
+
+Ebbe jublede. Tudsen fik lov at blive liggende ved siden af, og Ebbe fyldte sine kinder med nødder, til han lignede en lille rød ballon.
+
+<videre slut>
+
+=== stub ===
+
+<billede alma01_stub>
+
+De løb hen til den hule træstub og kiggede ind i hullet. Først kunne de ikke se noget. Så hørte de nogen fnise.
+
+Inde i stubben sad fire små musebørn på en bunke nødder. De havde bygget et tårn af dem.
+
+»Undskyld,« sagde den mindste mus. »Vi troede, det var byggeklodser.«
+
+Ebbe lo, så halen rystede. »I må gerne beholde fem nødder,« sagde han. »Fordi I har passet så godt på dem.« Pjuske vinkede til musebørnene. Det var nemlig hans små fætre.
+
+<videre slut>
+
+=== snus ===
+
+<billede alma01_snus_a>
+
+»Pjuske,« sagde Alma. »Kan du snuse dig frem?«
+
+Pjuske sprang ned på jorden. Han løftede snuden og snusede. Snif, snif, snif. Hans knurhår dirrede.
+
+»Jeg kan lugte nødder,« sagde han. »Hasselnødder. Og bog. Og en lille smule egern.« Han nøs. »Og en hel masse egern.«
+
+Så løb han af sted mellem bregnerne, og Alma og Ebbe løb efter.
+
+<short pause>
+
+<billede alma01_snus_b>
+
+Midt inde i skoven stoppede Pjuske. Duften delte sig i to. Den ene vej gik op ad en bakke, hvor der var en masse små jordbunker. Den anden vej gik ned til en bæk, der klukkede og glimtede i solen.
+
+»Begge veje dufter af nødder,« sagde Pjuske. »Hvad gør vi?«
+
+Hvilken vej skal de følge duften? Op ad bakken med de små jordbunker? Eller ned til den klukkende bæk?
+
+<valg>
+* Op ad bakken -> bakke
+* Ned til bækken -> baek
+</valg>
+
+=== bakke ===
+
+<billede alma01_bakke>
+
+Oppe på bakken bevægede en af jordbunkerne sig. Så kom der en sort snude op. Det var en muldvarp med små runde briller.
+
+»Hov,« sagde muldvarpen. »Jeg gravede en ny gang i nat, og så faldt der en masse nødder ned i mit køkken. Jeg har stablet dem pænt.«
+
+Han viste dem ned i sin gang. Og der lå alle Ebbes nødder i en pæn, lille pyramide.
+
+»Tak!« råbte Ebbe og gav muldvarpen den største nød af dem alle.
+
+<videre slut>
+
+=== baek ===
+
+<billede alma01_baek>
+
+Nede ved bækken lå nødderne på den anden side af vandet, i et hul mellem trærødderne. Men bækken var for bred til et lille egern.
+
+Alma kiggede sig omkring. Så fandt hun en lang, tør gren. Hun lagde den hen over bækken som en bro.
+
+»Værsgo, Ebbe,« sagde hun.
+
+Ebbe løb over grenen, frem og tilbage, frem og tilbage, med en nød i munden hver gang. Pjuske talte højt. »En, to, tre, fire …« Til sidst var der hundredeogsyv nødder, sagde han. Eller måske tolv. Pjuske var ikke så god til at tælle.
+
+<videre slut>
+
+=== slut ===
+
+<billede alma01_e>
+
+Ebbe hoppede op på Almas knæ. »Tak,« sagde han. »Du er en rigtig hjælper. Her, du skal have den her.«
+
+Det var en lille hasselnød med et hul i. Alma pustede i den. Den fløjtede. Fjuuu!
+
+»Den kan du bruge, når du har brug for et egern,« sagde Ebbe.
+
+<short pause>
+
+<billede alma01_f>
+
+Lige da lød der en dyb stemme oppe fra egetræet. »Huu-huu. Hvem larmer sådan midt på dagen?«
+
+Det var en gammel ugle med store, gule øjne. Hun gabte.
+
+»Det er Alma,« sagde Pjuske stolt. »Hun er den nye hjælper.«
+
+Uglen kiggede længe på Alma. »En hjælper,« sagde hun. »Så kommer du lige til tiden. Om tre dage er der Måneskinsfest. Alle skovens dyr skal danse om den gamle festlanterne. Men lanternen er væk. Ingen ved, hvor den er.«
+
+Alma kiggede på Pjuske. Pjuske kiggede på Alma.
+
+»Den finder vi,« sagde Alma.
+
+Hjemme i haven stod mormor med vandkanden. »Der er du jo,« sagde hun. »Du var længe om at finde den kande.« Hun kiggede på klokken i Almas lomme. Og så smilede hun et lille, hemmeligt smil.
+
+Næste gang: Ællingen der ikke turde.

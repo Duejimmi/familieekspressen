@@ -1,0 +1,192 @@
+=== start ===
+
+Velkommen til Alma og Skovens Hjælpeklokke. Fjerde og sidste afsnit. Måneskinsfesten.
+
+<short pause>
+
+Sidst fandt Alma festlanternen sammen med den gamle grævling Gustav. Han havde tabt den, da hans briller gik i stykker. Alma satte det røde glas på plads, og hun fik en glimtesten, der lyser i mørke. Men lanternen skal tændes med noget, der lyser helt af sig selv. Og i aften er det Måneskinsfest.
+
+<short pause>
+
+<billede alma04_b>
+
+Solen var ved at gå ned bag skoven. Himlen var lyserød og orange, og de første stjerner tittede frem.
+
+»Mormor,« sagde Alma. »Må jeg gå en lille tur i skoven? Bare en kort én?«
+
+Mormor tog sit forklæde af og sin strikketrøje på. »Jeg går med,« sagde hun. »Jeg kender vejen.«
+
+Alma kiggede op på hende. Hvilken vej? Men mormor havde allerede taget hendes hånd.
+
+De gik ud gennem den grønne låge og ind i skoven. Mormor gik helt sikkert, som om hun havde gået der tusind gange før. Hun gik uden om rødderne uden at kigge ned. Hun bøjede sig for den lave gren, før Alma overhovedet havde set den.
+
+I Almas lomme lyste glimtestenen svagt. Og Alma opdagede, at hun slet ikke var bange for mørket. Ikke det mindste.
+
+<short pause>
+
+<billede alma04_c>
+
+Midt i skoven, i en lysning med blødt græs, var alle dyrene samlet. Ebbe sad i et træ. Dunne og hendes søskende sad på række. Gustav stod med lanternen i poterne, og han havde mormors gamle briller på. Den gamle ugle sad på en gren lige over dem.
+
+Pjuske løb hen over græsset og hoppede op på Almas skulder.
+
+»Du kom!« sagde han. »Og du har taget din … mormor med?« Han kiggede længe på mormor. Mormor blinkede til ham.
+
+<short pause>
+
+<billede alma04_d>
+
+Gustav satte lanternen midt i lysningen. Det blev stille. Alle kiggede på Alma.
+
+»Den skal tændes med noget, der lyser helt af sig selv,« sagde uglen. »Det har altid været skovens hjælper, der valgte hvad.«
+
+Alma tænkte sig om. Ude over engen begyndte små, grønne lys at blinke. Ildfluer. Og over trætoppene steg månen op. Stor og rund og sølvhvid.
+
+Hvad skal tænde lanternen? Skal Alma bede ildfluerne om at flyve ind i den? Eller skal hun fange månens lys?
+
+<valg>
+* Ildfluerne -> ildfluer
+* Månens lys -> maane
+</valg>
+
+=== ildfluer ===
+
+<billede alma04_ildfluer_a>
+
+Alma gik ud på engen med lanternen. Ildfluerne blinkede overalt omkring hende, som om nogen havde drysset stjerner ud over græsset.
+
+»Hallo,« sagde Alma. »Vil I hjælpe med at tænde festlanternen?«
+
+Men ildfluerne var generte. Da hun kom tæt på, slukkede de deres lys og gemte sig i græsset. Blink. Væk.
+
+<short pause>
+
+<billede alma04_ildfluer_b>
+
+»De kender dig ikke endnu,« hviskede Pjuske.
+
+Alma satte sig stille i græsset. Hun havde to idéer. Hun kunne synge for ildfluerne, ligesom mormor sang for hende. Eller hun kunne vise dem glimtestenen fra Gustav, som lyste ligesom de selv gjorde.
+
+Hvad skal Alma gøre? Skal hun synge for ildfluerne? Eller skal hun vise dem glimtestenen?
+
+<valg>
+* Synge for ildfluerne -> synge
+* Vise glimtestenen -> sten
+</valg>
+
+=== synge ===
+
+<billede alma04_synge>
+
+Alma begyndte at synge stille. »Pling-plong, klokken ringer. Hvem har brug for hjælp i dag?«
+
+Så sang Pjuske med. Så Ebbe. Så Dunne og alle hendes søskende. Til sidst sang hele skoven.
+
+En ildflue tændte sit lys. Så en til. Og så kom de flyvende, hundreder af små grønne lys, og fløj lige ind i lanternen. Den lyste op i grønt og guld.
+
+Alle dyrene tog hinanden i poterne og vingerne og dansede i en stor ring om lanternen. Gustav dansede med uglen. Og mormor dansede med Alma.
+
+<videre slut>
+
+=== sten ===
+
+<billede alma04_sten>
+
+Alma tog glimtestenen op af lommen og holdt den frem i sin åbne hånd. Den glimtede i alle regnbuens farver.
+
+En ildflue kiggede frem. Så en til. De troede vist, at stenen var en kæmpestor, regnbuefarvet ildflue. Nysgerrigt fløj de tættere og tættere på.
+
+Alma lagde stenen ind i lanternen. Og alle ildfluerne fløj efter. Lanternen lyste op i grønt og guld og alle regnbuens farver på én gang.
+
+Frøen fra vandhullet spillede på et siv, Ebbe trommede på en kogle, og dyrene holdt den sjoveste koncert, skoven nogensinde havde hørt.
+
+<videre slut>
+
+=== maane ===
+
+<billede alma04_maane_a>
+
+»Vi fanger månens lys,« sagde Alma.
+
+»Hvordan fanger man en måne?« spurgte Pjuske. »Den er alt for stor til min taske.«
+
+Alma kiggede ud over søen. Månen spejlede sig i det sorte vand, så der var to måner. En på himlen og en i søen. Og begge lyste sølvhvidt.
+
+<short pause>
+
+<billede alma04_maane_b>
+
+»Månens lys kan fanges, hvis lanternen står, hvor månen kan se den,« sagde uglen fra sin gren.
+
+Alma tænkte. Hun kunne sætte lanternen på et stort åkandeblad og lade den sejle ud på søen, midt i månens spejlbillede. Eller Ebbe kunne bære den op i toppen af skovens højeste træ, helt tæt på månen.
+
+Hvor skal lanternen hen? Skal den sejle ud på søen? Eller skal Ebbe bære den op i det højeste træ?
+
+<valg>
+* Ud på søen -> soe
+* Op i det højeste træ -> trae
+</valg>
+
+=== soe ===
+
+<billede alma04_soe>
+
+Alma satte lanternen på et stort åkandeblad og satte Dunnes hvide fjer i bladet som et lille sejl. Så puffede hun forsigtigt.
+
+Bladet sejlede langsomt ud på søen. Det sejlede helt ind i månens spejlbillede. Og så, langsomt, begyndte lanternen at lyse. Sølvhvidt og roligt, som om månen selv var kravlet ind i den.
+
+Dunne og hendes søskende svømmede ud og fulgte efter den i en lang række. Alle dyrene sad på bredden og så den skinne. Det var den smukkeste fest, nogen kunne huske.
+
+<videre slut>
+
+=== trae ===
+
+<billede alma04_trae>
+
+Alma blæste i fløjtenødden. Ebbe kom med det samme. Han tog lanternen i munden og løb op ad det højeste træ i skoven. Op, op, op, til han sad helt i toppen og næsten kunne røre månen.
+
+Så tændtes lanternen. Den lyste sølvhvidt ud over hele skoven. Hver eneste blad glimtede. Hver eneste dugdråbe blev til en lille stjerne.
+
+Uglen fløj rundt om trætoppen i store, stille cirkler. Og nede i lysningen dansede alle dyrene i det sølvhvide lys, som var det dag midt om natten.
+
+<videre slut>
+
+=== slut ===
+
+<billede alma04_e>
+
+Da festen var på sit højeste, fløj den gamle ugle ned og landede lige foran mormor. Hun kiggede længe på hende med sine store gule øjne.
+
+»Huu-huu,« sagde uglen blidt. »Lille Inger. Du er kommet tilbage.«
+
+Alma kiggede fra uglen til mormor og tilbage igen. »Mormor? Kender du uglen?«
+
+Mormor satte sig på hug, så hun var lige så lille som Alma.
+
+»Da jeg var seks år,« sagde hun, »fandt jeg en lille messingklokke i det gamle skur. Og en lille mus med agernhat blev min bedste ven. Hun hed Pjuskine.«
+
+»Det var min oldemor!« råbte Pjuske.
+
+<short pause>
+
+<billede alma04_f>
+
+»Jeg var skovens hjælper i mange somre,« sagde mormor. »Men så blev jeg stor. Og så gemte jeg klokken i dåsen, til den fandt en ny hjælper.«
+
+»Men du kunne jo bare have ringet med den selv,« sagde Alma.
+
+Mormor smilede. »Klokken vælger selv, hvem der skal ringe med den, skat. Og i år valgte den dig.«
+
+Alma tog klokken op af lommen. Den lyste svagt gyldent i månelyset. Pjuske lagde sin lille pote på hendes hånd.
+
+»Kommer du tilbage næste sommer?« spurgte han.
+
+»Selvfølgelig,« sagde Alma. »Og hvis nogen får brug for hjælp …«
+
+»… så ringer klokken,« sagde hele skoven på én gang.
+
+De gik hjem gennem den mørke skov, mormor og Alma, hånd i hånd. Glimtestenen lyste på stien foran dem. Bag dem kunne de stadig høre dyrene synge.
+
+Pling-plong.
+
+Slut på Alma og Skovens Hjælpeklokke.

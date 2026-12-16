@@ -1,0 +1,98 @@
+{
+ "baek/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med fremragende udtale, rytme og børnevenlig indlevelse.",
+  "_tekst": "Nede ved bækken lå nødderne på den anden side af vandet, i et hul mellem trærødderne. Men bækken var for bred til et lille egern.\n\nAlma kiggede sig omkring. Så fandt hun en lang, tør gren. Hun lagde den hen over bækken som en bro.\n\n»Værsgo, Ebbe,« sagde hun.\n\nEbbe løb over grenen, frem og tilbage, frem og tilbage, med en nød i munden hver gang. Pjuske talte højt. »En, to, tre, fire …« Til sidst var der hundredeogsyv nødder, sagde han. Eller måske tolv. Pjuske var ikke så god til at tælle."
+ },
+ "bakke/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med god indlevelse og klar, tydelig udtale.",
+  "_tekst": "Oppe på bakken bevægede en af jordbunkerne sig. Så kom der en sort snude op. Det var en muldvarp med små runde briller.\n\n»Hov,« sagde muldvarpen. »Jeg gravede en ny gang i nat, og så faldt der en masse nødder ned i mit køkken. Jeg har stablet dem pænt.«\n\nHan viste dem ned i sin gang. Og der lå alle Ebbes nødder i en pæn, lille pyramide.\n\n»Tak!« råbte Ebbe og gav muldvarpen den største nød af dem alle."
+ },
+ "slut/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med naturlig udtale, god rytme og flot indlevelse i stemmerne.",
+  "_tekst": "Ebbe hoppede op på Almas knæ. »Tak,« sagde han. »Du er en rigtig hjælper. Her, du skal have den her.«\n\nDet var en lille hasselnød med et hul i. Alma pustede i den. Den fløjtede. Fjuuu!\n\n»Den kan du bruge, når du har brug for et egern,« sagde Ebbe.\n\n<short pause>\n\nLige da lød der en dyb stemme oppe fra egetræet. »Huu-huu. Hvem larmer sådan midt på dagen?«\n\nDet var en gammel ugle med store, gule øjne. Hun gabte.\n\n»Det er Alma,« sagde Pjuske stolt. »Hun er den nye hjælper.«\n\nUglen kiggede længe på Alma. »En hjælper,« sagde hun. »Så kommer du lige til tiden. Om tre dage er der Måneskinsfest. Alle skovens dyr skal danse om den gamle festlanterne. Men lanternen er væk. Ingen ved, hvor den er.«\n\nAlma kiggede på Pjuske. Pjuske kiggede på Alma.\n\n»Den finder vi,« sagde Alma.\n\nHjemme i haven stod mormor med vandkanden. »Der er du jo,« sagde hun. »Du var længe om at finde den kande.« Hun kiggede på klokken i Almas lomme. Og så smilede hun et lille, hemmeligt smil.\n\nNæste gang: Ællingen der ikke turde."
+ },
+ "snus/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning med fine lydeffekter for snus og nys.",
+  "_tekst": "»Pjuske,« sagde Alma. »Kan du snuse dig frem?«\n\nPjuske sprang ned på jorden. Han løftede snuden og snusede. Snif, snif, snif. Hans knurhår dirrede.\n\n»Jeg kan lugte nødder,« sagde han. »Hasselnødder. Og bog. Og en lille smule egern.« Han nøs. »Og en hel masse egern.«\n\nSå løb han af sted mellem bregnerne, og Alma og Ebbe løb efter.\n\n<short pause>\n\nMidt inde i skoven stoppede Pjuske. Duften delte sig i to. Den ene vej gik op ad en bakke, hvor der var en masse små jordbunker. Den anden vej gik ned til en bæk, der klukkede og glimtede i solen.\n\n»Begge veje dufter af nødder,« sagde Pjuske. »Hvad gør vi?«"
+ },
+ "snus/prompt.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning med god indlevelse og diktion.",
+  "_tekst": "Hvilken vej skal de følge duften? Op ad bakken med de små jordbunker? Eller ned til den klukkende bæk?"
+ },
+ "spoerg/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med god indlevelse, tydelig udtale og nøjagtig overensstemmelse med manuskriptet.",
+  "_tekst": "»Vi spørger dyrene,« sagde Alma. »Nogen må have set noget.«\n\nFørst spurgte de en snegl på en sten. Sneglen tænkte sig om. Han tænkte rigtig, rigtig længe.\n\n»Nødder?« sagde han til sidst. »Nej. Men der er en dejlig salat i mormors have.«\n\n»Tak, snegl,« sagde Alma og prøvede ikke at grine.\n\n<short pause>\n\nSå hørte de en lyd oppe fra et træ. Bank, bank, bank! Det var en spætte med en rød plet i nakken.\n\n»Nødder?« råbte spætten ned. »Jeg så Ebbe løbe rundt med nødder i går! Han løb hen til den store, mosgrønne sten. Eller var det den hule træstub? Hm. Jeg banker så meget, at jeg glemmer det hele.«\n\nEbbe lagde hovedet på skrå. »Stenen eller stubben. Det kunne godt passe. Men hvilken af dem?«"
+ },
+ "spoerg/prompt.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med god indlevelse og klar udtale.",
+  "_tekst": "Hvor skal de kigge? Under den store, mosgrønne sten? Eller inde i den hule træstub?"
+ },
+ "start/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning på fejlfrit dansk med god indlevelse.",
+  "_tekst": "Velkommen til Alma og Skovens Hjælpeklokke. Første afsnit. Klokken i skuret.\n\n<short pause>\n\nHelt ude ved skoven lå et lille rødt hus. Det havde hvide vinduer, en skæv skorsten og en have fuld af æbletræer. Her boede Almas mormor. Og her skulle Alma bo en hel uge i sommerferien.\n\nAlma var seks år. Hun havde to lange fletninger, en gul regnfrakke og grønne gummistøvler med frøer på.\n\n»Vil du hente vandkanden i skuret, skat?« spurgte mormor. »Så vander vi jordbærrene.«\n\n<short pause>\n\nSkuret var gammelt og knirkede, når man gik på gulvet. Der duftede af jord og træ. Men oppe på en hylde, bag en bunke blomsterpotter, var der noget, der skinnede.\n\nAlma stillede sig op på tæerne. Det var en gammel blikdåse med blomster på låget. Og inde i dåsen lå en lille klokke af messing med et rødt bånd i toppen.\n\nAlma løftede den forsigtigt. Og så ringede hun med den.\n\nPling-plong!\n\n<short pause>\n\nNoget raslede i en blomsterpotte. Så stak en lille spids snude op over kanten. Så to små runde ører. Og til sidst en lillebitte hat, lavet af et agern.\n\nDet var en mus. En lille grå markmus med en taske af et bøgeblad over skulderen.\n\n»Endelig!« sagde musen og hoppede op på kanten af potten. »Endelig er der nogen, der ringer med klokken! Jeg hedder Pjuske. Og du må være den nye hjælper.«\n\nAlma måbede. »Kan du tale?«\n\n»Selvfølgelig kan jeg tale,« sagde Pjuske og rettede på sin hat. »Når du har klokken, kan du forstå alle skovens dyr. Og de kan forstå dig.«"
+ },
+ "start/01.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning med flot udtale og stemmeskuespil.",
+  "_tekst": "Lige da ringede klokken igen. Helt af sig selv.\n\nPling-plong!\n\nPjuske spidsede ørerne. »Hør! Pling-plong, klokken ringer. Hvem har brug for hjælp i dag? Kom!«\n\nAlma puttede klokken i lommen, og Pjuske hoppede op på hendes skulder. Så løb de gennem haven, ud ad lågen og ind i skoven.\n\nVed den store eg sad et lille rødt egern og græd. Hans buskede hale hang helt slapt ned.\n\n»Det er Ebbe,« hviskede Pjuske.\n\n»Mine nødder,« snøftede Ebbe. »Jeg har gemt alle mine nødder til vinteren. Men jeg kan ikke huske hvor. Jeg har gravet og gravet. Og nu er de væk!«\n\nAlma satte sig på hug ved siden af ham. »Bare rolig, Ebbe. Vi skal nok hjælpe dig.«"
+ },
+ "start/prompt.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt oplæsning med flot indlevelse og klar udtale.",
+  "_tekst": "Hvordan skal de finde Ebbes nødder? Skal de spørge skovens andre dyr, om nogen har set noget? Eller skal Pjuske bruge sin gode næse og snuse sig frem?"
+ },
+ "sten/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning med god indlevelse og klar udtale.",
+  "_tekst": "De løb hen til den store, mosgrønne sten. Alma tog fat i kanten og løftede den lidt op. Hun trak og trak.\n\nOg der! Under stenen lå nødderne. En hel bunke. Men oven på bunken sad en stor, brun tudse og blinkede søvnigt.\n\n»Kvæk,« sagde tudsen. »Er det jeres? Jeg troede, det var en meget knudret seng.«\n\nEbbe jublede. Tudsen fik lov at blive liggende ved siden af, og Ebbe fyldte sine kinder med nødder, til han lignede en lille rød ballon."
+ },
+ "stub/00.wav": {
+  "mangler": [],
+  "ekstra": [],
+  "engelsk": [],
+  "kvalitet": 10,
+  "note": "Perfekt og levende oplæsning med god indlevelse og tydelig udtale.",
+  "_tekst": "De løb hen til den hule træstub og kiggede ind i hullet. Først kunne de ikke se noget. Så hørte de nogen fnise.\n\nInde i stubben sad fire små musebørn på en bunke nødder. De havde bygget et tårn af dem.\n\n»Undskyld,« sagde den mindste mus. »Vi troede, det var byggeklodser.«\n\nEbbe lo, så halen rystede. »I må gerne beholde fem nødder,« sagde han. »Fordi I har passet så godt på dem.« Pjuske vinkede til musebørnene. Det var nemlig hans små fætre."
+ }
+}
