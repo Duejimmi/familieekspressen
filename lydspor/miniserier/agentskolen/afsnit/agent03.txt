@@ -1,0 +1,248 @@
+=== start ===
+
+Velkommen til Agentskolen. Tredje afsnit. Usynligt blæk.
+
+<short pause>
+
+Sidst bestod Malou, Oskar og Yasmin den første prøve i laser-salen. Men da de kom tilbage til værkstedet, var Oskars opfindelse væk. Ekko-øret, der kan høre en hvisken gennem tre vægge. Det eneste, der lå tilbage, var en lille, grå tråd fra en handske.
+
+<short pause>
+
+<billede agent03>
+
+Næste morgen var Oskar stadig ked af det. Han sad med hovedet i hænderne og spiste ikke engang bolsjer. Det var et meget dårligt tegn.
+
+»Jeg byggede det i tre måneder,« sagde han. »Af en gammel trompet og min mormors høreapparat.«
+
+»Vi finder det,« sagde Yasmin. »Det lover jeg.«
+
+Malou kiggede rundt i klasselokalet. Hun ledte efter mønstre, ligesom hun altid gjorde. Seks pulte. Tre lamper. Et kort over byen, der lyste blåt på tavlen. Og Bolsje, der lå oppe på kortskabet og sov med poterne over øjnene. Alt var, som det plejede. Næsten alt.
+
+Ved katederet stod Fru Krage. Ved siden af hende stod hendes assistent, hr. Mørk. Han var tynd og stille og havde altid en kop te i hånden. Han sagde næsten aldrig noget. Malou havde faktisk aldrig hørt hans stemme.
+
+<short pause>
+
+<billede agent03_b>
+
+»Anden prøve,« sagde Fru Krage. »Kodeord, agenter?«
+
+Agent, kan du huske kodeordet fra sidst? Du fik det til allersidst i andet afsnit.
+
+<short pause>
+
+»Lakrids,« sagde de alle tre.
+
+»Godt.« Fru Krage pegede på Malous pult. »I nat har nogen lagt det her. Og det er ikke fra mig.«
+
+På pulten lå et helt almindeligt stykke hvidt papir. Det var blankt. Der stod ingenting på det. Men da Malou løftede det op til næsen, kunne hun lugte noget surt og friskt. Det lugtede af citron.
+
+<short pause>
+
+<billede agent03_c>
+
+Nede i hjørnet stod der fem små bogstaver, skrevet med blyant. De var næsten ikke til at se.
+
+Nu kan du være med, agent. Her er bogstaverne. T. E. S. Y. L.
+
+<short pause>
+
+Det giver ikke mening, vel? Men prøv at læse dem bagfra, fra det sidste bogstav til det første. Hvad står der så?
+
+<short pause>
+
+»L, Y, S, E, T,« sagde Malou langsomt. »Lyset. Der står lyset. Det er skrevet baglæns, ligesom i et spejl.«
+
+»Usynligt blæk!« sagde Oskar og glemte et øjeblik at være ked af det. »Man skriver med citronsaft. Når det tørrer, kan man ikke se det. Men hvis man varmer papiret, bliver skriften brun.«
+
+»Eller man gnider hen over det med en blyant,« sagde Yasmin. »Så kan man se, hvor pennen har trykket.«
+
+Hvordan skal agenterne få papiret til at tale? Skal de holde det over den varme lampe? Eller skal de gnide hen over det med en blyant?
+
+<valg>
+* Hold det over lampen -> lyset
+* Gnid med blyant -> blyant
+</valg>
+
+=== lyset ===
+
+<billede agent03_lyset_a>
+
+Malou tændte den gamle messinglampe på pulten. Pæren blev varm. Hun holdt papiret lige over den. Ikke for tæt. Bare tæt nok.
+
+I begyndelsen skete der ingenting. Så kom der en lille brun prik. Og en streg. Og et bogstav. Langsomt, som en tegning, der tegnede sig selv, kom ordene frem.
+
+Museet. Fredag. Klokken tolv. Midnat.
+
+<short pause>
+
+<billede agent03_lyset_b>
+
+»Museet,« hviskede Yasmin. »Der er kun ét museum i byen. Det gamle bymuseum med dinosauren.«
+
+»Men hvem har skrevet det?« spurgte Malou. »Og hvem skulle have det?«
+
+Papiret lugtede stadig af citron. Og håndskriften var helt særlig. Hvert a lignede en lille snegl med en lang hale.
+
+Hvad skal agenterne gøre nu? Skal de følge lugten af citron? Eller skal de se nærmere på håndskriften?
+
+<valg>
+* Følg citronlugten -> citron
+* Se på håndskriften -> skrift
+</valg>
+
+=== citron ===
+
+<billede agent03_citron>
+
+»Den, der skrev det, har brugt en citron,« sagde Malou. »Og citroner finder man i et køkken.«
+
+De listede ned ad gangen til Akademiets lille køkken. De gik på tæerne og holdt sig tæt ind til væggen, som rigtige agenter. Døren stod på klem.
+
+Inde i køkkenet sad vagtmester Lund. Han drak te. På bordet foran ham lå en halv citron, der var presset helt flad.
+
+De tre agenter kiggede på hinanden. Ingen sagde noget.
+
+Lund kiggede op. »Te med citron,« sagde han venligt. »Det er godt for halsen. Vil I have en kop?«
+
+»Nej tak,« sagde Malou hurtigt. Bagefter skrev hun det ned i sin notesbog. Det betød ikke, at det var Lund, der havde skrevet beskeden. Men en god agent skriver alting ned.
+
+Agent, I listede som skygger i dag. Du får et nyt mærke: Skyggemærket.
+
+<stjerne list>
+
+<videre slut>
+
+=== skrift ===
+
+<billede agent03_skrift>
+
+Yasmin kiggede på bogstaverne i lang tid. Hun rynkede panden. Så knipsede hun med fingrene.
+
+»Det a,« sagde hun. »Det med sneglehalen. Jeg har set det før.«
+
+Hun lukkede øjnene, som når hun tog et billede inde i hovedet. »Visitkortet,« sagde hun. »Det grå visitkort, der lå på Fru Krages pult den første dag. Der stod snart. Og a'et så præcis sådan ud.«
+
+Malou fik kuldegysninger. »Så er det Skyggeklubben, der har skrevet det.«
+
+»Og nogen her på skolen skulle have fundet det,« sagde Oskar. »Men de lagde det på din pult.«
+
+»Måske tog de fejl af pulten,« sagde Malou stille. »Eller måske ville nogen have, at vi skulle finde det.«
+
+Agent, du huskede godt i dag. Du får et nyt mærke: Fotografens øje.
+
+<stjerne hukommelse>
+
+<videre slut>
+
+=== blyant ===
+
+<billede agent03_blyant_a>
+
+Malou tog sin blødeste blyant. Hun lagde den helt fladt og gned forsigtigt hen over papiret. Frem og tilbage, frem og tilbage. Papiret blev gråt.
+
+Men nogle steder blev det ikke gråt. Der var små, hvide streger, hvor pennen havde trykket ned. De blev til bogstaver. Og bogstaverne blev til ord.
+
+Museet. Fredag. Klokken tolv. Midnat.
+
+<short pause>
+
+<billede agent03_blyant_b>
+
+»Museet,« hviskede Yasmin. »Det gamle bymuseum med dinosauren.«
+
+Men nederst på papiret kom der noget mere frem. Ikke ord, men en lille tegning. En cirkel med to korte streger inde i, som begge pegede lige op. Og oven på cirklen sad der noget, der lignede en hat.
+
+»Hvad er det?« spurgte Oskar.
+
+»Det er et tegn,« sagde Malou. »Og det betyder noget.«
+
+Hvad skal agenterne gøre nu? Skal de se tegningen tæt på med Oskars superlup? Eller skal Malou prøve at knække tegnet?
+
+<valg>
+* Brug superluppen -> lup
+* Knæk tegnet -> symbol
+</valg>
+
+=== lup ===
+
+<billede agent03_lup>
+
+Oskar rodede i sit værktøjsbælte. Han fandt en lup med tre glas, der kunne skubbes ind over hinanden.
+
+»Superluppen,« sagde han. »Den forstørrer hundrede gange. Eller måske halvtreds. Jeg har ikke talt efter.«
+
+Han holdt den over tegningen. Og nu kunne de se det. Rundt om hatten var der et lille bånd. Og på båndet stod der to bittesmå bogstaver. S og K.
+
+»Skyggeklubben,« sagde Malou. »Det er deres mærke.«
+
+Oskar sænkede luppen langsomt. »Så er det dem, der har mit Ekko-øre.«
+
+»Ja,« sagde Yasmin. »Og nu ved vi, hvor de skal hen.«
+
+Agent, uden Oskars gadget havde I aldrig set det. Du får et nyt mærke: Skruenøglen.
+
+<stjerne gadget>
+
+<videre slut>
+
+=== symbol ===
+
+<billede agent03_symbol>
+
+Malou kiggede på tegningen. En cirkel. To streger, der pegede lige op. Hun drejede papiret rundt. Og så så hun det.
+
+»Det er et ur,« sagde hun. »Stregerne er viserne. Når begge visere peger lige op, er klokken tolv.«
+
+»Og hatten?« spurgte Oskar.
+
+»Grå går altid med grå hat,« sagde Malou. »Det betyder, at han kommer selv.«
+
+Yasmin fløjtede lavt. »Du ser virkelig mønstre over det hele.«
+
+Malou blev lidt rød i hovedet. Men det var første gang, nogen havde sagt det på en god måde.
+
+Agent, du knækkede koden sammen med Malou. Du får et nyt mærke: Kodemærket.
+
+<stjerne kode>
+
+<videre slut>
+
+=== slut ===
+
+<billede agent03_d>
+
+De løb tilbage til Fru Krage og viste hende papiret. Hun læste det tre gange. Så tog hun sine briller af og pudsede dem langsomt.
+
+»Det her er ikke en prøve,« sagde hun. »Det er en rigtig besked. Fra Skyggeklubben til en hjælper her på Akademiet.«
+
+»En forræder,« hviskede Yasmin.
+
+Fru Krage sagde ingenting. Det var svar nok.
+
+<short pause>
+
+<billede agent03_e>
+
+»På museet står der en gammel kodemaskine,« sagde hun. »Den er over hundrede år gammel. Med den kan man knække næsten alle koder i verden. Hvis Skyggeklubben får fat i den, kan de læse alle vores hemmelige beskeder.«
+
+Hun satte brillerne på igen. »Anden prøve er bestået. Og på fredag kommer I med. Men I gør præcis, som jeg siger.«
+
+»Og mit Ekko-øre?« spurgte Oskar.
+
+»Måske er det der også,« sagde Fru Krage. »Skyggeklubben har brug for et øre, der kan høre gennem vægge. Og et museum om natten er fuldt af vagter, der skal lyttes efter.«
+
+Oskar knyttede hænderne. »Så henter vi det tilbage.«
+
+Oskar nikkede så hurtigt, at hans briller hoppede.
+
+<billede agent03_f>
+
+Bag Fru Krage stod hr. Mørk med sin kop te. Han kiggede på papiret. Han sagde ingenting, ligesom han aldrig sagde noget. Men Malou lagde mærke til, at han ikke drak af sin te. Han holdt bare koppen. Helt stille.
+
+Hun skrev det ned i sin notesbog. Bare for en sikkerheds skyld.
+
+<short pause>
+
+Agent, her er dit kodeord til næste gang. Husk det godt. Det er: Pebermynte.
+
+Næste gang: Mission. Museet om natten.
