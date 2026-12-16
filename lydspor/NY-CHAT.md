@@ -159,3 +159,6 @@ TTS_BATCH=1 python3 -I build/gen_serie.py miniserier/alma/afsnit <wavmappe> alma
 
 **Udgivet 16/12 (deploy 6b222932):** Æblegården afsnit 1–5 komplet med billeder. Næste: afsnit 2–5 af Øen/Agentskolen/Døren (samling planlagt i seriebiblerne) og Æblegården 6–20.
 
+
+**Udgivet 16/12 (deploy 6b2239c7):** Agentskolen afsnit 2–3 (manus, lyd, 28 billeder, mærker talt op af fortælleren). Kodeord: 1 Karamel, 2 Lakrids, 3 Pebermynte. Hr. Mørk og vagtmester Lund er introduceret (billedbeskrivelse i billeder-pakke-agent02-03.md). Næste: agent04 »Mission: Museet om natten« (A=1-gåde; forklæd jer som vagter / gem jer i dinosauren; Ekko-øret kan dukke op).
+
